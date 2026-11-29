@@ -492,6 +492,8 @@ section.flash{animation-name:flashcard} @keyframes flashcard{0%,40%{box-shadow:0
 .dbtn .ic{width:14px;height:14px;color:var(--mut)} .dbtn.empty{color:var(--mut)} .dbtn:hover{border-color:var(--acc)}
 .tbl:not(.items) .dbtn{width:auto}
 select.loc,input.loc{width:100%;height:32px;min-height:32px;margin:0;font-size:13px;padding:0 8px;background-color:var(--card);border:1px solid var(--line2);border-radius:var(--radius-app-md)} select.loc.empty{color:var(--mut)}
+/* lige købt */
+.justbought td{vertical-align:middle} .justbought td:nth-child(2){width:150px} .justbought td:nth-child(3){width:100px;text-align:right}
 /* datovælger */
 .mbox.dp{max-width:340px} .dp-y{display:flex;align-items:center;justify-content:space-between;margin:8px 0} .dp-y b{font-size:16px}
 .dp-m{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px} .dp-m button,.dpd{font:inherit;font-size:13px;height:32px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-app-md);cursor:pointer;padding:0}
@@ -572,7 +574,7 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 
 /* toast, modal, opdatering */
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--color-bg-dark);color:var(--color-fg-on-dark);padding:12px 16px;border-radius:var(--radius-app-lg);box-shadow:var(--shadow-lg);transition:transform 200ms ease-out;z-index:50;max-width:92vw;font-size:14px}
-#toast.show{transform:translateX(-50%) translateY(0)} #toast .link{color:var(--color-primary-on-dark)}
+#toast{visibility:hidden} #toast.show{visibility:visible;transform:translateX(-50%) translateY(0)} #toast .link{color:var(--color-primary-on-dark)}
 #modal{display:none;position:fixed;inset:0;background:rgba(18,28,22,.4);z-index:45;align-items:center;justify-content:center} #modal.show{display:flex}
 .mbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-app-lg);box-shadow:var(--shadow-lg);padding:24px;max-width:560px;width:92%}
 .mbox h2{font-size:18px;line-height:28px;font-weight:600;margin:0 0 8px}
@@ -604,6 +606,18 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
  .filters select,.filters input{flex:1 1 45%;min-height:44px}
  .tbl{display:block;overflow-x:auto} .tbl.items,.tbl.kv{display:table}
  .tbl.kv td:first-child{width:40%;font-size:13px}
+ /* stablede tabeller */
+ .tbl.stack,.tbl.stack tbody{display:block;width:100%} .tbl.stack tr.st-head{display:none}
+ .tbl.stack tr{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)} .tbl.stack tr:nth-child(2){border-top:0}
+ .tbl.stack td{display:grid;grid-template-columns:34% 1fr;gap:8px;align-items:center;border:0;padding:0;font-size:14px}
+ .tbl.stack td::before{content:attr(data-label);color:var(--mut);font-size:12px;line-height:16px}
+ .tbl.stack td:not([data-label]){grid-template-columns:1fr} .tbl.stack td:not([data-label])::before{display:none}
+ .tbl.stack td.st-title{order:-1;font-weight:600;font-size:15px} .tbl.stack td:empty{display:none}
+ .tbl.stack .st-v{display:block;min-width:0} .tbl.stack .st-v:has(input,select,button,label){display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center} .tbl.stack .st-v>*{min-width:0}
+ .tbl.stack td input:not([type=checkbox]):not([type=radio]),.tbl.stack td select{flex:1 1 120px;width:auto!important;min-height:44px} .tbl.stack td .chk{margin-right:0}
+ /* indkøbsliste: antal og årsag på samme linje */
+ .tbl.items.shop tr:not(.grp){gap:2px 12px} .tbl.items.shop tr:not(.grp) td:nth-child(4){color:var(--mut);font-size:12px}
+ .justbought td:nth-child(2),.justbought td:nth-child(3){width:auto}
 }
 
 /* print */
@@ -639,7 +653,7 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 21.33';
+const APP_VERSION = '2026-11-29 21.38';
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
 const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
 const ic = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -1677,6 +1691,16 @@ function renderNav(){
   const miss = allItems().filter(i => !isOK(status(i).code) || status(i).code === 'soon').length;
   $('#nav').innerHTML = NAV.map(([k,t]) => `<a href="#" data-go="${k}" class="${view===k?'on':''} ${k==='krise'?'crisis':''}">${t}${k==='indkob' && miss ? ` <span class="cnt">${miss}</span>` : ''}${k==='gennemgang' && state.review.active ? ' <span class="cnt">i gang</span>' : ''}</a>`).join('');
 }
+/* Tabeller med overskriftsrække stables som kort på telefon: hver celle får sin kolonneoverskrift som etiket */
+function stackTables(){
+  document.querySelectorAll('#main table.tbl:not(.items):not(.kv):not(.big):not(.cols2)').forEach(t => {
+    const rows = [...t.rows]; if (!rows.length) return;
+    const head = rows.find(r => r.cells.length && [...r.cells].every(c => c.tagName === 'TH')); if (!head) return;
+    const labels = [...head.cells].map(c => c.textContent.trim()), ti = +(t.dataset.title || 0);
+    t.classList.add('stack'); head.classList.add('st-head');
+    rows.forEach(r => { if (r === head) return; [...r.cells].forEach((c, i) => { if (c.colSpan > 1) return; if (c.childNodes.length && !(c.childNodes.length === 1 && c.firstElementChild && c.firstElementChild.classList.contains('st-v'))){ const w = document.createElement('div'); w.className = 'st-v'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); } if (i === ti) c.classList.add('st-title'); else if (labels[i]) c.dataset.label = labels[i]; }); });
+  });
+}
 function render(){
   applyCatalog(state.catalog);
   applyTheme();
@@ -1686,6 +1710,7 @@ function render(){
   const mk = document.getElementById('mkrise'); if (mk){ mk.innerHTML = ic('siren') + (state.crisis.active ? ' Krise aktiv' : ' Krise nu'); mk.classList.toggle('live', !!state.crisis.active); }
   const f = VIEWS[view] || VIEWS.overblik;
   $('#main').innerHTML = f();
+  stackTables();
   const AI = {'a-red':'circle-x','a-amber':'triangle-alert','a-green':'circle-check'};
   document.querySelectorAll('#main .alerts li').forEach(li => { const k = Object.keys(AI).find(c => li.classList.contains(c)); li.innerHTML = ic(AI[k] || 'info') + '<span>' + li.innerHTML + '</span>'; });
   $('#main').scrollTop = 0;
@@ -1882,12 +1907,12 @@ VIEWS.indkob = () => {
       <td><b>${x.i.mode==='bool' ? '' : fmtN(x.buy) + ' ' + esc(x.i.unit||'')}</b></td><td class="small">${esc(x.why)}</td></tr>`).join('')).join('');
     return card(`${PRIO[p]} <span class="muted">(${xs.length})</span>`, `<table class="tbl items shop"><tbody>${body}</tbody></table>`);
   };
-  const recent = Object.keys(ACT._bought || {}).map(id => ITEM[id] || state.custom.find(c => c.id === id)).filter(i => i && i.exp);
-  const dates = recent.length ? card('Skriv udløbsdato på det, I lige har købt', `<table class="tbl">${recent.map(i => `<tr><td>${esc(i.name)}</td><td>${dateBtn('item', i.id, ist(i.id).exp)}</td><td>${ist(i.id).exp ? `<span class="pill s-ok">${ic('check')} gemt</span>` : ''}</td></tr>`).join('')}</table>`) : '';
+  const bought = Object.keys(ACT._bought || {}).map(id => ITEM[id] || state.custom.find(c => c.id === id)).filter(Boolean);
+  const dates = bought.length ? card('Lige købt', `<p class="small muted">Varerne er sat på lager med det fulde behov. Skriv udløbsdatoen, eller fortryd, hvis I satte kryds ved en fejl.</p><table class="tbl justbought">${bought.map(i => `<tr><td><div class="nm">${esc(i.name)}</div></td><td>${i.exp ? dateBtn('item', i.id, ist(i.id).exp) : '<span class="muted small">ingen dato</span>'}</td><td><button class="btn small" data-act="unbuy" data-id="${i.id}">Fortryd</button></td></tr>`).join('')}</table>`) : '';
 
   return `<h1>Indkøbsliste</h1>
-  <p class="muted">Alt, der mangler, er udløbet eller udløber inden 6 måneder. Sæt flueben, når varen er købt og sat på plads. Husk at skrive den nye udløbsdato under Lager.</p>
-  <p><button class="btn" data-act="printShop">Print indkøbslisten</button></p>
+  <p class="muted">Alt, der mangler, er udløbet eller udløber inden 6 måneder. Sæt flueben, når varen er købt og sat på plads: den sættes på lager med det fulde behov og flytter til "Lige købt" øverst, hvor I kan skrive udløbsdatoen eller fortryde.</p>
+  <p><button class="btn" data-act="printShop">${ic('printer')} Print</button> <button class="btn" data-act="remOpen" ${L.length ? '' : 'disabled'}>${ic('check')} Send til Påmindelser</button></p>
   ${ms.code !== 'ok' ? card('Medicin', `<p>${pill(ms)} Gå til <a href="#" data-go="husstand">Husstand & medicin</a>.</p>`) : ''}
   ${dates}${sec('must')}${sec('rec')}${sec('nice')}${sec('basis')}
   ${!L.length ? card('', '<p>Intet mangler. Flot.</p>') : ''}`;
@@ -2044,7 +2069,7 @@ VIEWS.menu = () => {
   const P = S().persons;
   return `<h1>Menu & opskrifter</h1>
   <p class="muted">9 hovedmåltider til ${P} personer, hvoraf 5 kan spises uden varme. Mængderne skaleres efter antal personer (opskrifterne er skrevet til 4). Kalorierne er estimater ud fra typiske næringsdeklarationer, ca. 2.750–3.000 kcal pr. person pr. døgn inkl. snacks.</p>
-  ${card('Menuplan', `<table class="tbl"><tr><th>Dag</th><th>Måltid</th><th>Ret</th><th>Varme</th><th>kcal/person (est.)</th></tr>
+  ${card('Menuplan', `<table class="tbl" data-title="2"><tr><th>Dag</th><th>Måltid</th><th>Ret</th><th>Varme</th><th>kcal/person (est.)</th></tr>
    ${MENU.map(m => `<tr><td>${m.d}</td><td>${m.m}</td><td><a href="#" data-act="openRecipe" data-r="${m.r}">${m.r} · ${esc(m.t)}</a></td><td>${m.h}</td><td>${m.k ? kr(m.k) : '<span class="muted">ikke beregnet</span>'}</td></tr>`).join('')}
    <tr><td>Hver dag</td><td>Snacks</td><td>Nødder, chokolade, müslibarer, kiks, tørret frugt, kaffe, te, kakao, juice</td><td>Kun kaffe/te</td><td>550</td></tr></table>
    <p class="muted small">Rækkefølgen kan byttes frit. Er I usikre på, hvor længe krisen varer, så spis de kolde måltider først, og gem gassen til varme retter og drikke senere. Ved 7 døgn gentages menuen.</p>`)}
@@ -2249,6 +2274,33 @@ function exportJSON(){
 }
 function toast(t, undo){ const el = $('#toast'); el.innerHTML = esc(t) + (undo ? ' <button class="link" data-act="undo" style="color:#9fd">Fortryd</button>' : ''); el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), undo ? 7000 : 4000); }
 
+/* ---------- indkøbsliste til Apple Påmindelser via en genvej ---------- */
+const REM_SHORTCUT = 'Beredskab til Påmindelser';
+function remLines(prios){ return shoppingList().filter(x => prios.includes(x.i.prio)).map(x => x.i.mode === 'bool' ? x.i.name : `${x.i.name}: ${fmtN(x.buy)} ${x.i.unit || ''}`.trim()); }
+function remOpen(){
+  const L = shoppingList(), n = p => L.filter(x => x.i.prio === p).length;
+  $('#modal').innerHTML = `<div class="mbox"><h2>Send til Påmindelser</h2>
+    <p class="small">Hver vare bliver én påmindelse i jeres indkøbsliste. Det kører gennem en genvej i Genveje-appen, som skal laves én gang.</p>
+    <div class="checks">${['must','rec','nice','basis'].filter(p => n(p)).map(p => `<label class="chk"><input type="checkbox" class="remp" value="${p}" ${p === 'must' ? 'checked' : ''}> ${PRIO[p]} (${n(p)})</label>`).join('<br>')}</div>
+    <p style="margin-top:12px"><button class="btn primary" data-act="remSend">Send til Påmindelser</button> <button class="btn" data-act="remCopy">Kopiér som tekst</button> <button class="btn" data-act="mClose">Luk</button></p>
+    <details><summary>Lav genvejen (én gang, ca. 2 min.)</summary><ol class="tight small">
+      <li>Åbn appen Genveje, og tryk +. Kald genvejen <b>${REM_SHORTCUT}</b> (præcis det navn).</li>
+      <li>Tilføj handlingen <b>Opdel tekst</b> (Split Text). Input: Genvejsinput. Opdel ved: Nye linjer.</li>
+      <li>Tilføj <b>Gentag med hver</b> (Repeat with Each) på resultatet.</li>
+      <li>Inde i gentagelsen: <b>Tilføj ny påmindelse</b> (Add New Reminder) med Gentaget emne, og vælg jeres indkøbsliste.</li>
+      <li>Genvejen synkroniseres via iCloud, så den virker både på iPhone og Mac.</li></ol>
+      <p class="small muted">Sender I to gange, kommer varerne på listen to gange.</p></details></div>`;
+  $('#modal').classList.add('show');
+}
+async function remSend(copy){
+  const prios = [...document.querySelectorAll('.remp:checked')].map(x => x.value);
+  const lines = remLines(prios); if (!lines.length){ toast('Vælg mindst én prioritet med varer.'); return; }
+  const txt = lines.join('\n');
+  if (copy){ try { await navigator.clipboard.writeText(txt); toast(`${lines.length} varer kopieret. Sæt dem ind i en ny påmindelse: hver linje bliver sin egen.`); } catch(e){ toast('Kunne ikke kopiere. Brug knappen Send i stedet.'); } return; }
+  $('#modal').classList.remove('show');
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(REM_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt);
+}
+
 /* ---------- kvartalstjek (modal) ---------- */
 const QTASKS = ['UHT-mælk: brug den i hverdagen og køb ny (hvis I bruger UHT)','Oplad alle powerbanks til 100 %','Tænd radioen og find DR P4 (96,5 MHz)','Tænd pandelamper og lanterne','Kig på indkøbslisten: er der noget, der er "lånt" fra lageret?'];
 function quarterModal(){
@@ -2269,8 +2321,12 @@ const ACT = {
   dec: d => { const st = istW(d.id), it = ITEM[d.id] || state.custom.find(c => c.id === d.id); st.have = Math.max(0, (+st.have||0) - (it.mode==='cash'?50:1)); },
   quick: (d, el) => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); const old = status(it).code; if (!el.checked && (+st.have||0) > 0){ ACT._undo = {id:d.id, prev:Object.assign({}, st)}; setTimeout(() => toast(`${it.name}: antal sat til 0.`, true), 50); } st.have = el.checked ? need(it) : 0; if (el.checked && it.exp && ['expired','soon'].includes(old)){ st.exp = ''; toast('Skriv den nye udløbsdato.'); } },
   toggleBool: (d, el) => { istW(d.id).have = el.checked ? 1 : 0; },
-  bought: d => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); (ACT._bought = ACT._bought || {})[d.id] = 1; ACT._undo = {id:d.id, prev:Object.assign({}, st)}; const wasExp = ['expired','soon'].includes(status(it).code); st.have = need(it); if (it.exp && wasExp) st.exp = ''; toast((it.exp ? 'Købt. Skriv udløbsdatoen øverst på listen.' : 'Købt og sat på lager.'), true); },
-  undo: () => { const u = ACT._undo; if (u){ state.items[u.id] = u.prev; ACT._undo = null; $('#toast').classList.remove('show'); } },
+  bought: d => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); (ACT._bought = ACT._bought || {})[d.id] = Object.assign({}, st); ACT._undo = {id:d.id, prev:Object.assign({}, st)}; const wasExp = ['expired','soon'].includes(status(it).code); st.have = need(it); if (it.exp && wasExp) st.exp = ''; toast((it.exp ? 'Købt. Skriv udløbsdatoen øverst på listen.' : 'Købt og sat på lager.'), true); },
+  unbuy: d => { const prev = (ACT._bought || {})[d.id]; if (prev && typeof prev === 'object') state.items[d.id] = Object.assign({}, prev); else { const st = istW(d.id); st.have = 0; } delete ACT._bought[d.id]; toast('Fortrudt. Varen står på indkøbslisten igen.'); },
+  remOpen: () => { remOpen(); return 'norender'; },
+  remSend: () => { remSend(false); return 'norender'; },
+  remCopy: () => { remSend(true); return 'norender'; },
+  undo: () => { const u = ACT._undo; if (u){ state.items[u.id] = u.prev; if (ACT._bought) delete ACT._bought[u.id]; ACT._undo = null; $('#toast').classList.remove('show'); } },
   addCustom: () => { const n = $('#cName').value.trim(); if (!n) return toast('Skriv et navn.'); state.custom.push({id:'c'+uid(), custom:true, cat:$('#cCat').value, prio:$('#cPrio').value, name:n, base:+$('#cNeed').value||1, mode:$('#cMode').value, unit:$('#cUnit').value, exp:$('#cExp').checked?1:0, src:'Egen vare'}); },
   delCustom: d => { if (confirm('Slet varen?')) { state.custom = state.custom.filter(c => c.id !== d.id); tombstone('custom.' + d.id); } },
   scen: (d, el) => { const c = state.crisis; c.scen = el.checked ? [...new Set(c.scen.concat(d.k))] : c.scen.filter(x => x !== d.k); },
