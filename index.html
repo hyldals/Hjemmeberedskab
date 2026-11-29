@@ -485,10 +485,21 @@ section.flash{animation-name:flashcard} @keyframes flashcard{0%,40%{box-shadow:0
 .items .inote{color:var(--mut);font-size:12px;line-height:16px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .items .inote.open{-webkit-line-clamp:unset;display:block}
 .c-q{width:44px}
-.tbl.items{table-layout:fixed} .items th:nth-child(1){width:44px} .items th:nth-child(3){width:250px} .items th:nth-child(4){width:190px} .items.rev th:nth-child(5){width:100px}
-.items input[type=date]{width:100%;min-height:32px;font-size:13px}
+.tbl.items{table-layout:fixed} .items th:nth-child(1){width:44px} .items th:nth-child(3){width:140px} .items th:nth-child(4){width:132px} .items th:nth-child(5){width:180px} .items.rev th:nth-child(5){width:100px}
+.tbl.items:not(.shop) td{vertical-align:top} .items td.c-v{padding-top:12px} .items td.c-q{padding-top:11px} .items td.c-h,.items td.c-e,.items td.c-l,.items td.c-r{padding-top:6px}
+.items .nd{color:var(--ink);font-weight:500}
+.dbtn{display:inline-flex;align-items:center;gap:6px;width:100%;height:32px;padding:0 10px;border:1px solid var(--line2);border-radius:var(--radius-app-md);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.dbtn .ic{width:14px;height:14px;color:var(--mut)} .dbtn.empty{color:var(--mut)} .dbtn:hover{border-color:var(--acc)}
+.tbl:not(.items) .dbtn{width:auto}
+select.loc,input.loc{width:100%;height:32px;min-height:32px;margin:0;font-size:13px;padding:0 8px;background-color:var(--card);border:1px solid var(--line2);border-radius:var(--radius-app-md)} select.loc.empty{color:var(--mut)}
+/* datovælger */
+.mbox.dp{max-width:340px} .dp-y{display:flex;align-items:center;justify-content:space-between;margin:8px 0} .dp-y b{font-size:16px}
+.dp-m{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px} .dp-m button,.dpd{font:inherit;font-size:13px;height:32px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-app-md);cursor:pointer;padding:0}
+.dp-m button.on,.dpd.on{background:var(--acc);border-color:var(--acc);color:var(--color-on-primary,#fff)} .dpd.today{border-color:var(--acc)}
+.dp-w,.dp-d{display:grid;grid-template-columns:repeat(7,1fr);gap:4px} .dp-w span{font-size:11px;color:var(--mut);text-align:center} .dp-d{margin-top:4px}
+.dp-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .qrow{display:flex;align-items:center;gap:8px} .need{color:var(--mut);font-size:12px;line-height:16px;min-width:0}
-.items .step button{width:32px;min-height:32px} .items .step input{width:52px;min-height:32px}
+.items .step button{width:32px;min-height:32px;height:32px} .items .step input{width:52px;min-height:32px;height:32px}
 /* prioritet som bogstav og status som symbol */
 .pl{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:var(--radius-app-sm);border:1px solid transparent;font-size:11px;line-height:1;font-weight:600;vertical-align:1px}
 .p-must{background:var(--red-bg);color:var(--red-fg);border-color:var(--red-bd)} .p-rec{background:var(--blue-bg);color:var(--blue-fg);border-color:var(--blue-bd)} .p-nice,.p-basis{background:var(--gray-bg);color:var(--mut);border-color:var(--line2)}
@@ -509,13 +520,13 @@ section.flash{animation-name:flashcard} @keyframes flashcard{0%,40%{box-shadow:0
 
 /* felter */
 input,select,textarea{font:inherit;font-size:14px;line-height:20px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:var(--radius-app-md);padding:0 12px;min-height:36px}
+textarea{padding:8px 12px;resize:vertical}
 input:hover,select:hover{border-color:var(--color-neutral-500)}
 input:focus,select:focus,textarea:focus{outline:2px solid transparent;border-color:var(--acc);box-shadow:var(--focus-ring)}
 select{appearance:none;-webkit-appearance:none;padding-right:36px;background-repeat:no-repeat;background-position:right 10px center;background-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7166' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 [data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7b9ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 input::placeholder{color:var(--mut)}
 input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;vertical-align:-4px;accent-color:var(--acc)} input[type=checkbox].big{width:22px;height:22px}
-input.loc{width:100%;margin-top:6px;font-size:12px;min-height:28px;padding:2px 8px;border-color:transparent;background:var(--gray-bg)} input.loc:hover{border-color:var(--line2)} input.loc:focus{background:var(--card)}
 .step{display:flex;align-items:stretch}
 .step button{width:36px;min-height:36px;border:1px solid var(--line2);background:var(--gray-bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .step button:first-child{border-radius:var(--radius-app-md) 0 0 var(--radius-app-md)} .step button:last-child{border-radius:0 var(--radius-app-md) var(--radius-app-md) 0}
@@ -585,8 +596,11 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
  .tbl.items td.c-q{padding-top:2px}
  .tbl.items:not(.shop) tr{grid-template-columns:36px auto minmax(0,1fr);gap:6px 10px;padding:10px 0}
  .items .qrow{flex-direction:column;align-items:flex-start;gap:2px} .items .c-e input[type=date]{width:100%;min-width:0} .tbl.items:not(.shop) td.c-e{align-self:start}
- .tbl.items:not(.shop) td.c-v{grid-column:2/4} .tbl.items:not(.shop) td.c-h{grid-column:2} .tbl.items:not(.shop) td.c-e{grid-column:3} .tbl.items:not(.shop) td.c-r{grid-column:2/4}
- .items .step button{width:44px;min-height:44px} .items .step input{width:52px;min-height:44px} .items input[type=date]{min-height:44px;font-size:14px} input.loc{max-width:none;min-height:36px;font-size:13px}
+ .tbl.items:not(.shop) td{padding:0!important} .tbl.items:not(.shop) td.c-q{padding-top:2px!important}
+ .tbl.items:not(.shop) td.c-v{grid-column:2/4} .tbl.items:not(.shop) td.c-h{grid-column:2} .tbl.items:not(.shop) td.c-e{grid-column:3} .tbl.items:not(.shop) td.c-l{grid-column:2/4} .tbl.items:not(.shop) td.c-r{grid-column:2/4}
+ .tbl.items:not(.shop) td.c-e:empty{display:none} .tbl.items:not(.shop) td.c-e:empty+td.c-l{grid-column:3}
+ .items .dbtn,.items select.loc,.items input.loc{height:44px;font-size:14px}
+ .items .step button{width:44px;min-height:44px;height:44px} .items .step input{width:52px;min-height:44px;height:44px}
  .filters select,.filters input{flex:1 1 45%;min-height:44px}
  .tbl{display:block;overflow-x:auto} .tbl.items,.tbl.kv{display:table}
  .tbl.kv td:first-child{width:40%;font-size:13px}
@@ -625,9 +639,9 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 21.17';
+const APP_VERSION = '2026-11-29 21.33';
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
-const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />"};
+const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
 const ic = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
 /* ====== DATA (genereres ind i HTML-filen) ====== */
@@ -1079,7 +1093,7 @@ const SOURCES = [
 ];
 
 /* ====== KERNE: ændringstider og fletning (bruges både ved indlæsning og synk) ====== */
-const WHOLE = ['crisis','review','quarter','lastReview','crisisArchive','catalog'];
+const WHOLE = ['crisis','review','quarter','lastReview','crisisArchive','catalog','locations'];
 const IFIELDS = ['have','exp','loc'];
 const OBJ = ['settings','plan','house'];
 const LISTS = ['contacts','meds','pets','custom'];
@@ -1452,7 +1466,7 @@ function defaultState(){
     crisis:{active:false, start:null, scen:[], checks:{}, daily:{}, log:[], offset:0, waterLeft:null, expectDays:null},
     review:{active:false, started:null, step:0, checked:{}, tests:{}},
     quarter:{last:null, checks:{}},
-    history:[], crisisArchive:[], lastReview:null, lastBackup:null, catalog:null
+    history:[], crisisArchive:[], lastReview:null, lastBackup:null, catalog:null, locations:[]
   };
 }
 
@@ -1796,21 +1810,23 @@ function itemRow(it, opts={}){
   let qty;
   if (it.mode === 'meds') qty = `<a href="#" data-go="husstand">Se medicinliste</a>`;
   else if (it.mode === 'bool') qty = `<label class="chk"><input type="checkbox" data-act="toggleBool" data-id="${it.id}" ${(+st.have||0)>=1?'checked':''}> Har / gjort</label>`;
-  else qty = `<div class="qrow"><div class="step"><button data-act="dec" data-id="${it.id}" aria-label="Færre">${ic('minus')}</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}" aria-label="Antal på lager"><button data-act="inc" data-id="${it.id}" aria-label="Flere">${ic('plus')}</button></div><span class="need">af ${fmtN(n)} ${unit}</span></div>`;
-  const exp = it.exp ? `<input type="date" value="${esc(st.exp||'')}" data-f="exp" data-id="${it.id}" title="Udløbsdato (tidligste på hylden)" aria-label="Udløbsdato">` : '';
-  const meta = [it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
+  else qty = `<div class="qrow"><div class="step"><button data-act="dec" data-id="${it.id}" aria-label="Færre">${ic('minus')}</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}" aria-label="Antal på lager"><button data-act="inc" data-id="${it.id}" aria-label="Flere">${ic('plus')}</button></div></div>`;
+  const exp = it.exp ? dateBtn('item', it.id, st.exp, 'Udløbsdato (tidligste på hylden)') : '';
+  const needTxt = ['meds','bool'].includes(it.mode) ? '' : `<span class="nd">Behov ${fmtN(n)} ${unit}</span>`;
+  const meta = [needTxt, it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
   const quick = it.mode === 'meds' ? '' : `<input type="checkbox" class="big" title="Købt / på lager" aria-label="Købt / på lager" data-act="quick" data-id="${it.id}" ${isOK(s.code)?'checked':''}>`;
   return `<tr class="r-${s.code}" id="it-${it.id}">
     <td class="c-q">${quick}</td>
     <td class="c-v"><div class="nm">${esc(it.name)} ${prioL(it.prio)}${stIc(s)}${it.custom ? ' <span class="muted small">(egen)</span>' : ''}</div>${meta ? `<div class="meta">${meta}</div>` : ''}${it.note ? `<div class="inote" data-act="noteToggle" title="Vis hele noten">${esc(it.note)}</div>` : ''}
       ${it.custom && !opts.review ? `<button class="link small" data-act="delCustom" data-id="${it.id}">Slet egen vare</button>` : ''}</td>
     <td class="c-h">${qty}</td>
-    <td class="c-e">${exp}${opts.review ? '' : `<input class="loc" placeholder="Placering" value="${esc(st.loc||'')}" data-f="loc" data-id="${it.id}" aria-label="Placering" title="Placering, fx kasse 2 i kælderen">`}</td>
+    <td class="c-e">${exp}</td>
+    ${opts.review ? '' : `<td class="c-l">${locField(it.id, st.loc)}</td>`}
     ${opts.review ? `<td class="c-r"><label class="chk small"><input type="checkbox" data-act="revCheck" data-id="${it.id}" ${state.review.checked[it.id]?'checked':''}> Tjekket</label></td>` : ''}
   </tr>`;
 }
 function itemTable(list, opts={}){
-  return `<table class="tbl items${opts.review ? ' rev' : ''}"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Har</th><th>Udløb og placering</th>${opts.review ? '<th>Tjekket</th>' : ''}</tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
+  return `<table class="tbl items${opts.review ? ' rev' : ''}"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Antal</th><th>Udløb</th>${opts.review ? '<th>Tjekket</th>' : '<th>Placering</th>'}</tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
 }
 VIEWS.lager = () => {
   let L = allItems();
@@ -1867,7 +1883,7 @@ VIEWS.indkob = () => {
     return card(`${PRIO[p]} <span class="muted">(${xs.length})</span>`, `<table class="tbl items shop"><tbody>${body}</tbody></table>`);
   };
   const recent = Object.keys(ACT._bought || {}).map(id => ITEM[id] || state.custom.find(c => c.id === id)).filter(i => i && i.exp);
-  const dates = recent.length ? card('Skriv udløbsdato på det, I lige har købt', `<table class="tbl">${recent.map(i => `<tr><td>${esc(i.name)}</td><td><input type="date" value="${esc(ist(i.id).exp || '')}" data-f="exp" data-id="${i.id}"></td><td>${ist(i.id).exp ? `<span class="pill s-ok">${ic('check')} gemt</span>` : ''}</td></tr>`).join('')}</table>`) : '';
+  const dates = recent.length ? card('Skriv udløbsdato på det, I lige har købt', `<table class="tbl">${recent.map(i => `<tr><td>${esc(i.name)}</td><td>${dateBtn('item', i.id, ist(i.id).exp)}</td><td>${ist(i.id).exp ? `<span class="pill s-ok">${ic('check')} gemt</span>` : ''}</td></tr>`).join('')}</table>`) : '';
 
   return `<h1>Indkøbsliste</h1>
   <p class="muted">Alt, der mangler, er udløbet eller udløber inden 6 måneder. Sæt flueben, når varen er købt og sat på plads. Husk at skrive den nye udløbsdato under Lager.</p>
@@ -2074,7 +2090,7 @@ VIEWS.husstand = () => {
     const st = medOne(m);
     return `<tr><td><input value="${esc(m.name)}" data-med="${esc(m.id)}" data-k="name" placeholder="Navn og styrke"></td><td><input value="${esc(m.person)}" data-med="${esc(m.id)}" data-k="person" placeholder="Hvem"></td>
       <td><input type="number" min="0" step="0.5" value="${m.perDay}" data-med="${esc(m.id)}" data-k="perDay" style="width:5em" ${m.asNeeded?'disabled':''}><label class="chk small"><input type="checkbox" data-med="${esc(m.id)}" data-k="asNeeded" ${m.asNeeded?'checked':''}> Efter behov</label></td><td><input type="number" min="0" value="${m.stock}" data-med="${esc(m.id)}" data-k="stock" style="width:6em"> <input value="${esc(m.unit||'stk.')}" data-med="${esc(m.id)}" data-k="unit" style="width:5em" title="Enhed"></td>
-      <td><input type="date" value="${esc(m.exp)}" data-med="${esc(m.id)}" data-k="exp"></td><td>${pill(st)}</td><td><button class="link" data-act="delMed" data-id="${esc(m.id)}">Slet</button></td></tr>`;
+      <td>${dateBtn('med', m.id, m.exp)}</td><td>${pill(st)}</td><td><button class="link" data-act="delMed" data-id="${esc(m.id)}">Slet</button></td></tr>`;
   }).join('');
   const pets = state.pets.map((p,i) => `<tr><td><input value="${esc(p.name)}" data-pet="${esc(p.id)}" data-k="name" placeholder="Navn"></td><td><input value="${esc(p.species)}" data-pet="${esc(p.id)}" data-k="species" placeholder="Hund, kat …"></td>
       <td><input type="number" min="0" step="0.5" value="${p.kg}" data-pet="${esc(p.id)}" data-k="kg" style="width:5em"></td><td><input type="number" min="0" step="10" value="${p.food}" data-pet="${esc(p.id)}" data-k="food" style="width:6em"></td>
@@ -2157,6 +2173,7 @@ VIEWS.data = () => `<h1>Data, backup & print</h1>
    <pre class="cmd">bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/installer.sh)"</pre>
    <p class="muted small">Slå det fra igen: <code>bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/afinstaller.sh)"</code>. Indsæt også tokenen i offline-filen første gang, du åbner den, så ændringer lavet i den synkroniseres, når nettet kommer igen.</p>
    <label class="chk"><input type="checkbox" data-act="setAuto" ${autoCopy ? 'checked' : ''}> Mac'en laver automatisk offline-kopi (stopper påmindelserne om at gemme manuelt på denne enhed)</label>`)}
+  ${IS_IOS ? '' : locCard()}
   ${IS_IOS ? '' : catalogCard()}
   ${card('Print', `<p>Hvis strømmen er væk i flere dage, løber Mac'en tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
    <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
@@ -2279,7 +2296,7 @@ const ACT = {
   catApply: () => { if (!_pendingCatalog) return 'norender'; state.catalog = _pendingCatalog; _pendingCatalog = null; state.history.push({date: iso(today()), type: 'Varekatalog opdateret fra Google Sheet'}); $('#modal').classList.remove('show'); setTimeout(() => toast('Varekataloget er opdateret og synkes til alle enheder.'), 50); },
   catReset: () => { if (!confirm('Gå tilbage til standardkataloget? Beholdningen berøres ikke.')) return 'norender'; state.catalog = null; state.history.push({date: iso(today()), type: 'Varekatalog sat til standard'}); },
   noteToggle: (d, el) => { el.classList.toggle('open'); return 'norender'; },
-  mClose: () => { $('#modal').classList.remove('show'); return 'norender'; },
+  mClose: () => { _dp = null; $('#modal').classList.remove('show'); return 'norender'; },
   addMed: () => { state.meds.push({id:uid(), name:'', person:'', perDay:1, stock:0, unit:'stk.', asNeeded:false, exp:''}); },
   delMed: d => delById('meds', d.id, m => m.name || 'medicinen'),
   addPet: () => { state.pets.push({id:uid(), name:'', species:'', kg:0, food:0, water:0}); },
@@ -2349,6 +2366,85 @@ document.addEventListener('change', e => {
 document.addEventListener('input', e => { if (e.target.dataset.ui === 'q'){ ui.q = e.target.value; clearTimeout(ACT._q); ACT._q = setTimeout(() => { render(); const s = document.querySelector('[data-ui="q"]'); if (s){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 250); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'logTxt'){ ACT.logAdd(); save(); render(); } if (e.key === 'Escape') $('#modal').classList.remove('show'); });
 
+
+/* ====== DATOVÆLGER (egen, så intet vælges før man trykker på en dag) ======
+   Erstatter browserens datofelt, som i Safari udfylder dags dato i det øjeblik man klikker. */
+let _dp = null;
+const MON3 = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const fmtShort = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+const dateBtn = (kind, id, val, label) => `<button type="button" class="dbtn${val ? '' : ' empty'}" data-act="dpOpen" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(label || 'Udløbsdato')}${val ? ': ' + fmtShort(val) : ''}">${ic('calendar')}${val ? fmtShort(val) : 'Vælg dato'}</button>`;
+function dpGet(kind, id){
+  if (kind === 'med'){ const m = state.meds.find(x => x.id === id); return m ? m.exp || '' : ''; }
+  return ist(id).exp || '';
+}
+function dpSet(kind, id, v){
+  if (kind === 'med'){ const m = state.meds.find(x => x.id === id); if (m) m.exp = v; }
+  else istW(id).exp = v;
+}
+function dpOpen(kind, id){
+  const cur = dpGet(kind, id), d = cur ? pd(cur) : today();
+  const name = kind === 'med' ? ((state.meds.find(x => x.id === id) || {}).name || 'Medicin') : ((ITEM[id] || state.custom.find(c => c.id === id) || {}).name || '');
+  _dp = {kind, id, cur, name, y: d.getFullYear(), m: d.getMonth()};
+  dpRender();
+  $('#modal').classList.add('show');
+}
+function dpRender(){
+  const p = _dp; if (!p) return;
+  const sel = p.cur ? pd(p.cur) : null, t = today();
+  const first = new Date(p.y, p.m, 1), off = (first.getDay() + 6) % 7, days = new Date(p.y, p.m + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < off; i++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++){
+    const iso = `${p.y}-${String(p.m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const on = sel && sel.getFullYear() === p.y && sel.getMonth() === p.m && sel.getDate() === d;
+    const isT = t.getFullYear() === p.y && t.getMonth() === p.m && t.getDate() === d;
+    cells += `<button type="button" class="dpd${on ? ' on' : ''}${isT ? ' today' : ''}" data-act="dpPick" data-v="${iso}">${d}</button>`;
+  }
+  $('#modal').innerHTML = `<div class="mbox dp" role="dialog" aria-label="Vælg udløbsdato">
+    <h2>Udløbsdato</h2><p class="small muted">${esc(p.name)}${p.cur ? ` · nu: ${fmtShort(p.cur)}` : ''}</p>
+    <div class="dp-y"><button type="button" class="btn small" data-act="dpYear" data-k="-1" aria-label="Forrige år">${ic('arrow-left')}</button><b>${p.y}</b><button type="button" class="btn small" data-act="dpYear" data-k="1" aria-label="Næste år">${ic('arrow-right')}</button></div>
+    <div class="dp-m">${MON3.map((n, i) => `<button type="button" class="${i === p.m ? 'on' : ''}" data-act="dpMonth" data-k="${i}">${n}</button>`).join('')}</div>
+    <div class="dp-w">${['ma','ti','on','to','fr','lø','sø'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="dp-d">${cells}</div>
+    <div class="dp-a"><button type="button" class="btn small" data-act="dpEnd">Sidste dag i ${MON[p.m]}</button>${p.cur ? '<button type="button" class="btn small danger" data-act="dpClear">Ryd dato</button>' : ''}<button type="button" class="btn small" data-act="mClose">Annullér</button></div>
+  </div>`;
+}
+function dpCommit(v){
+  const p = _dp; if (!p) return;
+  dpSet(p.kind, p.id, v); _dp = null;
+  $('#modal').classList.remove('show');
+}
+Object.assign(ACT, {
+  dpOpen: d => { dpOpen(d.kind || 'item', d.id); return 'norender'; },
+  dpYear: d => { _dp.y += +d.k; dpRender(); return 'norender'; },
+  dpMonth: d => { _dp.m = +d.k; dpRender(); return 'norender'; },
+  dpPick: d => { dpCommit(d.v); },
+  dpEnd: () => { const last = new Date(_dp.y, _dp.m + 1, 0).getDate(); dpCommit(`${_dp.y}-${String(_dp.m + 1).padStart(2, '0')}-${last}`); },
+  dpClear: () => { dpCommit(''); }
+});
+
+/* ====== PLACERINGER: fast liste, der redigeres på Mac'en ====== */
+const locList = () => (state.locations || []).filter(Boolean);
+function locField(id, val){
+  const L = locList();
+  if (!L.length) return `<input class="loc" placeholder="Placering" value="${esc(val || '')}" data-f="loc" data-id="${esc(id)}" aria-label="Placering" title="Placering, fx kasse 2 i kælderen">`;
+  const extra = val && !L.includes(val) ? `<option value="${esc(val)}" selected>${esc(val)} (ikke på listen)</option>` : '';
+  return `<select class="loc${val ? '' : ' empty'}" data-f="loc" data-id="${esc(id)}" aria-label="Placering"><option value="">Placering</option>${L.map(l => `<option ${l === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}${extra}</select>`;
+}
+function locCard(){
+  const L = locList();
+  const used = [...new Set(Object.values(state.items).map(s => (s.loc || '').trim()).filter(Boolean))].filter(x => !L.includes(x));
+  const txt = (L.length ? L : used).join('\n');
+  return card('Placeringer', `<p>Kasser, hylder og rum, som varerne kan stå i. Listen bliver til en rulleliste ved hver vare på alle enheder.</p>
+    <label class="fld wide">Én placering pr. linje, i den rækkefølge de skal vises<textarea id="locTxt" rows="7" placeholder="Kasse 1 · kælder&#10;Kasse 2 · kælder&#10;Køkkenskab&#10;Bryggers">${esc(txt)}</textarea></label>
+    ${!L.length && used.length ? '<p class="small muted">Feltet er udfyldt med de placeringer, I allerede har skrevet. Ret dem til, og gem.</p>' : ''}
+    <p><button class="btn primary" data-act="locSave">Gem placeringer</button></p>
+    ${used.length && L.length ? `<p class="small muted">Bruges stadig, men står ikke på listen: ${used.map(esc).join(', ')}.</p>` : ''}`);
+}
+ACT.locSave = () => {
+  const L = [...new Set(($('#locTxt').value || '').split('\n').map(s => s.trim()).filter(Boolean))];
+  state.locations = L; toast(L.length ? `${L.length} placeringer gemt.` : 'Listen er tom. Placering er nu et tekstfelt igen.');
+};
 
 /* ====== SYNK via GitHub Contents API (privat data-repo) ======
    Token gemmes KUN i denne browsers localStorage under en separat nøgle og
