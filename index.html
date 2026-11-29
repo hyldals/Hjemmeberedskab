@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f5d50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beredskab">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Hjemmeberedskab</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mut:#6b6a66;--line:#e3e1dc;--red:#c0392b;--red-bg:#fbebeb;--amber:#b7791f;--amber-bg:#fdf3dc;--green:#2f7d4f;--green-bg:#e5f4e4;--blue:#2b6cb0;--blue-bg:#e7f1fb;--gray-bg:#f0efec;--acc:#2f5d50}
+body.dark{--bg:#141414;--card:#1e1e1e;--ink:#e8e6e1;--mut:#9a978f;--line:#333;--red-bg:#3a1f1c;--amber-bg:#3a3020;--green-bg:#1f3326;--blue-bg:#1d2a3a;--gray-bg:#2a2a2a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--acc)} body.dark a{color:#7fc4ae}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .brand{font-weight:700;font-size:17px;margin:0 8px 2px}
+aside .sub{font-size:12px;color:var(--mut);margin:0 8px 14px}
+#nav a{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+#nav a:hover{background:var(--gray-bg)}
+#nav a.on{background:var(--acc);color:#fff}
+#nav a.crisis{color:var(--red);font-weight:700}
+#nav a.crisis.on{background:var(--red);color:#fff}
+.cnt{margin-left:auto;background:var(--gray-bg);color:var(--ink);border-radius:10px;padding:0 7px;font-size:12px;font-weight:600}
+.cnt.live{background:var(--red);color:#fff}
+.syncbadge{display:inline-block;margin:12px 8px 0;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--gray-bg);color:var(--mut)}
+.syncbadge.ok{background:var(--green-bg);color:var(--green)} .syncbadge.err{background:var(--red-bg);color:var(--red)} .syncbadge.off{background:var(--amber-bg);color:var(--amber)} .syncbadge.busy{background:var(--blue-bg);color:var(--blue)}
+main{flex:1;padding:26px 34px 60px;max-width:1150px}
+h1{font-size:26px;margin:0 0 8px} h3{margin:0 0 10px;font-size:17px} h4{margin:14px 0 6px}
+.muted{color:var(--mut)} .small{font-size:13px} .warn{color:var(--red);font-weight:600} .red-t{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.card.warnbox{border-color:var(--red);background:var(--red-bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero.crisis-on{background:var(--red);color:#fff;border-radius:12px;padding:16px 20px} .hero.crisis-on h1{color:#fff}
+.kpi{font-size:34px;font-weight:700;line-height:1.1}
+.bar{height:8px;background:var(--gray-bg);border-radius:6px;overflow:hidden;margin:6px 0 8px} .bar i{display:block;height:100%;background:var(--acc)}
+.bar.red i{background:var(--red)} .bar.blue i{background:var(--blue)} .bar.gray i{background:#8a877f}
+.btn{display:inline-block;font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.96)} .btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff} .btn.red{background:var(--red);border-color:var(--red);color:#fff} .btn.danger{color:var(--red);border-color:var(--red)}
+.btn.big{font-size:17px;padding:12px 22px;font-weight:700} .btn.small{font-size:12px;padding:4px 10px}
+.link{background:none;border:0;color:var(--acc);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+.tbl{width:100%;border-collapse:collapse} .tbl th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
+.tbl td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top} .tbl.kv td:first-child{color:var(--mut);width:34%}
+.items .nm{font-weight:600} .items .note{color:var(--mut);margin-top:2px} .c-q{width:34px}
+.items tr.r-missing td:first-child,.items tr.r-partial td:first-child{box-shadow:inset 3px 0 var(--red)} .items tr.r-expired td:first-child{box-shadow:inset 3px 0 var(--red)} .items tr.r-soon td:first-child{box-shadow:inset 3px 0 var(--amber)} .items tr.r-ok td:first-child,.items tr.r-nodate td:first-child{box-shadow:inset 3px 0 var(--green)}
+input,select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:16px;height:16px;padding:0;vertical-align:-3px;accent-color:var(--acc)} input[type=checkbox].big{width:22px;height:22px}
+input.loc{width:100%;margin-top:6px;font-size:13px;padding:4px 8px}
+.step{display:flex;align-items:center} .step button{width:30px;height:32px;border:1px solid var(--line);background:var(--gray-bg);color:var(--ink);cursor:pointer;font-size:16px}
+.step button:first-child{border-radius:7px 0 0 7px} .step button:last-child{border-radius:0 7px 7px 0} .step input{width:62px;border-radius:0;text-align:center;border-left:0;border-right:0;height:32px}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px;white-space:nowrap} .b-must{background:var(--red-bg);color:var(--red)} .b-rec{background:var(--blue-bg);color:var(--blue)} .b-nice{background:var(--gray-bg);color:var(--mut)}
+.pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;white-space:nowrap;display:inline-block}
+.s-ok{background:var(--green-bg);color:var(--green)} .s-nodate{background:var(--green-bg);color:var(--amber)} .s-soon{background:var(--amber-bg);color:var(--amber)} .s-missing,.s-partial,.s-expired{background:var(--red-bg);color:var(--red)}
+.filters,.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fld{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px} .fld.wide{width:100%;margin:6px 0} .fld.wide input{width:100%}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;margin-right:14px}
+.alerts{list-style:none;padding:0;margin:0} .alerts li{padding:8px 12px;border-radius:8px;margin:6px 0}
+.a-red{background:var(--red-bg)} .a-amber{background:var(--amber-bg)} .a-green{background:var(--green-bg)}
+ul.tight,ol.tight{margin:0;padding-left:20px} ul.tight li,ol.tight li{margin:4px 0}
+.checks{list-style:none;padding:0;margin:0} .checks li{padding:6px 0;border-bottom:1px solid var(--line)} .checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer} .checks input{margin-top:3px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px} .chip{border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center} .chip.on{background:var(--red-bg);border-color:var(--red)}
+.log{list-style:none;padding:0} .log li{padding:5px 0;border-bottom:1px solid var(--line)}
+.recipe{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:18px} .ing{margin:0;padding-left:18px} .steps{margin:0;padding-left:20px} .steps li{margin-bottom:6px}
+.note{background:var(--gray-bg);padding:8px 12px;border-radius:8px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0} .toc a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px;text-decoration:none;font-size:13px}
+.cols{columns:3;column-gap:24px}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+details summary{cursor:pointer;color:var(--acc);margin:8px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:#222;color:#fff;padding:10px 18px;border-radius:10px;transition:.3s;z-index:20;max-width:90vw}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10;align-items:center;justify-content:center} #modal.show{display:flex}
+.mbox{background:var(--card);border-radius:12px;padding:22px;max-width:560px;width:92%}
+#print{display:none}
+@media (max-width:820px){.layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)} #nav{display:flex;flex-wrap:wrap;gap:4px} main{padding:16px} .grid2,.grid3,.recipe{grid-template-columns:1fr} .cols{columns:1} .items th:nth-child(3),.items td:nth-child(3){display:none}}
+@media print{
+ .layout,#toast,#modal{display:none!important} #print{display:block!important} body{background:#fff;color:#000;font-size:11pt}
+ .pbook h1{font-size:20pt;margin:0} .pbook h2{font-size:14pt;border-bottom:1.5pt solid #000;margin:16pt 0 6pt} .pbook h3{font-size:11.5pt;margin:10pt 0 4pt}
+ .pbook .pb{page-break-before:always} .pbook .tbl td,.pbook .tbl th{border-bottom:.5pt solid #999;padding:3pt 5pt;font-size:10pt}
+ .pbook ul.pchk{list-style:none;padding-left:0} .pbook ul.pchk li{margin:3pt 0}
+ .pbook .prec{page-break-inside:avoid;border-bottom:.5pt solid #ccc;padding-bottom:6pt} .pbook .recipe{display:grid;grid-template-columns:1fr 2fr;gap:12pt}
+ .pbook .note{background:none;border-left:2pt solid #999;padding:2pt 8pt} .pbook a{color:#000;text-decoration:none} .muted{color:#555}
+}
+.tbl.items{table-layout:fixed} .items th:nth-child(1){width:40px} .items th:nth-child(3){width:115px} .items th:nth-child(4){width:160px} .items th:nth-child(5){width:150px} .items th:nth-child(6){width:150px}
+.items input[type=date]{width:100%}
+.crits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.crit{border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;font-size:13px} .crit b{font-size:14px}
+.c-ok{background:var(--green-bg)} .c-bad{background:var(--red-bg)}
+.ctop{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:var(--card);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.ctop-btns{margin-left:auto}
+ol.big li{font-size:16px;margin:6px 0}
+body.crisis main{font-size:18px} body.crisis .checks input{width:22px;height:22px} body.crisis .checks li{padding:9px 0}
+.fridge{border:3px solid #000;padding:10pt;page-break-after:always} .tbl.big td{font-size:13pt}
+
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Hjemmeberedskab</div>
+    <div class="sub">Virker uden internet</div>
+    <nav id="nav"></nav>
+    <span id="syncbadge" class="syncbadge"></span>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="print"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script type="application/json" id="embedded-state">null</script>
+<script>
+/* ====== DATA (genereres ind i HTML-filen) ====== */
+const CATS = [
+  ['vand','Vand'],['mad','Mad og drikke'],['madlavning','Madlavning'],['lys','Lys og strøm'],
+  ['kom','Kommunikation'],['med','Medicin og førstehjælp'],['hyg','Hygiejne'],['varme','Varme og tøj'],
+  ['bet','Betaling'],['dok','Dokumenter og plan'],['braende','Brændeovn'],['brand','Brandsikkerhed'],['hus','Hus og have'],
+  ['dyr','Husdyr'],['evak','Evakueringstaske'],['basis','Basisvarer og køkkenudstyr']
+];
+const PRIO = {must:'Obligatorisk', rec:'Anbefalet', nice:'Ekstra', basis:'Basis (har I)'};
+/* mode: pd = pr. person-døgn, p = pr. person, d = pr. døgn, f = fast, gas, cash, iodine, meds, bool
+   exp: spor udløbsdato. rot: kvartal/halvaar/aar */
+const ITEMS = [
+ // VAND
+ {id:'w01',cat:'vand',name:'Flaskevand, 1,5 L',base:24,mode:'pd',unit:'flasker',prio:'must',src:'Myndigheder',exp:1,shelf:'typisk 1–2 år',note:'3 L pr. person pr. døgn. Ca. 12 L går til madlavning, kaffe og te. Opbevares køligt og mørkt.'},
+ {id:'w02',cat:'vand',name:'Fødevaregodkendte vanddunke à 10 L, fyldt med hanevand',base:2,mode:'f',unit:'dunke',prio:'rec',src:'Eget forslag',rot:'halvaar',note:'Til opvask, hænder og tænder. Myndighederne godkender opbevaret hanevand i lukket, fødevaregodkendt beholder, køligt og mørkt. Skift vandet hvert halve år.'},
+ // MAD
+ {id:'f01',cat:'mad',name:'Havregryn',base:1,mode:'pd',unit:'pose à 1 kg',prio:'must',exp:1,shelf:'12 mdr',use:'M1, M3'},
+ {id:'f02',cat:'mad',name:'Knækbrød',base:4,mode:'pd',unit:'pakker à ca. 250 g',prio:'must',exp:1,shelf:'12 mdr',use:'M2, F1, F2, F3'},
+ {id:'f03',cat:'mad',name:'Pasta, penne',base:1,mode:'pd',unit:'pose à 500 g',prio:'must',exp:1,shelf:'2–3 år',use:'A2'},
+ {id:'f04',cat:'mad',name:'Couscous',base:2,mode:'pd',unit:'pakker à 500 g',prio:'must',exp:1,shelf:'1–2 år',use:'A1, A3'},
+ {id:'f05',cat:'mad',name:'Røde linser',base:1,mode:'pd',unit:'pose à 500 g',prio:'must',exp:1,shelf:'1–2 år',use:'A3'},
+ {id:'f06',cat:'mad',name:'Tun i vand',base:3,mode:'pd',unit:'dåser à ca. 185 g',prio:'must',exp:1,shelf:'3–5 år',use:'F1'},
+ {id:'f07',cat:'mad',name:'Tun i olie',base:2,mode:'pd',unit:'dåser à ca. 185 g',prio:'must',exp:1,shelf:'3–5 år',use:'A2'},
+ {id:'f08',cat:'mad',name:'Makrel i tomat',base:2,mode:'pd',unit:'dåser à ca. 125 g',prio:'must',exp:1,shelf:'3–5 år',use:'F2'},
+ {id:'f09',cat:'mad',name:'Sild i tomat (eller sardiner i olie)',base:2,mode:'pd',unit:'dåser',prio:'must',exp:1,shelf:'2–4 år',use:'F3'},
+ {id:'f10',cat:'mad',name:'Postej på dåse (leverpostej eller paté)',base:2,mode:'pd',unit:'dåser à ca. 125 g',prio:'must',exp:1,shelf:'1–3 år',use:'F3'},
+ {id:'f11',cat:'mad',name:'Confit de canard (dåse med 4 ben)',base:1,mode:'pd',unit:'dåse',prio:'must',exp:1,shelf:'se datomærke',use:'A1'},
+ {id:'f12',cat:'mad',name:'Hakkede tomater',base:4,mode:'pd',unit:'dåser à 400 g',prio:'must',exp:1,shelf:'2–3 år',use:'A1, A2, A3'},
+ {id:'f13',cat:'mad',name:'Tomatpuré',base:1,mode:'pd',unit:'lille dåse à 70 g',prio:'rec',exp:1,shelf:'2 år',use:'A1'},
+ {id:'f14',cat:'mad',name:'Kidneybønner',base:1,mode:'pd',unit:'dåse à 400 g',prio:'must',exp:1,shelf:'2–4 år',use:'F2'},
+ {id:'f15',cat:'mad',name:'Kikærter',base:2,mode:'pd',unit:'dåser à 400 g',prio:'must',exp:1,shelf:'2–4 år',use:'F2, A3'},
+ {id:'f16',cat:'mad',name:'Hvide bønner',base:3,mode:'pd',unit:'dåser à 400 g',prio:'must',exp:1,shelf:'2–4 år',use:'F2, A1'},
+ {id:'f17',cat:'mad',name:'Majs',base:1,mode:'pd',unit:'dåse à ca. 340 g',prio:'rec',exp:1,shelf:'2–4 år',use:'F1'},
+ {id:'f23',cat:'mad',name:'Kokosmælk',base:1,mode:'pd',unit:'dåse à 400 ml',prio:'rec',exp:1,shelf:'1–2 år',use:'A3'},
+ {id:'f26',cat:'mad',name:'Ferskner i dåse',base:1,mode:'pd',unit:'dåse à ca. 410 g',prio:'rec',exp:1,shelf:'2–3 år',use:'M1'},
+ {id:'f27',cat:'mad',name:'Frugtcocktail',base:1,mode:'pd',unit:'dåse à ca. 820 g',prio:'rec',exp:1,shelf:'2–3 år',use:'M2'},
+ {id:'f28',cat:'mad',name:'Æblemos',base:1,mode:'pd',unit:'glas à ca. 500–700 g',prio:'rec',exp:1,shelf:'1–2 år',use:'M3'},
+ {id:'f29',cat:'mad',name:'Rosiner',base:1,mode:'pd',unit:'pakke à ca. 250 g',prio:'rec',exp:1,shelf:'12 mdr',use:'M1, snacks'},
+ {id:'f31',cat:'mad',name:'UHT-mælk eller havredrik',base:4,mode:'pd',unit:'× 1 L',prio:'must',exp:1,rot:'kvartal',shelf:'UHT ca. 3 mdr, havredrik 9–12 mdr',use:'M1, M3, kaffe',note:'Havredrik holder 3–4 gange længere end UHT. Vælg havredrik, hvis I ikke bruger UHT i hverdagen.'},
+ {id:'f33',cat:'mad',name:'Mayonnaise',base:1,mode:'pd',unit:'tube à ca. 170 g',prio:'rec',exp:1,shelf:'6–12 mdr',use:'F1',note:'Åbnet mayonnaise tåler ikke dage uden køl. Brug hele tuben ved måltidet.'},
+ {id:'f34',cat:'mad',name:'Jordnøddesmør (peanutbutter)',base:1,mode:'pd',unit:'glas à ca. 350 g',prio:'rec',exp:1,shelf:'9–12 mdr',use:'M2'},
+ {id:'f35',cat:'mad',name:'Honning',base:1,mode:'pd',unit:'glas à ca. 450 g',prio:'rec',exp:1,shelf:'2+ år',use:'M1, M2'},
+ {id:'f37',cat:'mad',name:'Mandler',base:1,mode:'pd',unit:'pose à 200 g',prio:'rec',exp:1,shelf:'9–12 mdr',use:'M1, snacks'},
+ {id:'f18',cat:'mad',name:'Grillede peberfrugter',base:1,mode:'pd',unit:'glas à ca. 280 g',prio:'rec',exp:1,shelf:'1–2 år',use:'F2'},
+ {id:'f19',cat:'mad',name:'Sorte oliven',base:1,mode:'pd',unit:'glas à ca. 150 g drænet',prio:'rec',exp:1,shelf:'1–2 år',use:'F2, A2'},
+ {id:'f20',cat:'mad',name:'Kapers',base:1,mode:'pd',unit:'lille glas',prio:'rec',exp:1,shelf:'1–2 år',use:'A2'},
+ {id:'f21',cat:'mad',name:'Agurkesalat',base:1,mode:'pd',unit:'glas à ca. 550 g',prio:'rec',exp:1,shelf:'1 år',use:'F1'},
+ {id:'f22',cat:'mad',name:'Rødbeder',base:1,mode:'pd',unit:'glas à ca. 550 g',prio:'rec',exp:1,shelf:'1–2 år',use:'F3'},
+ {id:'f24',cat:'mad',name:'Karrypasta',base:1,mode:'pd',unit:'glas',prio:'rec',exp:1,shelf:'1–2 år',use:'A3'},
+ {id:'f30',cat:'mad',name:'Tørrede abrikoser eller dadler',base:1,mode:'pd',unit:'pose à ca. 300 g',prio:'rec',exp:1,shelf:'9–12 mdr',use:'Snacks'},
+ {id:'f38',cat:'mad',name:'Valnødder',base:1,mode:'pd',unit:'pose à 100 g',prio:'rec',exp:1,shelf:'6–9 mdr',use:'M3'},
+ {id:'f39',cat:'mad',name:'Blandede nødder',base:1,mode:'pd',unit:'pose à 500 g',prio:'rec',exp:1,shelf:'6–12 mdr',use:'Snacks'},
+ {id:'f41',cat:'mad',name:'Müslibarer',base:12,mode:'pd',unit:'stk.',prio:'rec',exp:1,shelf:'6–9 mdr',use:'Snacks'},
+ {id:'f43',cat:'mad',name:'Pulverkaffe (eller formalet kaffe + stempelkande)',base:1,mode:'pd',unit:'glas à 100 g',prio:'rec',exp:1,shelf:'1–2 år',use:'Hver dag'},
+ {id:'f44',cat:'mad',name:'Te',base:1,mode:'pd',unit:'æske à 40 breve',prio:'rec',exp:1,shelf:'1–2 år',use:'Hver dag'},
+ {id:'f25',cat:'mad',name:'Mango chutney',base:1,mode:'pd',unit:'glas',prio:'nice',exp:1,shelf:'1–2 år',use:'A3'},
+ {id:'f32',cat:'mad',name:'Revet parmesan, holdbar i stuetemperatur',base:1,mode:'pd',unit:'bøtte',prio:'nice',exp:1,shelf:'6–12 mdr',use:'A2'},
+ {id:'f36',cat:'mad',name:'Marmelade',base:1,mode:'pd',unit:'glas',prio:'nice',exp:1,shelf:'1–2 år',use:'M2'},
+ {id:'f40',cat:'mad',name:'Mørk chokolade',base:4,mode:'pd',unit:'plader à 100 g',prio:'nice',exp:1,shelf:'12+ mdr',use:'Snacks'},
+ {id:'f42',cat:'mad',name:'Kiks (Marie- eller havrekiks)',base:2,mode:'pd',unit:'pakker',prio:'nice',exp:1,shelf:'6–12 mdr',use:'Snacks'},
+ {id:'f45',cat:'mad',name:'Kakaopulver',base:1,mode:'pd',unit:'pakke',prio:'nice',exp:1,shelf:'1–2 år',use:'Snacks'},
+ {id:'f46',cat:'mad',name:'Juice i karton (holdbar)',base:4,mode:'pd',unit:'× 1 L',prio:'nice',exp:1,shelf:'6–12 mdr',use:'Hver dag'},
+ // MADLAVNING
+ {id:'k01',cat:'madlavning',name:'Primus PrimeTech med termotaske (har I)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder: kunne koge vand uden strøm',note:'Manualen: kun til brug i et godt ventileret område. Lav mad udendørs, fx i læ på terrassen eller i en åben carport. Ved åbent vindue kun i nødstilfælde, kortvarigt og aldrig i et rum, hvor nogen sover. Grill må aldrig bruges indendørs.'},
+ {id:'k02',cat:'madlavning',name:'Gasdåser med skruegevind (EN 417), 300 g',base:3,mode:'gas',unit:'dåser',prio:'must',src:'Eget forslag',note:'3-døgnsplanen bruger ca. 250 g (estimat). Opbevar dem indendørs: kold gas giver lavt tryk.'},
+ {id:'k03',cat:'madlavning',name:'Manuel dåseåbner',base:2,mode:'f',unit:'stk.',prio:'must',src:'Eget forslag',note:'Kritisk: planen har ca. 35 dåser og glas.'},
+ {id:'k04',cat:'madlavning',name:'Tændstikker (2 æsker) + stormlighter',base:3,mode:'f',unit:'stk.',prio:'must',src:'Myndigheder (tændstikker)'},
+ {id:'k05',cat:'madlavning',name:'Termokande, 1 L',base:2,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag',note:'Kog vand én gang til flere kopper. Sparer gas.'},
+ {id:'k06',cat:'madlavning',name:'Engangstallerkener, -bestik og køkkenrulle',base:1,mode:'d',unit:'sæt pr. 3 døgn',prio:'nice',src:'Eget forslag',note:'Sparer opvaskevand.'},
+ // LYS OG STRØM
+ {id:'l01',cat:'lys',name:'Pandelampe',base:4,mode:'p',unit:'stk.',prio:'must',src:'Myndigheder (lommelygte)',note:'Én pr. person. Frigiver hænderne ved madlavning.'},
+ {id:'l03',cat:'lys',name:'Batterier AA, lithium',base:2,mode:'d',unit:'pakker',prio:'must',src:'Myndigheder (batterier)',exp:1,note:'Lithium holder 10+ år på lager og tåler kulde bedre end alkaline. Tjek, hvilke batterier radio og lamper bruger.'},
+ {id:'l04',cat:'lys',name:'Batterier AAA, lithium',base:2,mode:'d',unit:'pakker',prio:'must',src:'Myndigheder (batterier)',exp:1},
+ {id:'l06',cat:'lys',name:'Powerbank, 20.000 mAh, fuldt opladet',base:2,mode:'f',unit:'stk.',prio:'must',src:'Myndigheder',rot:'kvartal',note:'Ca. 4 mobilopladninger pr. stk. (estimat). Oplad til 100 % hvert kvartal. Ved 7 døgn: overvej 3–4 stk. eller en solcellelader.'},
+ {id:'l02',cat:'lys',name:'LED-lanterne',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag',note:'Rumlys uden brandfare.'},
+ {id:'l07',cat:'lys',name:'Ladekabler til alle telefoner + USB-ladestik til bilen, opbevaret ved powerbanks',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag'},
+ {id:'l05',cat:'lys',name:'Stearinlys og fyrfadslys',base:1,mode:'f',unit:'pakke af hver',prio:'nice',src:'Myndigheder (valgfrit)',note:'Kun på fast underlag, væk fra gardiner og tæpper, og aldrig uden opsyn.'},
+ // KOMMUNIKATION
+ {id:'c01',cat:'kom',name:'FM-radio med håndsving, solcelle eller batteri',base:1,mode:'f',unit:'stk.',prio:'must',src:'Myndigheder',rot:'kvartal',note:'DR sender myndighedernes beredskabsmeddelelser på radio, hvis andre systemer er nede. Gem DR P4 København (96,5 MHz) som forvalg. Bilradioen er backup.'},
+ {id:'c02',cat:'kom',name:'Printet nødhæfte med telefonnumre og aftaler (fra denne app)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder: vigtige numre på papir',note:'Brug knappen "Print nødhæfte". Læg ét eksemplar i beredskabskassen og ét på køleskabet.'},
+ {id:'c03',cat:'kom',name:'S!RENEN slået til på alle telefoner (cell broadcast)',base:1,mode:'bool',unit:'',prio:'rec',src:'Politiet / S!RENEN',note:'Telefonen skal være tændt for at modtage advarslen. Tjek indstillingen for nødadvarsler på hver telefon.'},
+ {id:'c04',cat:'kom',name:'Ældre mobiltelefon med lang batteritid',base:1,mode:'f',unit:'stk.',prio:'nice',src:'Bolius'},
+ // MEDICIN
+ {id:'m01',cat:'med',name:'Fast medicin (se Husstand & medicin)',base:0,mode:'meds',unit:'',prio:'must',src:'Myndigheder: mindst 3 døgn',note:'Planen sigter efter 7 døgn. Status beregnes ud fra medicinlisten.'},
+ {id:'m02',cat:'med',name:'Førstehjælpskasse: plastre, kompresser, elastikbind, gaze, sårrens og desinfektion',base:1,mode:'f',unit:'kasse',prio:'must',src:'Myndigheder',exp:1},
+ {id:'m06',cat:'med',name:'Medicinske jodtabletter (fra apoteket)',base:0,mode:'iodine',unit:'personer dækket',prio:'must',src:'Myndigheder (evt., under 40 år)',exp:1,note:'Kun til personer under 40 år, gravide og ammende. Tages kun efter myndighedernes besked. Det er kun medicinske jodtabletter, der virker. Kosttilskud med jod gør ikke.'},
+ {id:'m03',cat:'med',name:'Smertestillende (paracetamol og/eller ibuprofen)',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1},
+ {id:'m04',cat:'med',name:'Antihistamin',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1},
+ {id:'m05',cat:'med',name:'Termometer (batteri eller analogt)',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag'},
+ {id:'m07',cat:'med',name:'Væskeerstatning (pulver) mod diarré og opkast',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1,note:'Dårlig hygiejne og vand øger risikoen for maveinfektion i en krise.'},
+ {id:'m09',cat:'med',name:'Førstehjælpskursus for alle voksne, genopfrisket hvert 2. år',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag'},
+ {id:'m08',cat:'med',name:'Ekstra briller, kontaktlinser og høreapparatbatterier (efter behov)',base:1,mode:'bool',unit:'',prio:'nice',src:'Eget forslag'},
+ // HYGIEJNE
+ {id:'h01',cat:'hyg',name:'Toiletpapir',base:12,mode:'pd',unit:'ruller',prio:'must',src:'Myndigheder'},
+ {id:'h02',cat:'hyg',name:'Håndsprit, 500 ml',base:2,mode:'pd',unit:'flasker',prio:'must',src:'Myndigheder',exp:1,note:'Erstatter håndvask og sparer vand.'},
+ {id:'h03',cat:'hyg',name:'Vådservietter',base:4,mode:'pd',unit:'pakker',prio:'must',src:'Myndigheder'},
+ {id:'h04',cat:'hyg',name:'Bind og tamponer (efter behov)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder'},
+ {id:'h05',cat:'hyg',name:'Nødtoilet: spand med låg, kraftige affaldssække (1 rulle ekstra) og kattegrus',base:1,mode:'f',unit:'sæt',prio:'rec',src:'Eget forslag',note:'Hvis vand og kloak svigter. Se Viden → Hygiejne og nødtoilet.'},
+ {id:'h06',cat:'hyg',name:'Engangshandsker',base:1,mode:'f',unit:'æske',prio:'rec',src:'Eget forslag',note:'Til nødtoilet, affald og førstehjælp.'},
+ // VARME
+ {id:'v01',cat:'varme',name:'Tæpper, dyner, uldundertøj og huer',base:4,mode:'p',unit:'sæt (ét pr. person)',prio:'must',src:'Myndigheder',note:'Saml jer i ét rum, hvis kulden varer.'},
+ {id:'v02',cat:'varme',name:'Sovepose (komfort ca. 0 °C)',base:4,mode:'p',unit:'stk.',prio:'rec',src:'Eget forslag',note:'I har sandsynligvis allerede udstyr fra bjergture.'},
+ {id:'v03',cat:'varme',name:'Gaffatape og et par ekstra tæpper til at tætne døre og utætte vinduer',base:1,mode:'f',unit:'sæt',prio:'nice',src:'Bolius (tætning med tæpper)'},
+ // BETALING
+ {id:'b01',cat:'bet',name:'Kontanter i mønter og små sedler',base:250,mode:'cash',unit:'kr.',prio:'must',src:'Nationalbanken: pejlemærke 250 kr. pr. person',note:'Planen foreslår op mod ca. 2.000 kr. i alt (eget forslag). Små sedler gør det let for butikken at give tilbage.'},
+ {id:'b02',cat:'bet',name:'Fysiske betalingskort af forskellige mærker (fx Dankort + Visa/Mastercard)',base:2,mode:'f',unit:'kort',prio:'must',src:'Nationalbanken',note:'Husk PIN-koderne: offline-betaling kan kræve PIN. Mange Dankort og de fleste Mastercard kan ofte bruges offline. Spørg banken, om jeres Visa- eller Mastercard kan. Er kortet et Visa/Dankort, så hav også et separat Visa- eller Mastercard (Nationalbanken).'},
+ {id:'b03',cat:'bet',name:'MobilePay eller mobilbank installeret',base:1,mode:'bool',unit:'',prio:'must',src:'Nationalbanken'},
+ // DOKUMENTER
+ {id:'d02',cat:'dok',name:'Kopi af pas/kørekort, sundhedskort, forsikringspolicer og receptliste',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag',note:'På papir i en lynlåspose eller på en krypteret USB-nøgle i beredskabskassen.'},
+ {id:'d03',cat:'dok',name:'Familieaftale: mødested og hvem ringer til hvem (udfyldt i appen)',base:1,mode:'bool',unit:'',prio:'must',src:'Eget forslag'},
+ {id:'d04',cat:'dok',name:'Aftale med en eller to naboer om at hjælpe hinanden',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder: hjælp familie, naboer og venner'},
+ // BRÆNDEOVN
+ {id:'br01',cat:'braende',name:'Tørt brænde (højst 18 % fugt), indendørs eller under tag',base:45,mode:'d',unit:'kg',prio:'must',src:'Eget forslag (mængde er et groft estimat)',note:'Uden strøm stopper husets varmekilde sandsynligvis, og så er ovnen jeres eneste varme. Mit estimat: 15–30 kg pr. døgn ved fyring i ét rum hele dagen. En brændesæk på 40 L vejer ca. 12–15 kg. Mål jeres eget forbrug en kold weekend, og ret tallet.'},
+ {id:'br02',cat:'braende',name:'Optændingsblokke og pindebrænde',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag'},
+ {id:'br04',cat:'braende',name:'Askespand i metal med låg',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag',note:'Aske kan gløde i dagevis. Stil spanden udenfor på ikke-brændbart underlag.'},
+ {id:'br05',cat:'brand',name:'Røgalarmer testet (mindst én pr. etage, ikke lige ved ovnen)',base:1,mode:'bool',unit:'',prio:'rec',src:'Bolius',rot:'halvaar',note:'Er røgalarmerne tilsluttet 230 V, så tjek, at de har batteribackup.'},
+ {id:'br07',cat:'brand',name:'Brandtæppe i køkkenet eller ved brændeovnen',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag',note:'Brændeovn, gasblus og stearinlys i samme krise øger brandrisikoen.'},
+ {id:'br08',cat:'brand',name:'Håndildslukker (fx 6 kg pulver eller skum) med gyldigt eftersyn',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag'},
+ {id:'br06',cat:'braende',name:'Skorsten fejet og ovn efterset inden for det seneste år',base:1,mode:'bool',unit:'',prio:'rec',src:'Bolius',rot:'aar'},
+ {id:'br03',cat:'braende',name:'Ildfaste handsker',base:1,mode:'f',unit:'par',prio:'nice',src:'Eget forslag'},
+ // HUS OG HAVE
+ {id:'hu04',cat:'hus',name:'Alle voksne ved, hvor hovedvandhanen, eltavlen og varmtvandsbeholderens tømmehane sidder',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag',note:'Skriv placeringerne under Hus & varme.'},
+ {id:'hu01',cat:'hus',name:'Regnvandstønde eller spande til toiletskyl',base:1,mode:'bool',unit:'',prio:'rec',src:'Bolius',note:'Regnvand bruges til toiletskyl og vask. Koges, hvis det skal bruges til mad.'},
+ {id:'hu02',cat:'hus',name:'Køle- og frysetermometer (analogt)',base:2,mode:'f',unit:'stk.',prio:'rec',src:'Bolius'},
+ {id:'hu03',cat:'hus',name:'Fryseelementer, der ligger i fryseren',base:4,mode:'f',unit:'stk.',prio:'rec',src:'Bolius'},
+ {id:'hu06',cat:'hus',name:'Beredskabskasser står på hylder eller paller, ikke på kældergulvet',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag',note:'Ved skybrud og strømsvigt kan kloakpumper stoppe og vand løbe tilbage i kælderen.'},
+ {id:'hu05',cat:'hus',name:'Presenning, strips og ekstra gaffatape',base:1,mode:'f',unit:'sæt',prio:'nice',src:'Eget forslag',note:'Til stormskader og utætte vinduer.'},
+ // HUSDYR
+ {id:'dy01',cat:'dyr',name:'Foder til 14 døgn (se Husstand → Husdyr)',base:1,mode:'bool',unit:'',prio:'must',src:'Dyreværnet: 7–14 døgn',note:'Myndighederne nævner vand og foder til husdyr. Dyreværnet anbefaler forsyninger til 7–14 dage.'},
+ {id:'dy02',cat:'dyr',name:'Medicin til dyrene til 2 uger (hvis relevant)',base:1,mode:'bool',unit:'',prio:'rec',src:'Dansk Kennel Klub'},
+ {id:'dy03',cat:'dyr',name:'Line, transportkasse og et tæppe',base:1,mode:'bool',unit:'',prio:'rec',src:'Dansk Kennel Klub'},
+ {id:'dy04',cat:'dyr',name:'Dyrene er chippede og registrerede med aktuelt telefonnummer',base:1,mode:'bool',unit:'',prio:'rec',src:'Dyreværnet'},
+ {id:'dy05',cat:'dyr',name:'Kattegrus, poser og ekstra skåle',base:1,mode:'bool',unit:'',prio:'nice',src:'Eget forslag'},
+ // EVAKUERING
+ {id:'e02',cat:'evak',name:'Bilen holdes mindst halvt tanket eller elbilen mindst halvt opladet',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag',note:'Bilen er radio, oplader, varmestue og evakueringsmiddel.'},
+ {id:'e01',cat:'evak',name:'Evakueringstaske pakket pr. person (indhold under Viden)',base:4,mode:'p',unit:'tasker',prio:'rec',src:'Eget forslag',note:'Til hvis I skal forlade hjemmet med kort varsel.'},
+ // BASIS
+ ...[['Salt','M3, F1, F2, A1–A3'],['Sort peber','F1, F2, A1, A2'],['Brun farin','M3'],['Olivenolie (ca. 135 ml i alt)','F2, A2, A3'],['Rødvinseddike eller anden eddike','F2'],['Bouillonterninger (2 stk.)','A2, A3'],['Sennep','F3'],['Kanel, stødt','M1, M3'],['Spidskommen, stødt','A3'],['Paprika','A1'],['Chiliflager','A2'],['Tørret oregano','F2, A1, A2'],['Løgpulver','A1'],['Hvidløgspulver','A1, A2, A3'],['Ingefær, stødt','A3'],['Karry','F1, A3']].map((x,i)=>({id:'bs'+(i+1),cat:'basis',name:x[0],base:1,mode:'bool',unit:'',prio:'basis',src:'Forudsat i hjemmet',use:x[1],exp:1,shelf:'krydderier mister smag efter 1–2 år'})),
+ ...[['Stor skål med låg (kolde havregryn)'],['Kniv, skærebræt, grydeske, øse og dejskraber'],['Dl-mål, spiseske og teske'],['Dorslag (eller dåselåget) til at dræne bønner og fisk'],['Kopper og en ekstra gryde på 3–4 L som reserve']].map((x,i)=>({id:'bk'+(i+1),cat:'basis',name:x[0],base:1,mode:'bool',unit:'',prio:'basis',src:'Forudsat i hjemmet'}))
+];
+
+const MENU = [
+ {d:1,m:'Morgen',r:'M1',t:'Kolde havregryn med ferskner, rosiner og mandler',h:'Nej',k:750},
+ {d:1,m:'Frokost',r:'F1',t:'Tunsalat med majs på knækbrød + agurkesalat',h:'Nej',k:650},
+ {d:1,m:'Aften',r:'A1',t:'Confit de canard med hvide bønner i tomat og couscous',h:'Ja, 20 min',k:null},
+ {d:2,m:'Morgen',r:'M2',t:'Knækbrød med jordnøddesmør og honning + frugtcocktail',h:'Nej',k:700},
+ {d:2,m:'Frokost',r:'F2',t:'Middelhavs-bønnesalat med makrel i tomat',h:'Nej',k:725},
+ {d:2,m:'Aften',r:'A2',t:'Pasta puttanesca med tun i én gryde',h:'Ja, 15 min',k:900},
+ {d:3,m:'Morgen',r:'M3',t:'Varm havregrød med æblemos, kanel og valnødder',h:'Ja, 5 min',k:625},
+ {d:3,m:'Frokost',r:'F3',t:'Dansk dåsefrokost: postej, sild i tomat, rødbeder',h:'Nej',k:625},
+ {d:3,m:'Aften',r:'A3',t:'Rød linse-kokoskarry med kikærter og couscous',h:'Ja, 20 min',k:950}
+];
+
+/* Ingredienser: [mængde, enhed, tekst]. mængde null = vises uskaleret */
+const RECIPES = {
+ M1:{title:'Kolde havregryn med ferskner og mandler',meta:'10 min · ingen varme · vand: 0 L',water:0,
+  ing:[[320,'g','havregryn'],[1,'L','UHT-mælk eller havredrik'],[100,'g','rosiner'],[100,'g','mandler, groft hakket'],[4,'spsk','honning'],[1,'tsk','kanel'],[1,'dåse','ferskner (ca. 410 g)']],
+  steps:['Rør havregryn, mælk, rosiner, kanel og halvdelen af honningen sammen i en stor skål aftenen før.','Dæk til og stil skålen det koldeste sted i huset. Er rummet over ca. 15 °C, så rør i stedet blandingen 30 min. før servering.','Skær ferskner i tern. Rør frugtsaften i grynene og top med ferskner, mandler og resten af honningen.']},
+ M2:{title:'Knækbrød med jordnøddesmør og honning + frugtcocktail',meta:'5 min · ingen varme · vand: 0 L',water:0,
+  ing:[[250,'g','knækbrød (ca. 16–20 skiver)'],[200,'g','jordnøddesmør'],[4,'spsk','honning eller marmelade'],[1,'dåse','frugtcocktail (ca. 820 g)']],
+  steps:['Smør knækbrødet med jordnøddesmør og dryp med honning eller marmelade.','Fordel frugtcocktail i kopper. Drik saften med: den tæller som væske og sparer vand.']},
+ M3:{title:'Varm havregrød med æblemos, kanel og valnødder',meta:'10 min · 5 min på blus · vand: 1 L',water:1,
+  ing:[[320,'g','havregryn'],[1,'L','vand'],[0.5,'L','UHT-mælk eller havredrik'],[0.5,'tsk','salt'],[2,'tsk','kanel'],[3,'spsk','brun farin'],[1,'glas','æblemos'],[100,'g','valnødder, groft hakket']],
+  steps:['Bring vand og salt i kog i varmevekslergryden. Tilsæt havregryn og kog 2 min. under omrøring.','Sæt låg på, sluk blusset og sæt gryden i termotasken i 5–10 min. Det sparer gas.','Rør den kolde mælk i, så grøden bliver lun og cremet.','Bland kanel og brun farin. Top hver portion med æblemos, kanelsukker og valnødder.']},
+ F1:{title:'Tunsalat med majs på knækbrød',meta:'10 min · ingen varme · vand: 0 L',water:0,
+  ing:[[3,'dåser','tun i vand (à ca. 185 g)'],[1,'dåse','majs (ca. 340 g)'],[170,'g','mayonnaise (1 lille tube)'],[0.5,'tsk','karry'],[null,'','Salt og peber'],[250,'g','knækbrød'],[1,'glas','agurkesalat']],
+  steps:['Dræn tun og majs grundigt.','Rør mayonnaise med karry. Vend tun og majs i og smag til med salt og peber.','Server på knækbrød med agurkesalat ovenpå.'],
+  tip:'Åbnet mayonnaise tåler ikke at stå uden køl i dagevis. Brug hele tuben ved måltidet.'},
+ F2:{title:'Middelhavs-bønnesalat med makrel i tomat',meta:'15 min · ingen varme · vand: 0 L',water:0,
+  ing:[[1,'dåse','kikærter (400 g)'],[1,'dåse','kidneybønner (400 g)'],[1,'dåse','hvide bønner (400 g)'],[1,'glas','grillede peberfrugter (ca. 280 g)'],[75,'g','sorte oliven (halvdelen af glasset)'],[4,'spsk','olivenolie'],[2,'spsk','rødvinseddike'],[1,'tsk','tørret oregano'],[0.5,'tsk','salt'],[null,'','Lidt peber'],[2,'dåser','makrel i tomat (à ca. 125 g)'],[200,'g','knækbrød']],
+  steps:['Dræn bønnerne godt. Spring skylningen over for at spare vand.','Skær peberfrugterne i strimler og halvér oliverne.','Pisk olie, eddike, oregano, salt og peber sammen. Vend det hele og lad salaten trække 10 min.','Server med makrel og knækbrød. Tomatsaucen fra makrellen kan vendes i salaten.']},
+ F3:{title:'Dansk dåsefrokost: postej, sild i tomat og rødbeder',meta:'10 min · ingen varme · vand: 0 L',water:0,
+  ing:[[2,'dåser','postej (à ca. 125 g)'],[2,'dåser','sild i tomat (eller sardiner i olie)'],[1,'glas','rødbeder (ca. 550 g)'],[250,'g','knækbrød'],[null,'','Sennep (basis)']],
+  steps:['Anret alt på et bræt, så hver tager selv.','Postej på knækbrød med rødbeder ovenpå.','Sild i tomat på knækbrød med en klat sennep. Brug evt. rester af oliven og peberfrugt fra F2.']},
+ A1:{title:'Confit de canard med hvide bønner i tomat og couscous',meta:'30 min · ca. 20 min på blus · vand: 0,4 L',water:0.4,
+  ing:[[1,'dåse','confit de canard (4 ben)'],[2,'dåser','hvide bønner (à 400 g), drænet'],[1,'dåse','hakkede tomater'],[1,'lille dåse','tomatpuré (70 g)'],[1,'tsk','paprika'],[1,'tsk','tørret oregano'],[1,'tsk','løgpulver'],[1,'tsk','hvidløgspulver'],[300,'g','couscous'],[375,'ml','vand'],[null,'','Salt og sort peber']],
+  steps:['Kog vandet, og hæld det over couscous, 1 tsk fedt fra dåsen og et nip salt i en skål. Dæk med en tallerken.','Tag benene op af dåsen, og skrab fedtet af dem. Smelt 1 spsk af fedtet i en gryde, og steg benene med skindsiden nedad i 3–4 min. til sprødt skind. Vend dem 2 min. Tag dem op, og hold dem varme under låg.','Rist tomatpuré og krydderier i gryden med lidt af fedtet i 1 min.','Tilsæt hakkede tomater og bønner. Kog op, og lad det simre under låg i 10 min. Smag til med peber og salt. Confit er salt, så smag først.','Løsn couscousen med en gaffel. Server bønnerne over couscous med et confit-ben pr. person.'],
+  tip:'Gem resten af andefedtet i dåsen. Det holder sig i flere dage koldt og kan bruges til at stege i.'},
+ A2:{title:'Pasta puttanesca med tun i én gryde',meta:'20 min · ca. 15 min på blus · vand: 0,9 L',water:0.9,
+  ing:[[500,'g','penne'],[2,'dåser','hakkede tomater'],[900,'ml','vand'],[1,'stk.','bouillonterning'],[3,'spsk','olivenolie'],[1,'tsk','hvidløgspulver'],[1,'tsk','chiliflager'],[2,'tsk','tørret oregano'],[75,'g','sorte oliven (resten af glasset)'],[2,'spsk','kapers'],[2,'dåser','tun i olie (à ca. 185 g)'],[null,'','Holdbar revet parmesan, salt og peber']],
+  steps:['Kom pasta, tomater, vand, bouillon, olie og krydderier i gryden. Kog op under omrøring.','Lad det simre 12–14 min. uden låg og rør hvert 2. minut, til pastaen er mør og væden næsten optaget. Tilsæt en sjat vand, hvis den hænger fast.','Vend oliven, kapers og tun med lidt af olien i. Varm 1 min.','Server med parmesan og peber.'],
+  tip:'Metoden bruger 0,9 L vand mod ca. 4–5 L ved almindelig pastakogning. På PrimeTech: lav den i to hold (se Madlavning & gas).'},
+ A3:{title:'Rød linse-kokoskarry med kikærter og couscous',meta:'30 min · ca. 20 min på blus · vand: 1,1 L',water:1.1,
+  ing:[[400,'g','couscous'],[500,'ml','vand til couscous'],[1,'spsk','olivenolie til couscous'],[0.5,'tsk','salt'],[1,'spsk','olivenolie'],[2,'spsk','karrypasta (eller 3 tsk karry)'],[1,'tsk','spidskommen'],[1,'tsk','stødt ingefær'],[1,'tsk','hvidløgspulver'],[300,'g','røde linser'],[1,'dåse','kokosmælk (400 ml)'],[1,'dåse','hakkede tomater'],[600,'ml','vand'],[1,'stk.','bouillonterning'],[1,'dåse','kikærter, drænet'],[null,'','Salt'],[null,'','Evt. mango chutney']],
+  steps:['Kog først de 500 ml vand. Hæld det over couscous, olie og salt i en skål, dæk med en tallerken og lad det stå lunt, mens karryen koger.','Varm olien i gryden. Rist karrypasta og krydderier i 1 min.','Tilsæt linser (de behøver ikke skylning), kokosmælk, tomater, vand og bouillon. Kog op.','Lad det simre 15 min. under låg, og rør jævnligt. Tilsæt kikærterne de sidste 5 min. Smag til med salt. Gassparetip: lad det simre 5 min., og sæt gryden i termotasken i 20–25 min.','Løsn couscousen med en gaffel, og server med karry og mango chutney.']}
+};
+
+/* Scenarier for "Krise nu" */
+const SCEN = {
+ strom:{t:'Strømmen er gået',items:[
+  'Tjek, om det kun er jer: eltavlen (HPFI-relæ, sikringer) og om naboerne har lys.',
+  'Tænd FM-radioen: DR P4 København, 96,5 MHz. Lyt efter beredskabsmeddelelser.',
+  'Sæt telefonerne på strømbesparelse, og skru ned for lysstyrken. Oplad kun fra powerbank, når batteriet er under 30 % (eget råd).',
+  'Hold køleskab og fryser lukket. Læs termometrene: over 8 °C i køleskabet → tag maden ud og spis den. Over 0 °C i fryseren → spis eller kassér (Bolius).',
+  'Spis køle- og frysevarer først (dag 0). Lageret starter først, når de er brugt.',
+  'Fyld vanddunke, flasker og evt. badekar med hanevand, mens der stadig er tryk. Vandværker og kloakpumper kan stoppe, når strømmen går.',
+  'Tag stikket ud af følsom elektronik (computer, tv, router), så den ikke tager skade, når strømmen kommer tilbage (eget råd). Lad én lampe stå tændt, så I kan se, når strømmen kommer.',
+  'Find pandelamper og lanterne frem. Brug ikke stearinlys uden opsyn.',
+  'Spar på vandet: hæld ikke vand i afløbet under strømsvigt, da det kan belaste renseanlæg (Bolius).',
+  'Lav mad på PrimeTech udendørs, fx i læ på terrassen eller i en åben carport (Bolius). Ved åbent vindue kun i nødstilfælde, kortvarigt og aldrig i et rum, hvor nogen sover. Aldrig grill indendørs.',
+  'Medicin, der skal på køl (fx insulin): tjek pakningens regler for opbevaring uden køl, og ring til apoteket eller 1813 ved tvivl.',
+  'Om vinteren: brug en lukket kasse udendørs eller i et uopvarmet skur som køleskab, når det er 0–5 °C (eget råd).']},
+ vand:{t:'Vandet er væk eller forurenet',items:[
+  'Følg vandværkets besked. Får I en kogeanbefaling, så brug flaskevandet først. At koge alt drikkevand bruger ca. 140 g gas pr. døgn for 4 personer (estimat).',
+  'Hold tre slags vand adskilt: drikkevand, vand til madlavning (koges) og vand kun til toiletskyl og gulvvask (Bolius).',
+  'Tap vandet i rørene op i rene flasker og dunke til drikke og mad, hvis der stadig kommer lidt (Bolius).',
+  'Sluk for varmtvandsbeholderen. Vandet i den kan tappes til toiletskyl og gulvvask, ikke til drikke (Bolius).',
+  'Skyl kun ud, når det er nødvendigt. Brug det lille skyl, eller hæld en spand regnvand i kummen.',
+  'Svigter kloakken også: brug nødtoilettet (dobbelt pose + kattegrus). Se Viden → Hygiejne.',
+  'Brug håndsprit i stedet for håndvask, og engangsservice i stedet for opvask.',
+  'Når vandet kommer tilbage: gå huset igennem og luk vandhaner, der stod åbne. Lad vandet løbe, hvis det er brunt af rust, og tænd for varmtvandsbeholderen igen (Bolius).']},
+ varme:{t:'Varmen er væk (kulde)',items:[
+  'Tjek husets varmekilde (se Hus & varme). Fjernvarme, gasfyr og varmepumpe stopper typisk uden strøm.',
+  'Saml husstanden i ét rum, gerne med brændeovnen. Luk døre til resten af huset.',
+  'Tænd brændeovnen med tørt brænde og rigeligt med luft. Hold askespand og ildfaste handsker klar.',
+  'Tæt utætte døre og vinduer til de kolde rum med tæpper og håndklæder. Tæt aldrig rummet med brændeovnen helt: ovnen skal have frisk luft. Hold en friskluftventil eller et vindue på klem (eget råd). Træk gardinerne for, når det er mørkt, og fra, når solen skinner (Bolius).',
+  'Tag lag på: uldundertøj, hue og sokker. Sov gerne i soveposer i det varme rum, men lad brændeovnen brænde helt ud, før I sover. Skru aldrig ned for luften for at få gløderne til at holde natten over. Det giver kulilte (eget råd, bygger på Bolius\' fyringsråd).',
+  'Har brændeovnen en flad top, så brug den til at varme vand og holde gryder varme. Det sparer gas (eget råd).',
+  'Spis og drik varmt. Kroppen bruger mere energi i kulde, så brug snacks og varme drikke fra lageret.',
+  'Luft kort ud et par gange om dagen. Tør luft er lettere at varme op og mindsker risiko for skimmel (Bolius).',
+  'Gas- og petroleumsovne kun i godt ventilerede rum og aldrig i soverummet om natten. Aldrig grill indendørs (Bolius).',
+  'Hold øje med tegn på nedkøling: kulderystelser, sløret tale, kold og bleg hud, klodsethed (sundhed.dk).',
+  'Får flere hovedpine, kvalme eller svimmelhed på samme tid: tænk kulilte. Alle ud i frisk luft, sluk kilden, og luft ud. Ring Giftlinjen 82 12 12 12 eller 112 (eget råd, symptomer fra sundhed.dk).',
+  'Aftal en grænse for at forlade huset, fx under 12 °C inde i mere end et døgn, eller hvis nogen bliver syg. Tag så hen til familie eller til et varmested, kommunen anviser (eget råd; 12 °C er et eksempel).',
+  'Frost i rørene: falder temperaturen mod frysepunktet i rum med vandrør, så overvej at lukke hovedhanen og tømme installationen ved at åbne alle haner og skylle toiletterne ud. Tø aldrig rør op med varmepistol (TEKNIQ, Bolius).']},
+ sirene:{t:'Sirenen lyder / S!RENEN på telefonen',items:[
+  'Gå indenfor eller bliv indenfor.',
+  'Søg information hos DR eller TV 2: FM-radio (DR P4 København 96,5 MHz), tv, dr.dk, tv2.dk eller tekst-tv side 150.',
+  'Læs advarslen fra S!RENEN på telefonen: STOP. LÆS. REAGÉR. Følg anvisningerne præcist.',
+  'Sørg for, at alle i huset og naboerne har forstået signalet.',
+  'Ved røg eller udslip: luk døre og vinduer, og sluk ventilation og emhætte (eget råd, bygger på de tidligere officielle anvisninger).',
+  'Ring kun 112, hvis der er akut fare for liv.',
+  'Faren er forbi: én lang tone i 45 sekunder. Først da går I ud igen.']},
+ atom:{t:'Atomulykke / radioaktivt udslip',items:[
+  'Det vigtigste råd er at gå indenfor og blive der (myndighederne).',
+  'Luk døre og vinduer, og sluk ventilation (eget råd).',
+  'Tag IKKE jodtabletter, før myndighederne siger det. Når de siger det: kun personer under 40, gravide og ammende, og kun medicinske jodtabletter.',
+  'Følg Sundhedsstyrelsens anvisninger via DR, TV 2 og sst.dk.',
+  'Ophold jer midt i huset eller i kælderen, væk fra vinduer (eget råd).',
+  'Har nogen været udenfor: tag tøjet af ved døren, læg det i en pose, og vask hænder, ansigt og hår (eget råd).']},
+ betal:{t:'Internet, mobil eller betaling er nede',items:[
+  'Brug fysiske kort med PIN. Mange Dankort og de fleste Mastercard kan ofte bruges offline (Nationalbanken).',
+  'Brug kontanter i små sedler og mønter.',
+  'Mobilnettet kan være overbelastet: send sms frem for at ringe, og hold opkald korte.',
+  'Følg nyheder på FM-radio.',
+  'Del kun information fra troværdige kilder, så rygter ikke spredes (myndighederne).']},
+ flom:{t:'Skybrud, storm eller vand i kælderen',items:[
+  'Følg varsler på radio og fra kommunen.',
+  'Løft beredskabskasser, papirer og elapparater op fra kældergulvet nu (eget råd).',
+  'Luk højvandslukket eller kontraventilen i kælderen, hvis I har et (eget råd).',
+  'Gå aldrig ned i en oversvømmet kælder, før strømmen til kælderen er slået fra på eltavlen (eget råd).',
+  'Hold afstand til væltede træer og nedfaldne ledninger. Ring 112 ved fare.',
+  'Fastgør løse ting i haven før stormen. Tag billeder af skader til forsikringen (eget råd).']},
+ evak:{t:'I skal forlade hjemmet',items:[
+  'Følg myndighedernes anvisninger om hvor og hvordan.',
+  'Tag evakueringstaskerne, al fast medicin, telefoner, opladere, powerbanks, kontanter, kort og dokumentmappen.',
+  'Husdyr: line/transportkasse, foder, vand og medicin.',
+  'Sluk brændeovnen helt, sluk komfur og lys. Luk hovedvandhanen, hvis I er væk længe i frostvejr (eget råd).',
+  'Lås døren, og giv besked til familie og naboer om, hvor I tager hen (brug familieaftalen).']}
+};
+
+const ROTATION = [
+ ['Hver gang I tager noget fra lageret','1 min','Den brugte vare','Skriv den på indkøbslisten med det samme (markér "mangler" i appen). Nye varer bagerst, ældste forrest.'],
+ ['Kvartalsvis: ultimo marts, juni, september, december','15 min','UHT-mælk, powerbanks, radio, lygter','Brug mælken i hverdagen og køb ny. Oplad powerbanks til 100 %. Tænd radio og lygter.'],
+ ['Halvårligt: sidste søndag i marts og oktober','1–1½ time','Alt med under 6 mdr. til dato, vanddunke, fast medicin, basisvarer','Kør "Halvårsgennemgang" i appen. Varer med under 6 mdr. flyttes til hverdagskøkkenet og købes nye.'],
+ ['Årligt: oktober, før vinteren','2 timer','Fuld gennemgang inkl. udstyr','Som halvårligt, plus: test PrimeTech (O-ring og tænder), førstehjælpskasse, jodtabletter, skorsten fejet, røgalarmer, telefonliste og familieaftale. Spørg husstanden, om menuen stadig passer.']
+];
+
+/* ====== VIDEN: samlet opslagsværk. Kilde i parentes; (eget råd) og (estimat) er markeret. ====== */
+const VIDEN = [
+ {id:'numre',t:'Vigtige telefonnumre',h:`
+<table class="tbl"><tr><th>Nummer</th><th>Hvornår</th></tr>
+<tr><td><b>1-1-2</b></td><td>Kun ved akut fare for liv, brand eller alvorlig ulykke. Ikke-akutte opkald kan blokere linjerne. Er 112 nede, oplyser myndighederne alternative numre (myndighederne).</td></tr>
+<tr><td><b>114</b></td><td>Politiet, når det ikke haster.</td></tr>
+<tr><td><b>1813</b></td><td>Akuttelefonen i Region Hovedstaden ved akut sygdom og skade, der ikke er livstruende.</td></tr>
+<tr><td><b>82 12 12 12</b></td><td>Giftlinjen, døgnåben. Også ved mistanke om kulilteforgiftning.</td></tr></table>
+<p>Jeres egne kontakter står under <a href="#" data-go="kontakter">Kontakter & plan</a>.</p>`},
+ {id:'sirene',t:'Sirener og S!RENEN',h:`
+<ul>
+<li><b>Signal 1, gå ind:</b> tonen stiger hurtigt og falder langsomt i 45 sekunder. Gå ind, og søg information hos DR eller TV 2 (borger.dk).</li>
+<li><b>Signal 2, faren er forbi:</b> én lang, ensartet tone i 45 sekunder.</li>
+<li><b>S!RENEN</b> sender advarsler med lyd og tekst direkte til telefoner i området. Rådet er: STOP. LÆS. REAGÉR. Telefonen skal være tændt, men kræver ikke internet (borger.dk, Ingeniøren).</li>
+<li>Når politiet varsler, udsender de også en beredskabsmeddelelse via DR og TV 2. Den står også på tekst-tv side 150 (myndighederne).</li>
+<li>Sirenerne testes med lyd den første onsdag i maj kl. 12.</li>
+</ul>`},
+ {id:'radio',t:'Radio og information',h:`
+<ul>
+<li>Er andre systemer nede, sender DR myndighedernes beredskabsmeddelelser på radio. Brug en FM-radio på batteri, håndsving eller solcelle, eller bilradioen (myndighederne).</li>
+<li><b>DR P4 København: FM 96,5 MHz</b> (offentlige frekvenslister). Find den på jeres egen radio nu, og gem den som forvalg. Modtagelsen kan variere.</li>
+<li>Mobilnet og internet kan være forstyrret eller nede ved store og lange udfald (myndighederne).</li>
+<li>Del kun bekræftet information fra troværdige kilder, så rygter ikke spredes (myndighederne).</li>
+<li>Lyt til nyheder på faste tidspunkter, fx morgen, middag og aften, og sluk ellers for at spare batteri og nerver (eget råd).</li>
+</ul>`},
+ {id:'strom',t:'Strømsvigt',h:`
+<ul>
+<li>Hold køleskab og fryser lukket. Køleskabet: over 8 °C → tag maden ud og spis den først. Fryseren: over 0 °C → spis eller kassér indholdet (Bolius).</li>
+<li>Lad mad og fryseelementer ligge i fryseren så længe som muligt. Varer, der tåler at tø, lægges yderst. Hakket kød i midten, da det tør hurtigt (Bolius).</li>
+<li>Lav mad på stormkøkkenet udendørs, ellers risikerer I kulilteforgiftning (Bolius). Ved åbent vindue kun i nødstilfælde, kortvarigt og aldrig i et rum, hvor nogen sover (Primus-manualen: kun i godt ventileret område).</li>
+<li>Begræns vandforbruget. Pumper på vandværker og renseanlæg kan stoppe (Bolius).</li>
+<li>Nyere elbiler kan levere strøm via en V2L-adapter til opladning af telefon og computer (Bolius). Tjek, om jeres bil kan.</li>
+<li>Når strømmen kommer tilbage: rengør køleskab og fryser, og sæt følsom elektronik til igen én ting ad gangen (Bolius; det sidste er eget råd).</li>
+</ul>`},
+ {id:'vand',t:'Vandsvigt og drikkevand',h:`
+<ul>
+<li>Regn med 3 L drikkevand pr. person pr. døgn til drikke og madlavning, plus vand til husdyr (myndighederne).</li>
+<li>Flaskevand opbevares køligt og mørkt og kun til datomærket. Hanevand kan holde i flere måneder i en lukket, fødevaregodkendt beholder, køligt og mørkt (myndighederne).</li>
+<li>Rotér det opbevarede vand: brug det gamle til blomster, vask beholderen, og fyld den igen (myndighederne).</li>
+<li>Hold drikkevand, madvand (koges) og skyllevand adskilt (Bolius).</li>
+<li>Regnvand bruges til toiletskyl og vask, eller koges før madlavning (Bolius).</li>
+<li>Får I en kogeanbefaling fra vandværket, så følg den til punkt og prikke. PrimeTech koger 1 L på ca. 3,5 min.</li>
+<li>Spar vand: drik saften fra frugtdåser, spring skylning af bønner over, brug one-pot-retterne og engangsservice (planen).</li>
+</ul>`},
+ {id:'varme',t:'Kulde, varme og nedkøling',h:`
+<ul>
+<li>Brug tæpper, dyner og varmt tøj. Ved længere kulde: ophold jer primært i ét rum (myndighederne).</li>
+<li>Bor I i hus, holder vandet i rør og radiatorer på varmen længe. Luk andre rum af, når varmen er væk, og luft dem af og til mod skimmel (Bolius).</li>
+<li>Tæt træk med tæpper og håndklæder. Gardiner for om aftenen, fra i solskin (Bolius).</li>
+<li>Stearinlys og andre varmekilder aldrig nær gardiner, tæpper eller brændbart materiale. Altid på fast, stabilt underlag (myndighederne).</li>
+<li>Når varmen kommer igen: luft ud med gennemtræk, udluft radiatorerne, og tjek rør for frostskader og varmeanlægget for vandtab (Bolius).</li>
+</ul>
+<h4>Nedkøling (hypotermi)</h4>
+<ul>
+<li>Tegn: kulderystelser, sløret tale, unormalt langsom vejrtrækning, kold og bleg hud, tab af koordination. Den nedkølede opdager det ofte ikke selv (sundhed.dk).</li>
+<li>Førstehjælp: få personen ind i varmen, fjern vådt tøj, giv tørt tøj og tæpper, del evt. kropsvarme. Giv varme drikke, men ikke alkohol. Ring 1813 eller 112 ved påvirket bevidsthed (sundhed.dk).</li>
+</ul>`},
+ {id:'braende',t:'Brændeovn og kulilte',h:`
+<ul>
+<li>Fyr kun med rent, tørt og kløvet træ med højst 18 % fugt. Vådt træ giver dårlig forbrænding og sod i skorstenen (Bolius).</li>
+<li>Giv rigeligt med luft, både ved optænding og når der er fut i ovnen. Luk først spjældet, når flammerne er døde, og der ikke skal fyres mere (Bolius).</li>
+<li>Åbn ovndøren et par centimeter på klem først, så røgen ikke slår ud i stuen (Bolius).</li>
+<li>Aske kan gløde i dagevis: brug metalspand med låg, og stil den udenfor (eget råd).</li>
+</ul>
+<h4>Kulilte (CO)</h4>
+<ul>
+<li>Kulilte opstår ved ufuldstændig forbrænding og kan hverken ses, lugtes eller smages (sundhed.dk, Bolius).</li>
+<li>Symptomer: hovedpine (hyppigst), kvalme og svimmelhed, senere åndenød, brystsmerter, forvirring og bevidstløshed. Personer, der sover, mærker intet (sundhed.dk).</li>
+<li>Ved mistanke: kom ud i frisk luft, og sluk kilden. Søg læge eller ring til Giftlinjen 82 12 12 12. Ring 112 ved påvirket bevidsthed (sundhed.dk).</li>
+<li>Får flere i huset hovedpine, kvalme eller svimmelhed på samme tid, eller bliver det bedre udenfor: tænk kulilte. Alle ud i frisk luft, sluk kilden, og luft ud (eget råd).</li>
+<li>I har ingen kuliltealarm, så adfærd er jeres eneste værn: grill og kul aldrig indendørs, stormkøkkenet udendørs, brændeovnen med fuld luft og brændt ud før sengetid, og rummet med ovnen aldrig helt tætnet (eget råd).</li>
+</ul>`},
+ {id:'mad',t:'Fødevaresikkerhed uden køl',h:`
+<ul>
+<li>Dag 0: spis køle- og frysevarer først. Så rækker lageret reelt 4–5 døgn (planen).</li>
+<li>Køleskabet åbnes så lidt som muligt. Over 8 °C → tag maden ud (Bolius). Kød, fisk, rester og mejeriprodukter, der har været varme i flere timer, kasseres ved tvivl (eget råd).</li>
+<li>Om vinteren kan en lukket kasse udendørs eller i et uopvarmet skur bruges som køleskab ved 0–5 °C (eget råd).</li>
+<li>Åbnede dåser og glas spises samme dag. Mayonnaise og fisk må ikke stå over (planen).</li>
+<li>Opbevar lageret køligt, tørt og mørkt, og brug og erstat det løbende (myndighederne).</li>
+<li>Bulede, rustne eller svulmende dåser kasseres (eget råd).</li>
+</ul>`},
+ {id:'hyg',t:'Hygiejne og nødtoilet',h:`
+<ul>
+<li>Nødtoilet: træk to kraftige affaldssække over toiletkummen eller en spand. Kom kattegrus eller avispapir i efter hver brug. Bind sækken med dobbeltknude, læg den i en ekstra sæk, og stil den udenfor i en lukket beholder (DSB Norge, 72h.gov.cz).</li>
+<li>Tis og afføring holdes gerne adskilt: tis fylder mest og kan med begrænset skyl ofte stadig gå i toilettet, hvis kloakken virker (eget råd).</li>
+<li>Håndsprit efter toiletbesøg og før mad. Engangshandsker ved tømning af nødtoilet (eget råd).</li>
+<li>Hæld ikke vand i afløbet under et strømsvigt (Bolius).</li>
+</ul>`},
+ {id:'atom',t:'Atomulykke og jodtabletter',h:`
+<ul>
+<li>Det vigtigste råd ved en atomulykke er at blive indendørs. Følg myndighedernes anbefalinger og Sundhedsstyrelsens hjemmeside (myndighederne).</li>
+<li>Jodtabletter anbefales til personer under 40 år samt gravide og ammende. De skal kun tages efter myndighedernes besked (myndighederne, Sundhedsstyrelsen).</li>
+<li>Det er kun medicinske jodtabletter, der har effekt ved et atomudslip. Kosttilskud med jod virker ikke (Videnskab.dk).</li>
+<li>Over 40 år anbefales tabletterne ikke. Sundhedsstyrelsen vurderer, at de ikke har beskyttende effekt i den aldersgruppe (Ingeniøren).</li>
+<li>Jodtabletter beskytter kun mod radioaktivt jod, ikke mod andre radioaktive stoffer (norske sundhedsmyndigheder).</li>
+</ul>`},
+ {id:'betal',t:'Betaling',h:`
+<ul>
+<li>Hav mindst to fysiske betalingskort fra forskellige mærker, og husk PIN-koderne. Offline-kortbetaling virker de fleste steder kun med PIN (Nationalbanken).</li>
+<li>Mange Dankort og de fleste Mastercard kan ofte bruges offline. Spørg banken, om jeres Visa- eller Mastercard kan. Har I et samlet Visa/Dankort, så hav også et separat Visa- eller Mastercard (Nationalbanken).</li>
+<li>Hav et mindre beløb i mønter og små sedler. Pejlemærket er 250 kr. pr. person (Nationalbanken). Planen foreslår op mod 2.000 kr. for jer fire (eget forslag).</li>
+<li>Hav en mobilbetaling, der laver kontooverførsler, fx MobilePay (Nationalbanken).</li>
+</ul>`},
+ {id:'dyr',t:'Husdyr',h:`
+<ul>
+<li>Der findes intet offentligt beredskab for kæledyr. Dyreværnet anbefaler forsyninger til 7–14 dage.</li>
+<li>Vand til hunde: ca. 1 L pr. 10 kg kropsvægt pr. døgn. En hund på størrelse med en labrador drikker ca. 3–4 L (Dansk Kennel Klub).</li>
+<li>Medicin til dyrene til mindst 2 uger og et lille førstehjælpskit (Dansk Kennel Klub).</li>
+<li>Aftal med mindst to personer, der kan passe dyrene, hvis I ikke kan komme hjem (Dansk Kennel Klub).</li>
+<li>Alle kæledyr bør være chippede og registrerede (Dyreværnet).</li>
+</ul>`},
+ {id:'forste',t:'Førstehjælp',h:`
+<ul>
+<li><b>Bevidstløs, trækker ikke vejret normalt:</b> ring 112, og start hjertelungeredning: 30 tryk på brystkassen efterfulgt af 2 indblæsninger, gentaget til personen trækker vejret, eller hjælpen kommer (sundhed.dk).</li>
+<li><b>Bevidstløs, men trækker vejret normalt:</b> læg personen i stabilt sideleje, og hold løbende øje med vejrtrækningen (Det Europæiske Genoplivningsråd).</li>
+<li><b>Forbrænding:</b> flyt straks personen fra varmekilden, og køl med koldt vand i mindst 20 minutter. Dæk derefter med en løs, steril forbinding eller husholdningsfilm (Det Europæiske Genoplivningsråd, Falck). Læg aldrig is på (sundhed.dk). Brug vanddunkene, ikke drikkevandet.</li>
+<li><b>Blødning:</b> stands synlige blødninger med tryk direkte på såret (sundhed.dk).</li>
+<li><b>Chok:</b> læg en vågen person fladt på ryggen med benene højt, dæk til mod afkøling, og giv ikke noget at drikke (sundhed.dk).</li>
+<li>Et førstehjælpskursus for alle voksne er det mest værdifulde, I kan "købe" til beredskabet (eget råd).</li>
+</ul>`},
+ {id:'evak',t:'Evakueringstaske (pr. person)',h:`
+<p>Eget forslag. Lille rygsæk, der står klar ved beredskabskassen:</p>
+<ul class="cols">
+<li>Fast medicin til 3 døgn + receptliste</li><li>Telefonoplader og powerbank</li><li>Pandelampe og ekstra batterier</li>
+<li>Kontanter og betalingskort</li><li>Kopi af pas/kørekort og sundhedskort</li><li>1 L vand og 2–3 müslibarer</li>
+<li>Skiftetøj, uldtrøje, hue og regnjakke</li><li>Tandbørste, lille håndsprit, toiletpapir</li><li>Papirkopi af nødhæftet</li>
+<li>Ekstra nøgler til hus og bil</li><li>Briller/linser</li><li>Notesblok og blyant</li></ul>`},
+ {id:'mental',t:'Hverdag i krisen',h:`
+<ul>
+<li>Lav en fast dagsrytme: måltider, nyheder, opgaver og hvile på faste tidspunkter (eget råd).</li>
+<li>Del opgaverne: én har vand og mad, én har lys og strøm, én har varme, én holder kontakt med naboer og familie (eget råd).</li>
+<li>Tjek op på naboer, især ældre og enlige. Det er myndighedernes udtrykkelige ønske, at vi hjælper hinanden.</li>
+<li>Skriv dagbog i appen: hvad der er brugt, hvad I har hørt i radioen, og hvem I har talt med.</li>
+</ul>`},
+ {id:'varighed',t:'3 døgn eller 7?',h:`
+<ul>
+<li>Danske myndigheder anbefaler 3 døgn. Rådene og myndighedernes beredskabsberegner ligger nu hos Styrelsen for Samfundssikkerhed (borger.dk, samsik.dk).</li>
+<li>Norge hævede i 2024 anbefalingen fra 3 dage til én uge (Statsforvalteren). Min vurdering (spekulativt): Danmark kan følge efter.</li>
+<li>Appen kan regne mængderne om under <a href="#" data-go="husstand">Husstand & medicin</a>. Ved 7 døgn gentages menuen, og vandet bliver den tunge post: 84 L drikkevand til fire personer.</li>
+</ul>`}
+];
+
+const SOURCES = [
+ ['Forberedt på kriser (pjece) – Beredskabsstyrelsen','https://brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/forberedt/oversaettelser/-forberedt-pa-kriser_da-.pdf'],
+ ['Tjekliste – Forberedt på kriser','https://brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/forberedt/-tjekliste-.pdf'],
+ ['Forberedt på kriser – borger.dk','https://www.borger.dk/politi-retsvaesen-forsvar/Forsvar-og-beredskab/forberedt-paa-kriser'],
+ ['Varsling ved ulykker og katastrofer – borger.dk','https://www.borger.dk/politi-retsvaesen-forsvar/Forsvar-og-beredskab/Varsling-ved-ulykker-og-katastrofer'],
+ ['Styrelsen for Samfundssikkerhed','https://www.samsik.dk'],
+ ['Anbefalinger til borgere om betaling – Nationalbanken','https://www.nationalbanken.dk/da/vores-arbejde/sikre-og-effektive-betalinger/robuste-betalinger/beredskabsanbefalinger-til-borgere'],
+ ['Sådan klarer du dig gennem strømsvigt – Bolius','https://www.bolius.dk/saadan-klarer-du-dig-gennem-stroemsvigt-99583'],
+ ['Sådan klarer du dig, hvis vandforsyningen svigter – Bolius','https://www.bolius.dk/saadan-klarer-du-dig-hvis-vandforsyningen-svigter-99584'],
+ ['Sådan holder du varmen, hvis varmeforsyningen svigter – Bolius','https://www.bolius.dk/saadan-holder-du-varmen-hvis-varmeforsyningen-svigter-99587'],
+ ['Fyring i og vedligeholdelse af brændeovne – Bolius','https://www.bolius.dk/fyring-i-og-vedligeholdelse-af-braendeovne-og-pejse-17497'],
+ ['Kulilteforgiftning – sundhed.dk','https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/kulilteforgiftning/'],
+ ['Nedkøling, førstehjælp – sundhed.dk','https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/foerstehjaelp/varme-og-kulde/nedkoeling-hypotermi/'],
+ ['Hjertelungeredning, voksen – sundhed.dk','https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/foerstehjaelp/hjertelungeredning/hjertelungeredning-voksen/'],
+ ['Forbrændinger – sundhed.dk','https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/foerstehjaelp/varme-og-kulde/forbraendinger-brandskader/'],
+ ['Førstehjælp 2021, hovedbudskaber – Det Europæiske Genoplivningsråd','https://www.cprguidelines.eu/assets/poster-translations/Key-Messages-—-First-Aid_DK.pdf'],
+ ['Jodtabletter – Videnskab.dk','https://videnskab.dk/krop-sundhed/hvorfor-er-det-ikke-alle-danskere-der-boer-beskyttes-med-jodtabletter/'],
+ ['Giftlinjen – Region Hovedstaden','https://www.regionh.dk/english/healthcare-services/emergency/pages/poison-control-hotline.aspx'],
+ ['Husk kriseberedskab for kæledyr – Dyreværnet','https://via.ritzau.dk/pressemeddelelse/15248673/husk-kriseberedskab-for-kaeledyr?lang=da'],
+ ['Guide til kriseparathed som hundeejer – Dansk Kennel Klub','https://www.dkk.dk/uploads/documents/DKKs-Guide-til-kriseparathed.pdf'],
+ ['Det er tid til at frostsikre dit hus – TEKNIQ','https://www.tekniq.dk/pressemeddelelser/2021/november/det-er-tid-til-at-frostsikre-dit-hus'],
+ ['Nødtoilet – DSB (Norge)','https://www.dsb.no/en/Safe-everyday-life/Self-preparedness/Good-hygiene-if-the-water-disappears/'],
+ ['PrimeTech Stove Set, brugsanvisning – Primus (kun i godt ventileret område)',''],
+ ['Test af Primus PrimeTech: ca. 11,5 g gas pr. liter kogt vand – grough',''],
+ ['Oppdaterte råd om egenberedskap: fra 3 dage til én uge – Statsforvalteren (Norge)','']
+];
+
+/* ====== KERNE: ændringstider og fletning (bruges både ved indlæsning og synk) ====== */
+const WHOLE = ['crisis','review','quarter','lastReview','crisisArchive'];
+const OBJ = ['settings','plan','house'];
+const LISTS = ['contacts','meds','pets','custom'];
+const LOCALONLY = ['lastBackup'];
+const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+let snap = {};
+
+function normalize(s){
+  for (const L of LISTS) (s[L] || []).forEach(e => { if (!e.id) e.id = (L === 'custom' ? 'c' : '') + uid(); });
+  s.mt = s.mt || {}; s.del = s.del || {};
+  return s;
+}
+function entries(s){
+  const out = {};
+  for (const k of WHOLE) out[k] = JSON.stringify(s[k] ?? null);
+  for (const k of OBJ) for (const f in (s[k] || {})) out[k + '.' + f] = JSON.stringify(s[k][f]);
+  for (const L of LISTS) (s[L] || []).forEach(e => out[L + '.' + e.id] = JSON.stringify(e));
+  for (const id in (s.items || {})) out['items.' + id] = JSON.stringify(s.items[id]);
+  return out;
+}
+function initSnap(){ snap = entries(state); }
+function touch(){
+  const now = Date.now(), e = entries(state); let changed = false;
+  state.mt = state.mt || {};
+  for (const k in e) if (snap[k] !== e[k]){ state.mt[k] = now; changed = true; }
+  for (const k in snap) if (!(k in e)) changed = true;
+  snap = e;
+  return changed;
+}
+function tombstone(key){ state.del = state.del || {}; state.del[key] = Date.now(); }
+
+/* Nyeste ændring vinder pr. felt / pr. post. Slettede poster huskes som "gravsten". */
+function merge(local, remote){
+  if (!remote) return local;
+  local = normalize(JSON.parse(JSON.stringify(local))); remote = normalize(JSON.parse(JSON.stringify(remote)));
+  const lm = local.mt, rm = remote.mt, out = local;
+  const del = Object.assign({}, local.del);
+  for (const k in remote.del) del[k] = Math.max(del[k] || 0, remote.del[k]);
+  out.del = del;
+  const take = k => { out.mt[k] = rm[k]; };
+  for (const k of WHOLE) if ((rm[k] || 0) > (lm[k] || 0) && k in remote){ out[k] = remote[k]; take(k); }
+  for (const k of OBJ){
+    out[k] = out[k] || {};
+    for (const f in (remote[k] || {})){ const key = k + '.' + f; if (!(f in out[k]) || (rm[key] || 0) > (lm[key] || 0)){ out[k][f] = remote[k][f]; out.mt[key] = rm[key] || 0; } }
+  }
+  for (const L of LISTS){
+    const list = (out[L] || []).slice(), idx = new Map(list.map((e,i) => [e.id, i]));
+    for (const e of (remote[L] || [])){
+      const key = L + '.' + e.id;
+      if (!idx.has(e.id)){ list.push(e); idx.set(e.id, list.length - 1); out.mt[key] = rm[key] || 0; }
+      else if ((rm[key] || 0) > (lm[key] || 0)){ list[idx.get(e.id)] = e; out.mt[key] = rm[key]; }
+    }
+    out[L] = list.filter(e => { const key = L + '.' + e.id; return !(del[key] && del[key] >= (out.mt[key] || 0)); });
+  }
+  out.items = out.items || {};
+  for (const id in (remote.items || {})){
+    const key = 'items.' + id;
+    if (!(id in out.items) || (rm[key] || 0) > (lm[key] || 0)){ out.items[id] = remote.items[id]; out.mt[key] = rm[key] || 0; }
+  }
+  const seen = new Set(), hist = [];
+  for (const h of (local.history || []).concat(remote.history || [])){ const s = JSON.stringify(h); if (!seen.has(s)){ seen.add(s); hist.push(h); } }
+  out.history = hist.sort((a,b) => (a.date || '').localeCompare(b.date || ''));
+  if (local.crisis && remote.crisis && local.crisis.start && local.crisis.start === remote.crisis.start){
+    const ls = new Set(), log = [];
+    for (const l of (local.crisis.log || []).concat(remote.crisis.log || [])){ const s = l.t + l.x; if (!ls.has(s)){ ls.add(s); log.push(l); } }
+    out.crisis.log = log.sort((a,b) => a.t.localeCompare(b.t));
+  }
+  out.savedAt = [local.savedAt, remote.savedAt].filter(Boolean).sort().pop() || null;
+  return out;
+}
+
+/* ====== APP ====== */
+const KEY = 'hjemmeberedskab.v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATNAME = Object.fromEntries(CATS);
+const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const DAY = 864e5;
+
+function defaultState(){
+  return {
+    v:1, savedAt:null,
+    settings:{persons:4, days:3, under40:2, pregnant:0, medDays:7, noMeds:false, hasStove:true, hasPets:true, house:true, petFoodDays:14},
+    items:{}, custom:[], meds:[], pets:[],
+    house:{hovedhane:'', eltavle:'', varmtvand:'', hoejvand:'', kasser:'', gas:'', braende:'', varmekilde:'', andet:''},
+    contacts:[
+      {id:'k112',n:'Alarm (akut fare for liv)',r:'Myndighed',p:'112',x:''},
+      {id:'k114',n:'Politiet, ikke akut',r:'Myndighed',p:'114',x:''},
+      {id:'k1813',n:'Akuttelefonen Region Hovedstaden',r:'Sundhed',p:'1813',x:''},
+      {id:'kgift',n:'Giftlinjen (døgnåben)',r:'Sundhed',p:'82 12 12 12',x:''},
+      ...[['Familie','kf1'],['Familie','kf2'],['Nabo','kn1'],['Nabo','kn2'],['Egen læge','kl'],['Dyrlæge','kd'],['Forsikring','kfo'],['Vandværk','kv'],['Elnetselskab (fejl)','ke']].map(([r,id]) => ({id, n:'', r, p:'', x:''}))
+    ],
+
+    plan:{meet1:'', meet2:'', outside:'', neighbors:'', nophone:'', roles:''},
+    crisis:{active:false, start:null, scen:[], checks:{}, daily:{}, log:[], offset:0, waterLeft:null},
+    review:{active:false, started:null, step:0, checked:{}, tests:{}},
+    quarter:{last:null, checks:{}},
+    history:[], lastReview:null, lastBackup:null
+  };
+}
+
+let state = load();
+let view = state.crisis && state.crisis.active ? 'krise' : 'overblik';
+const DARKKEY = 'hjemmeberedskab.dark';
+let dark = (() => { try { return localStorage.getItem(DARKKEY) === '1'; } catch(e){ return false; } })();
+let ui = {cat:'alle', prio:'alle', stat:'alle', q:'', menuDay:0, openNote:{}, scenView:null};
+
+function load(){
+  let ls = null, emb = null;
+  try { ls = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  try { emb = JSON.parse($('#embedded-state').textContent || 'null'); } catch(e){}
+  let s = ls && emb ? merge(normalize(ls), normalize(emb)) : (ls || emb);
+  const d = defaultState();
+  if (!s) return normalize(d);
+  // flet med standard, så nye felter altid findes
+  const out = Object.assign(d, s);
+  out.settings = Object.assign(defaultState().settings, s.settings || {});
+  out.house = Object.assign(defaultState().house, s.house || {});
+  out.plan = Object.assign(defaultState().plan, s.plan || {});
+  out.crisis = Object.assign(defaultState().crisis, s.crisis || {});
+  out.review = Object.assign(defaultState().review, s.review || {});
+  out.quarter = Object.assign(defaultState().quarter, s.quarter || {});
+  if (s.settings && 'dark' in s.settings){ delete out.settings.dark; }
+  return normalize(out);
+}
+let storageOK = true;
+function persistLocal(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+  catch(e){ storageOK = false; }
+}
+function save(force){
+  const changed = touch();
+  if (!changed && !force) return;
+  if (changed) state.savedAt = new Date().toISOString();
+  persistLocal();
+  if (changed && typeof scheduleSync === 'function') scheduleSync();
+}
+function safeRender(){
+  const a = document.activeElement;
+  if (a && a.closest && a.closest('#main') && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['checkbox','radio','button','file'].includes(a.type)))){ syncState.deferRender = true; return; }
+  render();
+}
+document.addEventListener('focusout', () => { if (typeof syncState !== 'undefined' && syncState.deferRender){ syncState.deferRender = false; setTimeout(render, 0); } });
+
+/* ---------- datoer ---------- */
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); };
+const pd = s => { if(!s) return null; const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+const MON = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+const fmtD = d => d ? `${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}` : '–';
+const fmtDT = s => { const d = new Date(s); return `${d.getDate()}. ${MON[d.getMonth()].slice(0,3)} kl. ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`; };
+function lastSunday(y, m){ const d = new Date(y, m+1, 0); d.setDate(d.getDate() - d.getDay()); return d; }
+function nextReview(){
+  const t = today(), y = t.getFullYear();
+  const c = [lastSunday(y,2), lastSunday(y,9), lastSunday(y+1,2), lastSunday(y+1,9)].filter(d => d >= t);
+  return c[0];
+}
+function nextQuarter(){
+  const t = today(), y = t.getFullYear();
+  const c = [2,5,8,11, 14].map(m => new Date(y, m+1, 0)).filter(d => d >= t);
+  return c[0];
+}
+const daysTo = d => Math.round((d - today())/DAY);
+function prevReview(){
+  const t = today(), y = t.getFullYear();
+  return [lastSunday(y-1,9), lastSunday(y,2), lastSunday(y,9)].filter(d => d <= t).pop();
+}
+function prevQuarter(){
+  const t = today(), y = t.getFullYear();
+  return [-1,2,5,8,11].map(m => new Date(y, m+1, 0)).filter(d => d < t).pop();
+}
+
+/* ---------- tal ---------- */
+function fmtN(n){
+  if (n == null || isNaN(n)) return '';
+  const r = Math.round(n*100)/100;
+  const w = Math.floor(r), f = Math.round((r - w)*4)/4;
+  const fr = {0.25:'¼',0.5:'½',0.75:'¾'}[f];
+  if (Math.abs(r - (w+f)) < 0.02 && fr) return (w ? w : '') + fr;
+  if (Number.isInteger(r)) return String(r);
+  return String(Math.round(r*10)/10).replace('.', ',');
+}
+const kr = n => Math.round(n).toLocaleString('da-DK');
+
+/* ---------- behov og status ---------- */
+const S = () => state.settings;
+function included(it){
+  const s = S();
+  if (it.cat === 'dyr' && !s.hasPets) return false;
+  if (it.cat === 'braende' && !s.hasStove) return false;
+  if (it.cat === 'hus' && !s.house) return false;
+  if (it.mode === 'iodine' && (s.under40 + s.pregnant) === 0) return false;
+  if (it.mode === 'meds' && s.noMeds) return false;
+  return true;
+}
+function need(it){
+  const s = S(), P = s.persons / 4, D = s.days / 3;
+  switch (it.mode){
+    case 'pd': {
+      if (it.id === 'w01'){ const petW = s.hasPets ? state.pets.reduce((a,p) => a + (+p.water || 0), 0) : 0; return Math.ceil(it.base * P * D + petW * s.days / 1.5 - 1e-9); }
+      return Math.ceil(it.base * P * D - 1e-9);
+    }
+    case 'p': return Math.ceil(it.base * P - 1e-9);
+    case 'd': return Math.ceil(it.base * D - 1e-9);
+    case 'gas': return Math.max(3, Math.ceil(s.days * 85 * P / 300) + 1);
+    case 'cash': return 250 * s.persons;
+    case 'iodine': return s.under40 + s.pregnant;
+    case 'bool': return 1;
+    case 'meds': return 0;
+    default: return it.base;
+  }
+}
+const ist = id => state.items[id] || {have: (ITEM[id] && ITEM[id].prio === 'basis') ? 1 : 0, exp:'', loc:''};
+const istW = id => state.items[id] || (state.items[id] = Object.assign({}, ist(id)));
+function medOne(m){
+  const s = S(), t = today(), e = pd(m.exp);
+  const days = m.perDay > 0 ? m.stock / m.perDay : Infinity;
+  if (e && e < t) return {code:'expired', label:'Udløbet', days};
+  if (m.asNeeded) return (+m.stock || 0) > 0 ? (e && (e - t)/DAY < 183 ? {code:'soon', label:'Efter behov · udløber snart', days} : {code:'ok', label:'Efter behov · på lager', days}) : {code:'missing', label:'Efter behov · tom', days};
+  if (days < 3) return {code:'missing', label:`${fmtN(Math.floor(days))} døgn (under 3)`, days};
+  if (days < s.medDays) return {code:'soon', label:`${fmtN(Math.floor(days))} døgn (mål ${s.medDays})`, days};
+  if (e && (e - t)/DAY < 183) return {code:'soon', label:`${fmtN(Math.floor(days))} døgn · udløber snart`, days};
+  return {code:'ok', label:`${fmtN(Math.floor(days))} døgn`, days};
+}
+function medStatus(){
+  const s = S();
+  if (s.noMeds) return {code:'ok', label:'Ingen fast medicin'};
+  if (!state.meds.length) return {code:'missing', label:'Udfyld medicinlisten'};
+  const rank = {expired:3, missing:2, soon:1, ok:0};
+  let worst = {code:'ok', label:`Dækker ${s.medDays}+ døgn`};
+  for (const m of state.meds){ const r = medOne(m); if (rank[r.code] > rank[worst.code]) worst = r; }
+  return worst;
+}
+function status(it){
+  if (it.mode === 'meds') return medStatus();
+  const st = ist(it.id), n = need(it), h = +st.have || 0;
+  if (it.exp && st.exp && h > 0){
+    const e = pd(st.exp), t = today();
+    if (e < t) return {code:'expired', label:'Udløbet'};
+    if ((e - t)/DAY < 183) return {code:'soon', label:'Udløber inden 6 mdr.'};
+  }
+  if (h >= n) return {code: (it.exp && !st.exp && it.mode !== 'bool') ? 'nodate' : 'ok', label: (it.exp && !st.exp && it.mode !== 'bool') ? 'OK · dato mangler' : 'OK'};
+  if (h > 0) return {code:'partial', label:`Mangler ${fmtN(n - h)}`};
+  return {code:'missing', label:'Mangler'};
+}
+const isOK = c => c === 'ok' || c === 'nodate' || c === 'soon';
+function allItems(){ return ITEMS.concat(state.custom).filter(included); }
+function score(prio){
+  const L = allItems().filter(i => i.prio === prio && i.prio !== 'basis');
+  const ok = L.filter(i => isOK(status(i).code)).length;
+  return {ok, n:L.length, pct: L.length ? Math.round(ok/L.length*100) : 100};
+}
+function resources(){
+  const s = S();
+  const petW = state.pets.reduce((a,p) => a + (+p.water || 0), 0);
+  const drink = (+ist('w01').have || 0) * 1.5;
+  const perDay = s.persons * 3 + petW;
+  const gas = (+ist('k02').have || 0) * 300;
+  const gasDay = 85 * s.persons / 4;
+  const dm = state.meds.filter(m => !m.asNeeded && m.perDay > 0);
+  const meds = dm.length ? Math.min(...dm.map(m => m.stock/m.perDay)) : null;
+  const wood = (+ist('br01').have || 0), woodDay = 15;
+  const food = allItems().filter(i => i.cat === 'mad' && i.prio === 'must');
+  const foodOK = food.filter(i => isOK(status(i).code)).length;
+  return {drink, perDay, petW, waterDays: perDay ? drink/perDay : 0, gas, gasDays: gas/gasDay, meds, foodOK, foodN: food.length, pb: +ist('l06').have || 0, wood, woodDays: wood/woodDay};
+}
+
+/* ---------- komponenter ---------- */
+const badge = p => `<span class="badge b-${p}">${PRIO[p]}</span>`;
+const pill = st => `<span class="pill s-${st.code}">${esc(st.label)}</span>`;
+const bar = (pct, cls='') => `<div class="bar ${cls}"><i style="width:${pct}%"></i></div>`;
+function card(t, body, cls=''){ return `<section class="card ${cls}">${t ? `<h3>${t}</h3>` : ''}${body}</section>`; }
+
+/* ---------- navigation ---------- */
+const NAV = [
+ ['overblik','Overblik'],['krise','Krise nu'],['lager','Lager'],['indkob','Indkøbsliste'],['gennemgang','Halvårsgennemgang'],
+ ['menu','Menu & opskrifter'],['gas','Madlavning & gas'],['husstand','Husstand & medicin'],['hus','Hus & varme'],
+ ['kontakter','Kontakter & plan'],['viden','Viden'],['data','Data, backup & print']
+];
+function renderNav(){
+  const miss = allItems().filter(i => !isOK(status(i).code) || status(i).code === 'soon').length;
+  $('#nav').innerHTML = NAV.map(([k,t]) => `<a href="#" data-go="${k}" class="${view===k?'on':''} ${k==='krise'?'crisis':''}">${t}${k==='indkob' && miss ? ` <span class="cnt">${miss}</span>` : ''}${k==='krise' && state.crisis.active ? ' <span class="cnt live">AKTIV</span>' : ''}${k==='gennemgang' && state.review.active ? ' <span class="cnt">i gang</span>' : ''}</a>`).join('');
+}
+function render(){
+  document.body.classList.toggle('dark', dark);
+  document.body.classList.toggle('crisis', view === 'krise' && state.crisis.active);
+  renderNav();
+  const f = VIEWS[view] || VIEWS.overblik;
+  $('#main').innerHTML = f();
+  $('#main').scrollTop = 0;
+}
+function go(v){ view = v; render(); window.scrollTo(0,0); }
+
+/* ---------- VIEWS ---------- */
+const VIEWS = {};
+
+VIEWS.overblik = () => {
+  const s = S(), r = resources(), nr = nextReview(), nq = nextQuarter();
+  const m = score('must'), rc = score('rec'), n = score('nice');
+  const items = allItems().map(i => [i, status(i)]);
+  const expired = items.filter(([,st]) => st.code === 'expired');
+  const soon = items.filter(([,st]) => st.code === 'soon');
+  const mustMiss = items.filter(([i,st]) => i.prio === 'must' && (st.code === 'missing' || st.code === 'partial'));
+  const alerts = [];
+  if (location.protocol === 'https:' && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) alerts.push(`<li class="a-red">Safari kan slette appens data efter 7 dage uden brug, når den åbnes i en almindelig fane. Føj appen til Dock (Mac: Arkiv → Føj til Dock) eller hjemmeskærmen (iPhone), og gem en offline-kopi under <a href="#" data-go="data">Data</a>.</li>`);
+  const pr = prevReview();
+  if (!state.lastReview || pd(state.lastReview) < pr) alerts.push(`<li class="a-red">Halvårsgennemgangen ${fmtD(pr)} er ikke lavet. <a href="#" data-go="gennemgang">Start den nu</a>.</li>`);
+  const pq = prevQuarter();
+  if (!state.quarter.last || pd(state.quarter.last) < pq) alerts.push(`<li class="a-amber">Kvartalstjekket for perioden, der sluttede ${fmtD(pq)}, er ikke lavet. <a href="#" data-act="quarterOpen">Kør det nu (15 min)</a>.</li>`);
+  if (!storageOK) alerts.push(`<li class="a-red">Browseren gemmer ikke data for denne fil. Brug <b>Gem app med data</b> under Data, så jeres afkrydsninger ligger i selve filen.</li>`);
+  if (expired.length) alerts.push(`<li class="a-red"><b>${expired.length} udløbet:</b> ${expired.map(([i]) => esc(i.name)).join(', ')}</li>`);
+  if (mustMiss.length) alerts.push(`<li class="a-red"><b>${mustMiss.length} obligatoriske mangler:</b> ${mustMiss.slice(0,8).map(([i]) => esc(i.name)).join(', ')}${mustMiss.length>8?' …':''}</li>`);
+  if (soon.length) alerts.push(`<li class="a-amber"><b>${soon.length} udløber inden 6 mdr.:</b> ${soon.map(([i]) => esc(i.name)).join(', ')}. Flyt dem til hverdagskøkkenet og køb nyt.</li>`);
+  const nd = items.filter(([,st]) => st.code === 'nodate').length;
+  if (nd) alerts.push(`<li class="a-amber">${nd} varer på lager mangler udløbsdato. Skriv datoen ind, så appen kan advare jer.</li>`);
+  if (location.protocol === 'https:' && (!state.lastBackup || (state.savedAt || '') > state.lastBackup && (new Date(state.savedAt) - new Date(state.lastBackup))/DAY > 1)) alerts.push(`<li class="a-amber">Offline-kopien på denne enhed er ældre end de seneste ændringer. Gem en ny under <a href="#" data-go="data">Data → Gem app med data</a>, så den virker, hvis nettet går ned.</li>`);
+  else if (!state.lastBackup || (today() - new Date(state.lastBackup))/DAY > 183) alerts.push(`<li class="a-amber">Ingen backup de seneste 6 måneder. Tag en under <a href="#" data-go="data">Data</a>.</li>`);
+  if (!state.contacts.some(c => c.r !== 'Myndighed' && c.r !== 'Sundhed' && c.p)) alerts.push(`<li class="a-amber">Udfyld jeres egne kontakter og familieaftalen under <a href="#" data-go="kontakter">Kontakter & plan</a>.</li>`);
+  if (!alerts.length) alerts.push(`<li class="a-green">Alt obligatorisk er på plads, og intet er udløbet.</li>`);
+
+  const hist = state.history.slice(-5).reverse().map(h => `<li>${fmtD(pd(h.date))}: ${esc(h.type)}${h.note ? ` · ${esc(h.note)}` : ''}</li>`).join('') || '<li class="muted">Ingen endnu</li>';
+  return `
+  <div class="hero">
+    <div><h1>Hjemmeberedskab</h1><p class="muted">${s.persons} personer · ${s.days} døgn · ${s.hasPets && state.pets.length ? state.pets.length + ' husdyr · ' : ''}gemt ${state.savedAt ? fmtDT(state.savedAt) : 'aldrig'}</p></div>
+    <button class="btn big red" data-go="krise">${state.crisis.active ? 'Krisen er i gang · åbn' : 'KRISE NU'}</button>
+  </div>
+  <div class="grid3">
+    ${card('Obligatorisk', `<div class="kpi">${m.pct}%</div>${bar(m.pct,'red')}<p class="muted">${m.ok} af ${m.n} varer. Myndighedernes minimum plus det, planen ikke kan fungere uden.</p>`)}
+    ${card('Anbefalet', `<div class="kpi">${rc.pct}%</div>${bar(rc.pct,'blue')}<p class="muted">${rc.ok} af ${rc.n} varer. Løfter planen markant over minimum.</p>`)}
+    ${card('Ekstra', `<div class="kpi">${n.pct}%</div>${bar(n.pct,'gray')}<p class="muted">${n.ok} af ${n.n} varer. Komfort og moral.</p>`)}
+  </div>
+  ${card('Kritiske ressourcer', critical())}
+  ${card('Det skal I tage jer af', `<ul class="alerts">${alerts.join('')}</ul><p><button class="btn" data-go="indkob">Åbn indkøbslisten</button></p>`)}
+  <div class="grid2">
+    ${card('Næste gennemgang', `
+      <p><b>Halvårsgennemgang:</b> ${fmtD(nr)} (om ${daysTo(nr)} dage)<br><span class="muted">Sidste: ${state.lastReview ? fmtD(pd(state.lastReview)) : 'ikke registreret'}</span></p>
+      <p><button class="btn primary" data-go="gennemgang">${state.review.active ? 'Fortsæt gennemgang' : 'Start gennemgang nu'}</button></p>
+      <p><b>Kvartalstjek:</b> ${fmtD(nq)} (om ${daysTo(nq)} dage)<br><span class="muted">Sidste: ${state.quarter.last ? fmtD(pd(state.quarter.last)) : 'ikke registreret'}</span></p>
+      <p><button class="btn" data-act="quarterOpen">Kør kvartalstjek (15 min)</button></p>`)}
+    ${card('Ressourcer lige nu', `
+      <table class="tbl kv">
+      <tr><td>Drikkevand</td><td><b>${fmtN(r.drink)} L</b> ≈ ${fmtN(Math.floor(r.waterDays*10)/10)} døgn (behov ${fmtN(r.perDay)} L/døgn)</td></tr>
+      <tr><td>Obligatorisk mad</td><td><b>${r.foodOK} af ${r.foodN}</b> varer på lager</td></tr>
+      <tr><td>Gas</td><td><b>${fmtN(r.gas)} g</b> ≈ ${fmtN(Math.floor(r.gasDays))} døgn (estimat)</td></tr>
+      <tr><td>Fast medicin</td><td>${r.meds == null ? (S().noMeds ? 'Ingen' : '<span class="warn">Ikke udfyldt</span>') : `<b>${fmtN(Math.floor(r.meds))} døgn</b> for den, der har mindst`}</td></tr>
+      <tr><td>Powerbanks</td><td><b>${r.pb}</b> stk.</td></tr>
+      <tr><td>Kontanter</td><td><b>${kr(+ist('b01').have || 0)} kr.</b> (pejlemærke ${kr(need(ITEM.b01))} kr.)</td></tr>
+      </table>`)}
+  </div>
+  <div class="grid2">
+    ${card('Sådan bruger I appen', `<ol class="tight">
+      <li><b>Nu:</b> Gå <a href="#" data-go="lager">Lager</a> igennem, og sæt antal og udløbsdato på det, I har. Resten havner på indkøbslisten.</li>
+      <li><b>Hver 6. måned:</b> Kør <a href="#" data-go="gennemgang">Halvårsgennemgang</a> den sidste søndag i marts og oktober.</li>
+      <li><b>Efter hver ændring:</b> Gem en backup og en ny version af appen med data under <a href="#" data-go="data">Data</a>.</li>
+      <li><b>På papir:</b> Print nødhæftet, så I klarer jer, også når Mac'ens batteri er tomt.</li>
+      <li><b>På dagen:</b> Tryk <b>KRISE NU</b>.</li></ol>`)}
+    ${card('Historik', `<ul class="tight">${hist}</ul>`)}
+  </div>`;
+};
+
+function critical(){
+  const r = resources(), s = S(), ok = id => isOK(status(ITEM[id]).code);
+  const ms = medStatus();
+  const row = (lbl, good, txt) => `<div class="crit ${good ? 'c-ok' : 'c-bad'}"><b>${lbl}</b><span>${txt}</span></div>`;
+  return `<div class="crits">
+    ${row('Vand', r.waterDays >= s.days, `${fmtN(Math.floor(r.waterDays*10)/10)} af ${s.days} døgn`)}
+    ${row('Mad', r.foodOK === r.foodN, `${r.foodOK} af ${r.foodN} basisvarer`)}
+    ${row('Medicin', ms.code === 'ok', esc(ms.label))}
+    ${row('Gas', r.gasDays >= s.days, `ca. ${fmtN(Math.floor(r.gasDays))} døgn`)}
+    ${row('Lys', ok('l01'), ok('l01') ? 'Pandelamper OK' : 'Mangler')}
+    ${row('Radio', ok('c01'), ok('c01') ? 'FM-radio OK' : 'Mangler')}
+    ${s.hasStove ? row('Brænde', r.woodDays >= s.days, `ca. ${fmtN(Math.floor(r.woodDays))} døgn (estimat)`) : row('Varme', ok('v01'), ok('v01') ? 'Tæpper og tøj OK' : 'Mangler')}
+  </div>`;
+}
+
+/* ----- Lager ----- */
+function itemRow(it, opts={}){
+  const st = ist(it.id), s = status(it), n = need(it);
+  const unit = esc(it.unit || '');
+  let qty;
+  if (it.mode === 'meds') qty = `<a href="#" data-go="husstand">Se medicinliste</a>`;
+  else if (it.mode === 'bool') qty = `<label class="chk"><input type="checkbox" data-act="toggleBool" data-id="${it.id}" ${(+st.have||0)>=1?'checked':''}> Har / gjort</label>`;
+  else qty = `<div class="step"><button data-act="dec" data-id="${it.id}">−</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}"><button data-act="inc" data-id="${it.id}">+</button></div><div class="muted small">behov ${fmtN(n)} ${unit}</div>`;
+  const exp = it.exp ? `<input type="date" value="${esc(st.exp||'')}" data-f="exp" data-id="${it.id}" title="Udløbsdato (tidligste på hylden)">` : '<span class="muted small">–</span>';
+  const meta = [it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
+  const quick = it.mode === 'meds' ? '' : `<input type="checkbox" class="big" title="Købt / på lager" data-act="quick" data-id="${it.id}" ${isOK(s.code)?'checked':''}>`;
+  return `<tr class="r-${s.code}">
+    <td class="c-q">${quick}</td>
+    <td><div class="nm">${esc(it.name)} ${it.custom ? '<span class="muted small">(egen)</span>' : ''}</div><div class="muted small">${meta}</div>${it.note ? `<div class="note small">${esc(it.note)}</div>` : ''}
+      ${opts.review ? '' : `<input class="loc" placeholder="Placering, fx kasse 2 i kælderen" value="${esc(st.loc||'')}" data-f="loc" data-id="${it.id}">`}
+      ${it.custom && !opts.review ? `<button class="link small" data-act="delCustom" data-id="${it.id}">Slet egen vare</button>` : ''}</td>
+    <td>${badge(it.prio)}</td>
+    <td>${qty}</td>
+    <td>${exp}</td>
+    <td>${pill(s)}${opts.review ? `<label class="chk small"><input type="checkbox" data-act="revCheck" data-id="${it.id}" ${state.review.checked[it.id]?'checked':''}> Tjekket</label>` : ''}</td>
+  </tr>`;
+}
+function itemTable(list, opts={}){
+  return `<table class="tbl items"><thead><tr><th title="Købt / på lager">✓</th><th>Vare</th><th>Prioritet</th><th>Har</th><th>Udløb</th><th>Status</th></tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
+}
+VIEWS.lager = () => {
+  let L = allItems();
+  if (ui.cat !== 'alle') L = L.filter(i => i.cat === ui.cat);
+  if (ui.prio !== 'alle') L = L.filter(i => i.prio === ui.prio);
+  if (ui.stat === 'mangler') L = L.filter(i => !isOK(status(i).code));
+  if (ui.stat === 'udlob') L = L.filter(i => ['expired','soon'].includes(status(i).code));
+  if (ui.stat === 'ok') L = L.filter(i => isOK(status(i).code));
+  if (ui.q) L = L.filter(i => (i.name + ' ' + (i.use||'')).toLowerCase().includes(ui.q.toLowerCase()));
+  const groups = CATS.filter(([k]) => L.some(i => i.cat === k));
+  const opt = (v, cur, t) => `<option value="${v}" ${v===cur?'selected':''}>${t}</option>`;
+  return `<h1>Lager</h1>
+  <p class="muted">Behovet er beregnet til ${S().persons} personer i ${S().days} døgn. Sæt flueben, når en vare er købt og står på lager (antal sættes til behovet), eller justér antal med − og +. Skriv den tidligste udløbsdato på hylden.</p>
+  <div class="filters">
+    <select data-ui="cat">${opt('alle',ui.cat,'Alle kategorier')}${CATS.map(([k,t]) => opt(k,ui.cat,t)).join('')}</select>
+    <select data-ui="prio">${opt('alle',ui.prio,'Alle prioriteter')}${Object.entries(PRIO).map(([k,t]) => opt(k,ui.prio,t)).join('')}</select>
+    <select data-ui="stat">${opt('alle',ui.stat,'Alle')}${opt('mangler',ui.stat,'Mangler')}${opt('udlob',ui.stat,'Udløbet / udløber snart')}${opt('ok',ui.stat,'På lager')}</select>
+    <input type="search" placeholder="Søg vare" value="${esc(ui.q)}" data-ui="q">
+  </div>
+  ${groups.map(([k,t]) => card(t, itemTable(L.filter(i => i.cat === k)))).join('') || '<p>Ingen varer matcher filteret.</p>'}
+  ${card('Tilføj egen vare', `<div class="form-row">
+     <input id="cName" placeholder="Navn, fx Glutenfri knækbrød">
+     <select id="cCat">${CATS.map(([k,t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+     <select id="cPrio">${Object.entries(PRIO).map(([k,t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+     <input id="cNeed" type="number" min="1" value="1" style="width:5em" title="Behov">
+     <input id="cUnit" placeholder="Enhed, fx pakker" style="width:9em">
+     <select id="cMode" title="Skalering"><option value="f">Fast antal</option><option value="p">Pr. person</option><option value="pd">Pr. person pr. døgn (behov til 4 pers. i 3 døgn)</option></select>
+     <label class="chk"><input id="cExp" type="checkbox" checked> Udløbsdato</label>
+     <button class="btn" data-act="addCustom">Tilføj</button></div>`)}`;
+};
+
+/* ----- Indkøbsliste ----- */
+function shoppingList(){
+  return allItems().filter(i => i.mode !== 'meds').map(i => {
+    const s = status(i), n = need(i), h = +ist(i.id).have || 0;
+    let buy = 0, why = '';
+    if (s.code === 'missing' || s.code === 'partial'){ buy = n - h; why = s.code === 'missing' ? 'Mangler' : 'Suppler'; }
+    else if (s.code === 'expired'){ buy = n; why = 'Udløbet: kassér/forbrug og køb nyt'; }
+    else if (s.code === 'soon'){ buy = n; why = 'Udløber snart: flyt til køkkenet og køb nyt'; }
+    return buy > 0 ? {i, buy, why, code:s.code} : null;
+  }).filter(Boolean);
+}
+VIEWS.indkob = () => {
+  const L = shoppingList();
+  const ms = medStatus();
+  const byP = p => L.filter(x => x.i.prio === p);
+  const sec = (p) => {
+    const xs = byP(p); if (!xs.length) return '';
+    return card(`${PRIO[p]} <span class="muted">(${xs.length})</span>`, `<table class="tbl items"><tbody>${xs.map(x => `<tr class="r-${x.code}">
+      <td class="c-q"><input type="checkbox" class="big" data-act="bought" data-id="${x.i.id}" title="Købt"></td>
+      <td><div class="nm">${esc(x.i.name)}</div><div class="muted small">${esc(CATNAME[x.i.cat])}${x.i.use ? ' · ' + esc(x.i.use) : ''}</div></td>
+      <td><b>${x.i.mode==='bool' ? '' : fmtN(x.buy) + ' ' + esc(x.i.unit||'')}</b></td><td class="small">${esc(x.why)}</td></tr>`).join('')}</tbody></table>`);
+  };
+  return `<h1>Indkøbsliste</h1>
+  <p class="muted">Alt, der mangler, er udløbet eller udløber inden 6 måneder. Sæt flueben, når varen er købt og sat på plads. Husk at skrive den nye udløbsdato under Lager.</p>
+  <p><button class="btn" data-act="printShop">Print indkøbslisten</button></p>
+  ${ms.code !== 'ok' ? card('Medicin', `<p>${pill(ms)} Gå til <a href="#" data-go="husstand">Husstand & medicin</a>.</p>`) : ''}
+  ${sec('must')}${sec('rec')}${sec('nice')}
+  ${!L.length ? card('', '<p>Intet mangler. Flot.</p>') : ''}`;
+};
+
+/* ----- Krise ----- */
+const DAILY = [
+  'Morgen: lyt til nyheder på DR P4 (96,5 MHz)',
+  'Gør vandregnskab: hvor mange liter er tilbage?',
+  'Tjek køleskab og fryser (termometer), spis det, der skal spises',
+  'Oplad det mest nødvendige fra powerbank',
+  'Tjek på naboer, især ældre og enlige',
+  'Middag: nyheder igen',
+  'Aften: varmt måltid, kog vand til termokanden',
+  'Nat: sluk stearinlys. Fyr ikke op den sidste time før sengetid, og lad brændeovnen brænde ud med fuld luft'
+];
+function crisisTop(){
+  return `<div class="ctop">
+    <span><b>112</b> akut fare for liv</span><span><b>1813</b> akut sygdom</span><span><b>114</b> politi</span><span><b>82 12 12 12</b> Giftlinjen</span><span>Radio: <b>DR P4 · FM 96,5</b></span>
+    <span class="ctop-btns"><button class="btn small" data-act="toggleDark">${dark ? 'Dagtilstand' : 'Nattilstand'}</button> <button class="btn small" data-act="printBook">Print nødhæfte</button></span></div>`;
+}
+function whereBox(){
+  const h = state.house, p = state.plan;
+  const row = (l, v) => v ? `<tr><td>${l}</td><td><b>${esc(v)}</b></td></tr>` : '';
+  const rows = row('Hovedvandhane', h.hovedhane) + row('Eltavle / HPFI', h.eltavle) + row('Varmtvandsbeholder', h.varmtvand) + row('Højvandslukke', h.hoejvand) + row('Beredskabskasser', h.kasser) + row('Gas og PrimeTech', h.gas) + row('Brænde', h.braende) + row('Mødested 1', p.meet1) + row('Mødested 2', p.meet2) + row('Kontakt uden for området', p.outside) + row('Roller', p.roles);
+  return card('Hvor sidder det, og hvad har vi aftalt?', rows ? `<table class="tbl kv">${rows}</table>` : `<p class="warn">Ikke udfyldt. Udfyld Hus & varme og Kontakter & plan, før krisen kommer.</p>`);
+}
+VIEWS.krise = () => {
+  const c = state.crisis, s = S(), r = resources();
+  const scenPick = Object.entries(SCEN).map(([k,v]) => `<label class="chip ${c.scen.includes(k)?'on':''}"><input type="checkbox" data-act="scen" data-k="${k}" ${c.scen.includes(k)?'checked':''}> ${esc(v.t)}</label>`).join('');
+  const first5 = card('De første 5 minutter, uanset situation', `<ol class="tight big">
+      <li>Er nogen i fare? Ring <b>112</b> kun ved akut fare for liv.</li>
+      <li>Ved brand: kom ud, luk døren efter jer, og ring 112.</li>
+      <li>Tænd FM-radioen: <b>DR P4 København 96,5 MHz</b>.</li>
+      <li>Saml husstanden, og fordel rollerne (se aftalerne herunder).</li>
+      <li>Sæt telefonerne på strømbesparelse.</li>
+      <li>Start krisetilstand her i appen.</li></ol>`);
+  if (!c.active){
+    return `<h1 class="red-t">Krise nu</h1>${crisisTop()}
+    ${card('Hvad er der sket?', `<div class="chips">${scenPick}</div><p><button class="btn big red" data-act="crisisStart" ${c.scen.length?'':'disabled'}>Start krisetilstand</button></p><p class="muted small">Vælg alt, der passer. Appen viser så tjeklister, ressourcer, dagens menu og en logbog. Alt virker uden internet.</p>`)}
+    ${first5}${whereBox()}`;
+  }
+  const dayN = Math.round((today() - pd(c.start.slice(0,10)))/DAY) + 1;
+  const mIdx = dayN - (c.offset || 0);
+  const mday = mIdx < 1 ? 0 : ((mIdx - 1) % 3) + 1;
+  const todays = MENU.filter(m => m.d === mday);
+  const rem = Math.max(1, s.days - dayN + 1);
+  const water = c.waterLeft != null ? c.waterLeft : r.drink;
+  const prP = Math.max(0, (water - r.petW * rem) / rem / s.persons);
+  const checks = c.scen.map(k => card(esc(SCEN[k].t), `<ul class="checks">${SCEN[k].items.map((t,i) => { const id = k+'_'+i; return `<li><label><input type="checkbox" data-act="cCheck" data-k="${id}" ${c.checks[id]?'checked':''}> ${esc(t)}</label></li>`; }).join('')}</ul>`)).join('');
+  const dkey = 'd' + dayN;
+  const daily = `<ul class="checks">${DAILY.map((t,i) => `<li><label><input type="checkbox" data-act="dCheck" data-k="${dkey}_${i}" ${c.daily[dkey+'_'+i]?'checked':''}> ${esc(t)}</label></li>`).join('')}</ul>`;
+  const res = card('Ressourcer', `<table class="tbl kv">
+      <tr><td>Drikkevand tilbage</td><td><input type="number" min="0" step="0.5" value="${c.waterLeft != null ? c.waterLeft : ''}" placeholder="${fmtN(r.drink)}" data-cw="1" style="width:6em"> L <span class="muted small">(tom = lageret: ${fmtN(r.drink)} L)</span><br>
+        Rationér: <b>${fmtN(Math.round(prP*10)/10)} L pr. person pr. døgn</b> de resterende ${rem} døgn af planen${r.petW ? `, efter ${fmtN(r.petW)} L/døgn til dyrene` : ''}. ${prP < 2 ? '<span class="warn">Under 2 L: spar på alt andet vand.</span>' : ''}</td></tr>
+      <tr><td>Gas</td><td><b>${fmtN(r.gas)} g</b> ≈ ${fmtN(Math.floor(r.gasDays))} døgn. Spis de kolde måltider først, hvis varigheden er uklar.</td></tr>
+      ${s.hasStove ? `<tr><td>Brænde</td><td><b>${fmtN(r.wood)} kg</b> ≈ ${fmtN(Math.floor(r.woodDays))} døgn (estimat: 15 kg/døgn)</td></tr>` : ''}
+      <tr><td>Strøm</td><td>${r.pb} powerbanks. Telefoner på strømbesparelse.</td></tr>
+      <tr><td>Medicin</td><td>${esc(medStatus().label)}${r.meds != null ? ` · laveste: ${fmtN(Math.floor(r.meds))} døgn` : ''}</td></tr></table>`);
+  return `<div class="hero crisis-on"><div><h1>Krisetilstand · dag ${dayN}</h1><p>Startet ${fmtDT(c.start)} · ${c.scen.map(k => esc(SCEN[k].t)).join(' · ')}</p></div>
+    <button class="btn" data-act="crisisEnd">Afslut krise</button></div>
+  ${crisisTop()}
+  ${whereBox()}
+  ${checks}
+  ${res}
+  ${card(mday ? `Dagens menu (menudag ${mday})` : 'Dagens mad: dag 0', `${mday ? `<ul class="tight">${todays.map(m => `<li><b>${m.m}:</b> <a href="#" data-act="openRecipe" data-r="${m.r}">${esc(m.t)}</a> <span class="muted">· varme: ${m.h}</span></li>`).join('')}</ul>` : '<p>Spis køle- og frysevarer først. Lageret starter i morgen.</p>'}
+    <label class="chk small"><input type="checkbox" data-act="setOffset" ${c.offset ? 'checked' : ''}> Vi spiste fra køleskab og fryser på krisens første dag (forskyder menuen én dag)</label>`)}
+  ${card(`Dagens rutine · dag ${dayN}`, daily)}
+  ${card('Logbog', `<div class="form-row"><input id="logTxt" placeholder="Fx: Radio 12.00: strøm forventes tilbage i morgen. Brugt 6 L vand." style="flex:1"><button class="btn" data-act="logAdd">Tilføj</button></div>
+     <ul class="log">${c.log.slice().reverse().map(l => `<li><span class="muted">${fmtDT(l.t)}</span> ${esc(l.x)}</li>`).join('') || '<li class="muted">Tom</li>'}</ul>`)}
+  ${card('Tilføj situation', `<div class="chips">${scenPick}</div>`)}`;
+};
+
+/* ----- Halvårsgennemgang ----- */
+const TESTS = [
+  'Oplad alle powerbanks til 100 %',
+  'Tænd FM-radioen, og find DR P4 København (96,5 MHz). Tjek håndsving og batterier',
+  'Tænd alle pandelamper og lanternen',
+  'Test PrimeTech: tjek O-ring og tænder, og kog 1 L vand',
+  'Tæl gasdåserne, og tjek at de har skruegevind (EN 417)',
+  'Tøm vanddunkene (til blomster), vask dem, og fyld frisk hanevand',
+  'Tæl kontanterne, og tjek at alle kan PIN-koderne',
+  'Gennemgå medicinlisten og jodtabletternes udløbsdato',
+  'Tjek førstehjælpskassen, og genopfyld det brugte',
+  'Test røgalarmerne (og skift batteri én gang om året)',
+  'Opdater kontakter og familieaftale, og print nødhæftet igen',
+  'Tjek, at nødtoilet-sættet og affaldssækkene er komplette'
+];
+function reviewSteps(){
+  const cats = CATS.filter(([k]) => allItems().some(i => i.cat === k));
+  return [['intro','Start']].concat(cats).concat([['tests','Test af udstyr'],['slut','Afslut']]);
+}
+VIEWS.gennemgang = () => {
+  const R = state.review, steps = reviewSteps();
+  if (!R.active){
+    const nr = nextReview();
+    return `<h1>Halvårsgennemgang</h1>
+    <p>Næste planlagte gennemgang er <b>${fmtD(nr)}</b> (sidste søndag i marts og oktober, når uret stilles). Regn med 1–1½ time. Om efteråret laves også den årlige fulde gennemgang.</p>
+    ${card('Sådan foregår det', `<ol class="tight"><li>Tag beredskabskasserne frem, og hav en tusch klar.</li><li>Appen fører jer gennem kategorierne én ad gangen. Ret antal og udløbsdato, og sæt "Tjekket".</li><li>Varer med under 6 måneder til udløb flyttes til hverdagskøkkenet og havner automatisk på indkøbslisten.</li><li>Test udstyret efter tjeklisten.</li><li>Afslut, gem en backup, og lav "beredskabsugen": de tre aftensmadsretter i ugen efter.</li></ol>
+     <p><button class="btn primary big" data-act="revStart">Start gennemgang</button></p>`)}
+    ${card('Rotationsplan', `<table class="tbl"><tr><th>Hvornår</th><th>Tid</th><th>Hvad</th><th>Hvordan</th></tr>${ROTATION.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`)}
+    ${card('Tidligere gennemgange', `<ul class="tight">${state.history.filter(h => /gennemgang|tjek/i.test(h.type)).reverse().map(h => `<li>${fmtD(pd(h.date))}: ${esc(h.type)}${h.note?' · '+esc(h.note):''}</li>`).join('') || '<li class="muted">Ingen endnu</li>'}</ul>`)}`;
+  }
+  const i = Math.min(R.step, steps.length - 1), [k, t] = steps[i];
+  const prog = Math.round(i / (steps.length - 1) * 100);
+  const nav = `<div class="wiz-nav">${i > 0 ? `<button class="btn" data-act="revPrev">← Tilbage</button>` : '<span></span>'}<span class="muted">Trin ${i+1} af ${steps.length}: ${esc(t)}</span>${i < steps.length - 1 ? `<button class="btn primary" data-act="revNext">Næste →</button>` : ''}</div>`;
+  let body = '';
+  if (k === 'intro') body = card('Klar?', `<p>Startet ${fmtDT(R.started)}. Gå kategorierne igennem i rækkefølge. Alt gemmes løbende, så I kan holde pause og fortsætte senere.</p><p><button class="btn link" data-act="revCancel">Afbryd gennemgangen</button></p>`);
+  else if (k === 'tests') body = card('Test af udstyr', `<ul class="checks">${TESTS.map((x,j) => `<li><label><input type="checkbox" data-act="revTest" data-k="${j}" ${R.tests[j]?'checked':''}> ${esc(x)}</label></li>`).join('')}</ul>`);
+  else if (k === 'slut'){
+    const L = shoppingList();
+    const soonUse = new Set();
+    allItems().filter(x => ['soon','expired'].includes(status(x).code) && x.use).forEach(x => x.use.split(/,\s*/).forEach(u => /^[MFA]\d$/.test(u) && soonUse.add(u)));
+    const unchecked = allItems().filter(x => !R.checked[x.id]).length;
+    const tests = TESTS.filter((x,j) => !R.tests[j]).length;
+    body = card('Opsummering', `
+      <p>${unchecked ? `<span class="warn">${unchecked} varer er ikke markeret som tjekket.</span>` : 'Alle varer er tjekket.'} ${tests ? `<span class="warn">${tests} udstyrstest mangler.</span>` : 'Alt udstyr er testet.'}</p>
+      <p><b>${L.length} linjer på indkøbslisten.</b> <a href="#" data-go="indkob">Åbn indkøbslisten</a></p>
+      ${soonUse.size ? `<p><b>Beredskabsuge:</b> Brug varerne, der udløber snart, i ${[...soonUse].sort().map(r => `<a href="#" data-act="openRecipe" data-r="${r}">${r}</a>`).join(', ')}.</p>` : '<p><b>Beredskabsuge:</b> Lav de tre aftensmadsretter i ugen efter, så I tester blus, dåseåbner og opskrifter.</p>'}
+      <p><input id="revNote" placeholder="Note til historikken (valgfri)" style="width:100%"></p>
+      <p><button class="btn primary big" data-act="revFinish">Afslut og registrér gennemgangen</button></p>
+      <p class="muted small">Når I afslutter, sættes næste dato, og I bliver bedt om at gemme en backup.</p>`);
+  } else {
+    const L = allItems().filter(x => x.cat === k);
+    const done = L.filter(x => R.checked[x.id]).length;
+    body = card(`${esc(t)} <span class="muted">(${done}/${L.length} tjekket)</span>`, `<p><button class="btn small" data-act="revAll" data-k="${k}">Markér alle i kategorien som tjekket</button></p>${itemTable(L, {review:true})}${k==='med' ? `<p><a href="#" data-go="husstand">Opdater medicinlisten</a></p>` : ''}${k==='basis' ? '<p class="muted small">Basisvarer købes ikke ind til beredskabet, men opskrifterne regner med dem. Krydderier mister smag efter 1–2 år.</p>' : ''}`);
+  }
+  return `<h1>Halvårsgennemgang</h1>${bar(prog,'blue')}${nav}${body}${nav}`;
+};
+
+/* ----- Menu ----- */
+function scaleQ(q, u){
+  const f = S().persons / 4; let v = q * f;
+  if (['g','ml'].includes(u)) v = Math.round(v / 5) * 5;
+  return fmtN(v);
+}
+function recipeHTML(code, withTitle=true){
+  const r = RECIPES[code], P = S().persons;
+  const m = MENU.find(x => x.r === code);
+  return `${withTitle ? `<h3 id="r-${code}">${code} · ${esc(r.title)}</h3>` : ''}
+  <p class="muted">${P} personer · ${esc(r.meta)}${m ? ' · dag ' + m.d + ', ' + m.m.toLowerCase() : ''}</p>
+  <div class="recipe"><ul class="ing">${r.ing.map(([q,u,t]) => `<li>${q == null ? esc(t) : `<b>${scaleQ(q,u)} ${esc(u)}</b> ${esc(t)}`}</li>`).join('')}</ul>
+  <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+  ${r.tip ? `<p class="note">${esc(r.tip)}</p>` : ''}`;
+}
+VIEWS.menu = () => {
+  const P = S().persons;
+  return `<h1>Menu & opskrifter</h1>
+  <p class="muted">9 hovedmåltider til ${P} personer, hvoraf 5 kan spises uden varme. Mængderne skaleres efter antal personer (opskrifterne er skrevet til 4). Kalorierne er estimater ud fra typiske næringsdeklarationer, ca. 2.750–3.000 kcal pr. person pr. døgn inkl. snacks.</p>
+  ${card('Menuplan', `<table class="tbl"><tr><th>Dag</th><th>Måltid</th><th>Ret</th><th>Varme</th><th>kcal/person (est.)</th></tr>
+   ${MENU.map(m => `<tr><td>${m.d}</td><td>${m.m}</td><td><a href="#" data-act="openRecipe" data-r="${m.r}">${m.r} · ${esc(m.t)}</a></td><td>${m.h}</td><td>${m.k ? kr(m.k) : '<span class="muted">ikke beregnet</span>'}</td></tr>`).join('')}
+   <tr><td>Hver dag</td><td>Snacks</td><td>Nødder, chokolade, müslibarer, kiks, tørret frugt, kaffe, te, kakao, juice</td><td>Kun kaffe/te</td><td>550</td></tr></table>
+   <p class="muted small">Rækkefølgen kan byttes frit. Er I usikre på, hvor længe krisen varer, så spis de kolde måltider først, og gem gassen til varme retter og drikke senere. Ved 7 døgn gentages menuen.</p>`)}
+  ${Object.keys(RECIPES).map(k => card('', recipeHTML(k))).join('')}
+  ${card('Snacks og drikke pr. dag', `<p>Hver person har pr. dag ca. 40 g nødder, en tredjedel chokoladeplade, en müslibar, kiks og tørret frugt. Hertil 3 varme drikke og et glas juice. Kog vand til alle kopper på én gang, og hold det varmt i termokanden. En aften med varm kakao er ren moral.</p>`)}`;
+};
+
+/* ----- Gas ----- */
+VIEWS.gas = () => {
+  const r = resources();
+  return `<h1>Madlavning & gas</h1>
+  ${card('Sikkerhed først', `<ul><li>Manualen til PrimeTech: kun til brug i et godt ventileret område. Lav mad udendørs i læ eller ved helt åbent vindue, aldrig i et lille lukket rum og aldrig mens nogen sover i rummet.</li><li>Grill og kul må aldrig bruges indendørs eller i delvist lukkede rum (myndighederne).</li><li>Kend tegnene på kulilteforgiftning: hovedpine, kvalme, svimmelhed. Se <a href="#" data-act="openViden" data-k="braende">Viden → Brændeovn og kulilte</a>.</li></ul>`, 'warnbox')}
+  ${card('Jeres gas lige nu', `<p><b>${fmtN(r.gas)} g</b> gas (${+ist('k02').have||0} dåser à 300 g) ≈ <b>${fmtN(Math.floor(r.gasDays))} døgn</b> ved planens forbrug på ca. 85 g pr. døgn for 4 personer (estimat).</p>`)}
+  ${card('Primus PrimeTech: data', `<table class="tbl"><tr><th>Forhold</th><th>Data</th><th>Betydning</th></tr>
+   <tr><td>Gasforbrug</td><td>Ca. 11,5 g gas pr. liter kogt vand (testmåling)</td><td>Hele 3-døgnsplanen bruger ca. 250 g</td></tr>
+   <tr><td>Brændetid</td><td>Ca. 119 min. ved fuldt blus på 230 g, dvs. ca. 155 min. på 300 g (beregnet)</td><td>Én 300 g-dåse dækker omtrent 3 døgn</td></tr>
+   <tr><td>Kogetid</td><td>Ca. 3,5 min. pr. liter i varmevekslergryden</td><td>Termokanden fyldes på under 5 min.</td></tr>
+   <tr><td>Gryder</td><td>2.3L-sættet: to gryder à 2,3 L, den ene med varmeveksler</td><td>Aftensmaden fylder 2,2–2,5 L. Se grydeplanen</td></tr>
+   <tr><td>Gas</td><td>Skruegevind (EN 417). Primus Power Gas angives til −10 til +25 °C</td><td>300 g er ikke et Primus-format. Tjek gevindet. Opbevar dåserne indendørs</td></tr></table>
+   <p class="muted small">Har I det mindre 1.3L-sæt, skal alle varme retter laves i to hold.</p>`)}
+  ${card('Gasregnskab for 3 døgn (estimat)', `<table class="tbl"><tr><th>Post</th><th>Mængde</th><th>Gas</th></tr>
+   <tr><td>Varme drikke</td><td>Ca. 9 L vand</td><td>Ca. 105 g</td></tr>
+   <tr><td>Opvarmning af retter (M3, A1–A3, couscous)</td><td>Ca. 10 L</td><td>Ca. 115 g</td></tr>
+   <tr><td>Simring ved lavt blus</td><td>Ca. 40 min.</td><td>Ca. 25 g</td></tr>
+   <tr><td><b>I alt</b></td><td></td><td><b>Ca. 245 g</b>, lidt under én 300 g-dåse</td></tr></table>
+   <p class="muted small">Regnestykket antager, at det meste koges i varmevekslergryden. Mad i den almindelige gryde koster cirka dobbelt så meget gas. Derfor to fulde dåser i reserve.</p>`)}
+  ${card('Grydeplan for 4 personer', `<table class="tbl"><tr><th>Ret</th><th>Volumen</th><th>Sådan på PrimeTech</th></tr>
+   <tr><td>Varme drikke</td><td>2 L pr. omgang</td><td>Kog i varmevekslergryden, og fyld termokanden</td></tr>
+   <tr><td>M3 havregrød</td><td>1,8 L</td><td>Varmevekslergryden. Kog 2 min., låg på, og sæt gryden i termotasken i 5–10 min.</td></tr>
+   <tr><td>A1 confit og bønner</td><td>2,3 L</td><td>Steg først benene i den ene gryde, og hold dem varme under låg. Lav bønnerne i varmevekslergryden. Kog couscousvandet i den anden gryde.</td></tr>
+   <tr><td>A2 one-pot pasta</td><td>2,5 L</td><td>To hold à 250 g pasta, 1 dåse tomater og 450 ml vand. Hold det første varmt i termotasken, mens det andet koger. Fordel tun, oliven og kapers på begge</td></tr>
+   <tr><td>A3 linsekarry + couscous</td><td>2,2 L + 1 L</td><td>Kog først couscousvandet, og hæld det over couscous i den almindelige gryde, pakket ind i et håndklæde. Kog karryen med 500 ml vand i stedet for 600 ml, og vend kikærter i ved servering</td></tr></table>`)}
+  ${card('Termotasken som høkasse', `<ul><li><b>A3 linsekarry:</b> Kog op, simær 5 min., låg på, og sæt gryden i tasken i 20–25 min. Røde linser bliver møre på eftervarmen.</li><li><b>M3 havregrød:</b> Som i grydeplanen.</li><li>Tasken er let isoleret: pak den ekstra ind i et håndklæde eller en dyne. Spis maden inden for 1–2 timer, mens den er rygende varm.</li></ul>
+   <p class="muted small">Reserve: En almindelig gryde på 3–4 L kan bruges til A1 og A2 i én omgang. Tjek, at den står stabilt, og regn med cirka dobbelt gasforbrug.</p>`)}`;
+};
+
+/* ----- Husstand ----- */
+VIEWS.husstand = () => {
+  const s = S(), t = today();
+  const num = (k, lbl, min=0, max=30, extra='') => `<label class="fld">${lbl}<input type="number" min="${min}" max="${max}" value="${s[k]}" data-set="${k}" ${extra}></label>`;
+  const tog = (k, lbl) => `<label class="chk"><input type="checkbox" data-set="${k}" ${s[k]?'checked':''}> ${lbl}</label>`;
+  const meds = state.meds.map((m,i) => {
+    const st = medOne(m);
+    return `<tr><td><input value="${esc(m.name)}" data-med="${i}" data-k="name" placeholder="Navn og styrke"></td><td><input value="${esc(m.person)}" data-med="${i}" data-k="person" placeholder="Hvem"></td>
+      <td><input type="number" min="0" step="0.5" value="${m.perDay}" data-med="${i}" data-k="perDay" style="width:5em" ${m.asNeeded?'disabled':''}><label class="chk small"><input type="checkbox" data-med="${i}" data-k="asNeeded" ${m.asNeeded?'checked':''}> Efter behov</label></td><td><input type="number" min="0" value="${m.stock}" data-med="${i}" data-k="stock" style="width:6em"> <input value="${esc(m.unit||'stk.')}" data-med="${i}" data-k="unit" style="width:5em" title="Enhed"></td>
+      <td><input type="date" value="${esc(m.exp)}" data-med="${i}" data-k="exp"></td><td>${pill(st)}</td><td><button class="link" data-act="delMed" data-i="${i}">Slet</button></td></tr>`;
+  }).join('');
+  const pets = state.pets.map((p,i) => `<tr><td><input value="${esc(p.name)}" data-pet="${i}" data-k="name" placeholder="Navn"></td><td><input value="${esc(p.species)}" data-pet="${i}" data-k="species" placeholder="Hund, kat …"></td>
+      <td><input type="number" min="0" step="0.5" value="${p.kg}" data-pet="${i}" data-k="kg" style="width:5em"></td><td><input type="number" min="0" step="10" value="${p.food}" data-pet="${i}" data-k="food" style="width:6em"></td>
+      <td><input type="number" min="0" step="0.1" value="${p.water}" data-pet="${i}" data-k="water" style="width:5em"></td>
+      <td class="small">Foder ${fmtN((+p.food||0)*s.petFoodDays/1000)} kg · vand ${fmtN((+p.water||0)*s.days)} L på ${s.days} døgn</td><td><button class="link" data-act="delPet" data-i="${i}">Slet</button></td></tr>`).join('');
+  return `<h1>Husstand & medicin</h1>
+  ${card('Husstanden', `<div class="form-row">
+    ${num('persons','Antal personer',1,20)}
+    <label class="fld">Antal døgn<select data-set="days">${[3,5,7,10,14].map(d => `<option ${s.days==d?'selected':''}>${d}</option>`).join('')}</select></label>
+    ${num('under40','Heraf under 40 år',0,20)}${num('pregnant','Gravide/ammende (over 40)',0,20)}${num('medDays','Medicinmål (døgn)',3,60)}</div>
+    <p class="muted small">Alle mængder i Lager, Indkøbsliste og opskrifter regnes om automatisk. Myndighedernes minimum er 3 døgn. Norge anbefaler nu 7. Jodtabletter regnes til personer under 40 samt gravide og ammende. Tjek tallet "under 40".</p>
+    <div class="form-row">${tog('hasStove','Vi har brændeovn eller pejs')}${tog('hasPets','Vi har husdyr')}${tog('house','Vi bor i hus med have/kælder')}${tog('noMeds','Ingen i husstanden tager fast medicin')}</div>`)}
+  ${card('Fast medicin', `<p class="muted small">Skriv hver fast medicin. Appen beregner, hvor mange døgn lageret rækker: rød under 3 døgn (myndighedernes minimum), gul under målet på ${s.medDays} døgn eller ved udløb inden 6 måneder. Medicin, der kun tages efter behov (fx inhalator, adrenalinpen), markeres "Efter behov". Myndighederne siger mindst 3 døgn. Tal med lægen om en ekstra recept, hvis lageret er for lille.</p>
+    <table class="tbl"><tr><th>Medicin</th><th>Person</th><th>Pr. døgn</th><th>På lager + enhed</th><th>Udløb</th><th>Status</th><th></th></tr>${meds || '<tr><td colspan="7" class="muted">Ingen medicin registreret</td></tr>'}</table>
+    <p><button class="btn" data-act="addMed">Tilføj medicin</button></p>`)}
+  ${s.hasPets ? card('Husdyr', `<p class="muted small">Dyreværnet anbefaler foder til 7–14 døgn. Hunde drikker ca. 1 L pr. 10 kg pr. døgn (Dansk Kennel Klub). Foder beregnes til <input type="number" min="3" max="30" value="${s.petFoodDays}" data-set="petFoodDays" style="width:4em"> døgn, vand til planens ${s.days} døgn. Dyrenes vand lægges til husstandens drikkevandsbehov.</p>
+    <table class="tbl"><tr><th>Navn</th><th>Art</th><th>Vægt (kg)</th><th>Foder pr. døgn (g)</th><th>Vand pr. døgn (L)</th><th>Behov</th><th></th></tr>${pets || '<tr><td colspan="7" class="muted">Ingen dyr registreret</td></tr>'}</table>
+    <p><button class="btn" data-act="addPet">Tilføj dyr</button></p>`) : ''}`;
+};
+
+/* ----- Hus ----- */
+VIEWS.hus = () => {
+  const h = state.house;
+  const f = (k, lbl, ph) => `<label class="fld wide">${lbl}<input value="${esc(h[k])}" data-house="${k}" placeholder="${esc(ph)}"></label>`;
+  return `<h1>Hus & varme</h1>
+  ${card('Hvor sidder det? (udfyld nu, ikke i mørket)', `${f('hovedhane','Hovedvandhane','Fx i bryggers bag vaskemaskinen')}${f('eltavle','Eltavle og HPFI-relæ','Fx entré, skab til venstre')}${f('varmtvand','Varmtvandsbeholder og tømmehane','')}${f('hoejvand','Højvandslukke eller kontraventil i kælderen','Fx gulvafløb i bryggerskælder, eller: har vi ikke')}${f('varmekilde','Husets varmekilde, og om den kræver strøm','Fx fjernvarme med elektrisk pumpe: stopper ved strømsvigt')}${f('kasser','Beredskabskasser','Fx kælder, reol 2')}${f('gas','Gasdåser og PrimeTech','Indendørs, frostfrit')}${f('braende','Brænde og optænding','')}${f('andet','Andet vigtigt','Fx nøgle til naboens hus, stige, værktøj')}`)}
+  ${S().hasStove ? card('Brændeovnen som nødvarme', `<ul><li>Saml husstanden i stuen med ovnen, og luk dørene til resten af huset.</li><li>Kun rent, tørt og kløvet træ (højst 18 % fugt). Rigeligt med luft. Luk først spjældet, når flammerne er døde (Bolius).</li><li>Mål jeres forbrug en kold weekend, så I ved, hvor meget brænde 3 døgn kræver. Mit estimat er 10–20 kg pr. døgn.</li><li>Aske i metalspand med låg, udenfor på ikke-brændbart underlag.</li><li>Røgalarmer på hver etage. Se også <a href="#" data-act="openViden" data-k="braende">Viden → Brændeovn og kulilte</a>.</li></ul>`) : ''}
+  ${card('Frost i vandrørene', `<ul><li>Huset bør normalt holdes på mindst 17–18 grader for at undgå frostsprængte rør (Bolius). Det kan ikke lade sig gøre uden varme i en lang krise.</li><li>Truer frosten i rum med vandrør: luk hovedhanen, og tøm installationen ved at åbne alle haner og skylle toiletterne ud (TEKNIQ). Sluk og tøm varmtvandsbeholderen først.</li><li>Tø aldrig frosne rør op med varmepistol eller ukrudtsbrænder. Kald en VVS-installatør (Bolius).</li><li>Når varmen er tilbage: tjek alle rør for frostskader, og hold øje med vandtab fra varmeanlægget (Bolius).</li></ul>`)}
+  ${S().house ? card('Have og kælder', `<ul><li>Regnvandstønde eller spande til toiletskyl. Sæt baljer ud, når der er regn i vejret (Bolius).</li><li>Kælder: opbevar beredskabskasserne køligt, tørt og mørkt, men løft dem fra gulvet, hvis der kan komme vand ind (eget råd).</li><li>Skur og garage er dårlige lagre: frost og varme svinger for meget.</li></ul>`) : ''}`;
+};
+
+/* ----- Kontakter ----- */
+VIEWS.kontakter = () => {
+  const p = state.plan;
+  const f = (k, lbl, ph) => `<label class="fld wide">${lbl}<input value="${esc(p[k])}" data-plan="${k}" placeholder="${esc(ph)}"></label>`;
+  return `<h1>Kontakter & plan</h1>
+  ${card('Familieaftale', `${f('meet1','Mødested 1, nær hjemmet','Fx hjemme, eller hos naboen nr. 12')}${f('meet2','Mødested 2, hvis hjemmet ikke kan bruges','Fx Værløse Kirke eller hos familie')}${f('outside','Kontaktperson uden for området, som alle melder sig til','Fx moster i Aarhus')}${f('nophone','Aftale, hvis telefonnettet er nede','Fx alle tager hjem; den, der ikke kan, går til mødested 2 kl. 12')}${f('roles','Roller i krisen','Fx Allan: vand og mad · X: varme · Y: lys/strøm · Z: naboer')}${f('neighbors','Naboer, vi tjekker på, og som tjekker på os','')}`)}
+  ${card('Telefonliste', `<table class="tbl"><tr><th>Navn</th><th>Relation</th><th>Telefon</th><th>Note</th><th></th></tr>
+   ${state.contacts.map((c,i) => `<tr><td><input value="${esc(c.n)}" data-con="${i}" data-k="n"></td><td><input value="${esc(c.r)}" data-con="${i}" data-k="r" style="width:9em"></td><td><input value="${esc(c.p)}" data-con="${i}" data-k="p" style="width:9em"></td><td><input value="${esc(c.x)}" data-con="${i}" data-k="x"></td><td><button class="link" data-act="delCon" data-i="${i}">Slet</button></td></tr>`).join('')}</table>
+   <p><button class="btn" data-act="addCon">Tilføj kontakt</button> <button class="btn" data-act="printBook">Print nødhæfte</button></p>
+   <p class="muted small">Skriv numrene på papir også: telefonen kan løbe tør for strøm (myndighederne).</p>`)}`;
+};
+
+/* ----- Viden ----- */
+VIEWS.viden = () => `<h1>Viden</h1>
+  <p class="muted">Samlet opslagsværk. Kilden står i parentes. "Eget råd" og "estimat" er mine vurderinger og ikke myndighedernes.</p>
+  <div class="toc">${VIDEN.map(v => `<a href="#" data-act="openViden" data-k="${v.id}">${esc(v.t)}</a>`).join('')}</div>
+  ${VIDEN.map(v => `<section class="card" id="v-${v.id}"><h3>${esc(v.t)}</h3>${v.h}</section>`).join('')}
+  ${card('Kilder', `<ul class="small">${SOURCES.map(([t,u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul><p class="muted small">Links kræver internet. Alt indhold ovenfor virker offline.</p>`)}`;
+
+/* ----- Data ----- */
+VIEWS.data = () => `<h1>Data, backup & print</h1>
+  ${card('Deling og synkronisering via GitHub', `
+   <p>Når der er internet, gemmes alt i et privat GitHub-repo, så du og Christina ser de samme data fra Mac, iPhone og andre enheder. Når nettet er væk, kører appen videre på det, der ligger lokalt, og fletter ændringerne, når forbindelsen er tilbage. Ved samtidige ændringer vinder den nyeste pr. vare.</p>
+   <div class="form-row"><label class="fld wide">Data-repo<input value="${esc(syncCfg.repo)}" data-sync="repo" placeholder="hyldals/hjemmeberedskab-data"></label>
+   <label class="fld wide">GitHub-token (fine-grained)<input type="password" autocomplete="off" value="${esc(syncCfg.token)}" data-sync="token" placeholder="github_pat_…"></label></div>
+   <p>Status: <b>${esc({off:'Ikke sat op (kun lokalt)', idle:'Klar', busy:'Synkroniserer', ok:'Synkroniseret', offline:'Offline, gemmer lokalt', error:'Fejl'}[syncState.status] || '')}</b>${syncState.last ? ' · senest ' + fmtDT(syncState.last) : ''}${syncState.msg ? ` · <span class="warn">${esc(syncState.msg)}</span>` : ''}</p>
+   <p><button class="btn primary" data-act="syncNow" ${syncCfg.token ? '' : 'disabled'}>Synkronisér nu</button> ${syncCfg.token ? '<button class="btn" data-act="syncForget">Fjern token fra denne browser</button>' : ''}</p>
+   <details><summary>Sådan laver du tokenen (5 min, kun første gang)</summary><ol class="tight small">
+     <li>På github.com: profilbillede → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+     <li>Navn: "Hjemmeberedskab". Udløb: vælg en lang periode, og sæt en påmindelse om at forny den.</li>
+     <li>Repository access: Only select repositories → <b>hjemmeberedskab-data</b>.</li>
+     <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Intet andet.</li>
+     <li>Generér, kopiér tokenen, og indsæt den i feltet ovenfor på hver enhed: din Mac, din iPhone og Christinas enheder.</li>
+     <li>Del tokenen med Christina personligt eller via jeres password-manager, ikke via mail eller sms.</li></ol>
+     <p class="small muted">Tokenen gemmes kun i denne browser. Den kommer aldrig med i backup, offline-kopi eller data-repoet. Mister en enhed tokenen, eller lækker den, så tilbagekald den på GitHub, og lav en ny.</p></details>`)}
+  ${card('Sådan bevarer I jeres data', `<p>Appen gemmer automatisk i browseren på denne enhed. Det er praktisk, men skrøbeligt: data kan forsvinde, hvis browserens data ryddes, filen flyttes, eller Safari sletter data fra en side, der ikke har været brugt i 7 dage. Derfor er den vigtigste krisekopi på Mac'en <b>app-filen med indbygget data</b>. Gem en ny efter hver gennemgang og hver større ændring.</p>
+   <ul><li><b>Gem app med data</b> laver en ny HTML-fil med alle jeres oplysninger indbygget. Erstat den gamle fil med den nye. Så har filen altid sin egen kopi.</li><li><b>Backup (JSON)</b> er en ren datafil, der kan indlæses igen med "Indlæs backup".</li></ul>
+   <p><button class="btn primary" data-act="exportHTML">Gem app med data (HTML)</button> <button class="btn" data-act="exportJSON">Backup (JSON)</button> <label class="btn">Indlæs backup<input type="file" accept=".json,application/json" data-act="importJSON" hidden></label></p>
+   <p class="muted small">Senest gemt i browseren: ${state.savedAt ? fmtDT(state.savedAt) : 'aldrig'} · Senest backup: ${state.lastBackup ? fmtDT(state.lastBackup) : 'aldrig'} · Browserlager: ${storageOK ? 'virker' : '<span class="warn">virker ikke, brug Gem app med data</span>'}</p>`)}
+  ${card('Print', `<p>Hvis strømmen er væk i flere dage, løber Mac'en tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
+   <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
+   <p class="muted small">Tip: Vælg "Gem som PDF" i printdialogen, og læg også en PDF på telefonen.</p>`)}
+  ${card('Visning', `<label class="chk"><input type="checkbox" data-set="dark" ${dark?'checked':''}> Nattilstand (mørk skærm, skån øjnene og batteriet om aftenen). Gælder kun denne enhed.</label>`)}
+  ${card('Sådan har I appen på Mac\'en', `<ol class="tight"><li>Læg filen i en fast mappe, fx Dokumenter/Beredskab, og lav et alias på skrivebordet.</li><li>Åbn den altid i den samme browser (Safari eller Chrome), så browserlageret følger med.</li><li>Læg en kopi på en USB-nøgle i beredskabskassen og evt. på en anden computer.</li><li>Appen virker uden internet. Kun synk til GitHub bruger nettet.</li><li>På GitHub Pages: føj appen til Dock i Safari (Arkiv → Føj til Dock), så Safari ikke sletter dens data.</li></ol>`)}
+  ${card('iPhone', `<ul class="tight"><li>Åbn appen fra GitHub Pages i Safari, og vælg Del → Føj til hjemmeskærm. Kun sådan bevarer iPhone appen og dens data offline.</li><li>En downloadet HTML-fil kan normalt ikke køre i iPhones Filer-app. Gem derfor også nødhæftet som PDF på telefonen.</li><li>Indsæt tokenen under synk på telefonen også, så den henter de fælles data.</li></ul>`)}
+  ${card('Nulstil', `<p><button class="btn danger" data-act="reset">Slet data i denne browser</button></p><p class="muted small">Sletter kun data i denne browser. Er synk slået til, hentes de igen fra GitHub. Tag en backup først.</p>`)}`;
+
+/* ---------- print ---------- */
+function printHTML(html){
+  $('#print').innerHTML = html;
+  setTimeout(() => window.print(), 50);
+}
+function printBook(){
+  const s = S(), p = state.plan, h = state.house;
+  const contacts = state.contacts.filter(c => c.n || c.p).map(c => `<tr><td>${esc(c.n)}</td><td>${esc(c.r)}</td><td><b>${esc(c.p)}</b></td><td>${esc(c.x)}</td></tr>`).join('');
+  const inv = CATS.map(([k,t]) => { const L = allItems().filter(i => i.cat === k && i.mode !== 'meds'); if (!L.length) return ''; return `<h3>${t}</h3><table class="tbl"><tr><th>Vare</th><th>Behov</th><th>Placering</th><th>Har / notat</th></tr>${L.map(i => { const st = ist(i.id); return `<tr><td>${esc(i.name)}</td><td>${i.mode==='bool'?'✓':fmtN(need(i))+' '+esc(i.unit||'')}</td><td>${esc(st.loc||'')}</td><td style="width:22%"></td></tr>`; }).join('')}</table>`; }).join('');
+  const meds = state.meds.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.person)}</td><td>${m.asNeeded ? 'Efter behov' : fmtN(m.perDay) + ' pr. døgn'}</td><td>${esc(m.exp)}</td></tr>`).join('');
+  const kv = (l, v) => `<tr><td>${l}</td><td><b>${esc(v)}</b></td></tr>`;
+  const vid = ids => ids.map(id => { const v = VIDEN.find(x => x.id === id); return v ? `<h3>${esc(v.t)}</h3>${v.h}` : ''; }).join('');
+  printHTML(`<div class="pbook">
+   <div class="fridge"><h1>KØLESKABSKORT · Hjemmeberedskab</h1><p>${s.persons} personer · ${s.days} døgn · printet ${fmtD(today())}</p>
+   <table class="tbl big"><tr><td><b>112</b></td><td>Akut fare for liv, brand, alvorlig ulykke</td></tr><tr><td><b>1813</b></td><td>Akuttelefonen, Region Hovedstaden</td></tr><tr><td><b>114</b></td><td>Politiet, ikke akut</td></tr><tr><td><b>82 12 12 12</b></td><td>Giftlinjen (også kulilte)</td></tr><tr><td><b>FM 96,5</b></td><td>DR P4 København: beredskabsmeddelelser</td></tr></table>
+   <h2>De første 5 minutter</h2><ol><li>Er nogen i fare? Ring 112 kun ved akut fare for liv.</li><li>Ved brand: kom ud, luk døren efter jer, ring 112.</li><li>Tænd FM-radioen på 96,5 MHz.</li><li>Saml husstanden, og fordel rollerne.</li><li>Telefoner på strømbesparelse.</li><li>Find nødhæftet og tjeklisten for situationen.</li></ol>
+   <h2>Sirener</h2><p><b>Gå ind:</b> tonen stiger hurtigt og falder langsomt, 45 sek. Gå ind, og søg information hos DR eller TV 2. <b>Faren er forbi:</b> én lang, ensartet tone, 45 sek.</p>
+   <h2>Hvor sidder det, og hvad har vi aftalt?</h2><table class="tbl kv">${kv('Hovedvandhane', h.hovedhane)}${kv('Eltavle / HPFI', h.eltavle)}${kv('Varmtvandsbeholder', h.varmtvand)}${kv('Højvandslukke', h.hoejvand)}${kv('Beredskabskasser', h.kasser)}${kv('Mødested 1', p.meet1)}${kv('Mødested 2', p.meet2)}${kv('Kontakt uden for området', p.outside)}${kv('Hvis telefonnettet er nede', p.nophone)}</table>
+   <h2>Kulilte: ingen alarm i huset</h2><p>Stormkøkken udendørs. Brændeovnen med fuld luft og brændt ud før sengetid. Rummet med ovnen aldrig helt tætnet. Hovedpine, kvalme eller svimmelhed hos flere på én gang: alle ud i frisk luft, ring 82 12 12 12 eller 112.</p></div>
+   <h2 class="pb">Familieaftale og telefonliste</h2><table class="tbl kv">${kv('Roller', p.roles)}${kv('Naboer', p.neighbors)}</table><table class="tbl">${contacts}</table>
+   <h2>Hus</h2><table class="tbl kv">${kv('Varmekilde', h.varmekilde)}${kv('Gas og PrimeTech', h.gas)}${kv('Brænde', h.braende)}${kv('Andet', h.andet)}</table>
+   ${meds ? `<h2>Fast medicin</h2><table class="tbl">${meds}</table>` : ''}
+   <h2 class="pb">Tjeklister</h2>${Object.values(SCEN).map(v => `<h3>${esc(v.t)}</h3><ul class="pchk">${v.items.map(x => `<li>☐ ${esc(x)}</li>`).join('')}</ul>`).join('')}
+   <h3>Dagens rutine</h3><ul class="pchk">${DAILY.map(x => `<li>☐ ${esc(x)}</li>`).join('')}</ul>
+   <h2 class="pb">Vigtigste råd</h2>${vid(['forste','braende','varme','vand','hyg','strom','mad','atom','betal','dyr','evak'])}
+   <h2 class="pb">Menu og opskrifter</h2><table class="tbl">${MENU.map(m => `<tr><td>Dag ${m.d}</td><td>${m.m}</td><td>${m.r} · ${esc(m.t)}</td><td>${m.h}</td></tr>`).join('')}</table>
+   ${Object.keys(RECIPES).map(k => `<div class="prec">${recipeHTML(k)}</div>`).join('')}
+   <h2 class="pb">Madlavning på PrimeTech</h2><p>Lav mad udendørs. Ved åbent vindue kun i nødstilfælde, kortvarigt og aldrig i et rum, hvor nogen sover. Planen bruger ca. 250 g gas på 3 døgn (estimat). Kog i varmevekslergryden, og brug termotasken som høkasse. A2 laves i to hold à 250 g pasta. Grill aldrig indendørs.</p>
+   <h2 class="pb">Lagerliste</h2><p class="muted">Behov og placering. Skriv antal og datoer med kuglepen.</p>${inv}
+  </div>`);
+}
+function printShop(){
+  const L = shoppingList();
+  printHTML(`<div class="pbook"><h1>Indkøbsliste · beredskab</h1><p>${fmtD(today())} · ${S().persons} personer · ${S().days} døgn</p>
+   ${['must','rec','nice'].map(p => { const xs = L.filter(x => x.i.prio === p); return xs.length ? `<h2>${PRIO[p]}</h2><ul class="pchk">${xs.map(x => `<li>☐ ${x.i.mode==='bool'?'':`<b>${fmtN(x.buy)} ${esc(x.i.unit||'')}</b> `}${esc(x.i.name)} <span class="muted">(${esc(x.why)})</span></li>`).join('')}</ul>` : ''; }).join('') || '<p>Intet mangler.</p>'}</div>`);
+}
+
+/* ---------- download ---------- */
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportHTML(){
+  state.lastBackup = new Date().toISOString(); save(true);
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector('#main').innerHTML = ''; clone.querySelector('#nav').innerHTML = ''; clone.querySelector('#print').innerHTML = '';
+  clone.querySelector('body').className = '';
+  const tst = clone.querySelector('#toast'); if (tst) tst.innerHTML = '';
+  const md = clone.querySelector('#modal'); if (md){ md.innerHTML = ''; md.className = ''; }
+  clone.querySelector('#embedded-state').textContent = JSON.stringify(state).replace(/</g, '\\u003c');
+  download(`hjemmeberedskab-${iso(today())}.html`, '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html');
+  toast('Ny app-fil gemt i Overførsler. Erstat den gamle fil med den.');
+  render();
+}
+function exportJSON(){
+  state.lastBackup = new Date().toISOString(); save(true);
+  download(`hjemmeberedskab-backup-${iso(today())}.json`, JSON.stringify(state, null, 1), 'application/json');
+  toast('Backup gemt i Overførsler.'); render();
+}
+function toast(t, undo){ const el = $('#toast'); el.innerHTML = esc(t) + (undo ? ' <button class="link" data-act="undo" style="color:#9fd">Fortryd</button>' : ''); el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), undo ? 7000 : 4000); }
+
+/* ---------- kvartalstjek (modal) ---------- */
+const QTASKS = ['UHT-mælk: brug den i hverdagen og køb ny (hvis I bruger UHT)','Oplad alle powerbanks til 100 %','Tænd radioen og find DR P4 (96,5 MHz)','Tænd pandelamper og lanterne','Kig på indkøbslisten: er der noget, der er "lånt" fra lageret?'];
+function quarterModal(){
+  const q = state.quarter;
+  $('#modal').innerHTML = `<div class="mbox"><h2>Kvartalstjek</h2><ul class="checks">${QTASKS.map((t,i) => `<li><label><input type="checkbox" data-act="qCheck" data-k="${i}" ${q.checks[i]?'checked':''}> ${esc(t)}</label></li>`).join('')}</ul>
+   <p><button class="btn primary" data-act="qDone">Registrér kvartalstjek</button> <button class="btn" data-act="mClose">Luk</button></p></div>`;
+  $('#modal').classList.add('show');
+}
+
+/* ---------- handlinger ---------- */
+const ACT = {
+  inc: d => { const st = istW(d.id), it = ITEM[d.id] || state.custom.find(c => c.id === d.id); st.have = (+st.have||0) + (it.mode==='cash'?50:1); },
+  dec: d => { const st = istW(d.id), it = ITEM[d.id] || state.custom.find(c => c.id === d.id); st.have = Math.max(0, (+st.have||0) - (it.mode==='cash'?50:1)); },
+  quick: (d, el) => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); const old = status(it).code; st.have = el.checked ? need(it) : 0; if (el.checked && it.exp && ['expired','soon'].includes(old)){ st.exp = ''; toast('Skriv den nye udløbsdato.'); } },
+  toggleBool: (d, el) => { istW(d.id).have = el.checked ? 1 : 0; },
+  bought: d => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); ACT._undo = {id:d.id, prev:Object.assign({}, st)}; const wasExp = ['expired','soon'].includes(status(it).code); st.have = need(it); if (it.exp && wasExp) st.exp = ''; toast((it.exp ? 'Købt. Husk den nye udløbsdato under Lager.' : 'Købt og sat på lager.'), true); },
+  undo: () => { const u = ACT._undo; if (u){ state.items[u.id] = u.prev; ACT._undo = null; $('#toast').classList.remove('show'); } },
+  addCustom: () => { const n = $('#cName').value.trim(); if (!n) return toast('Skriv et navn.'); state.custom.push({id:'c'+uid(), custom:true, cat:$('#cCat').value, prio:$('#cPrio').value, name:n, base:+$('#cNeed').value||1, mode:$('#cMode').value, unit:$('#cUnit').value, exp:$('#cExp').checked?1:0, src:'Egen vare'}); },
+  delCustom: d => { if (confirm('Slet varen?')) { state.custom = state.custom.filter(c => c.id !== d.id); tombstone('custom.' + d.id); } },
+  scen: (d, el) => { const c = state.crisis; c.scen = el.checked ? [...new Set(c.scen.concat(d.k))] : c.scen.filter(x => x !== d.k); },
+  crisisStart: () => { const c = state.crisis; c.active = true; c.start = new Date().toISOString(); c.checks = {}; c.daily = {}; c.log = [{t:c.start, x:'Krisetilstand startet: ' + c.scen.map(k => SCEN[k].t).join(', ')}]; state.history.push({date:iso(today()), type:'Krise startet'}); },
+  crisisEnd: () => { if (!confirm('Afslut krisetilstand? Logbogen gemmes i historikken.')) return; const c = state.crisis; state.history.push({date:iso(today()), type:'Krise afsluttet', note:`${c.log.length} logposter`}); state.crisisArchive = (state.crisisArchive||[]).concat([{start:c.start, end:new Date().toISOString(), scen:c.scen, log:c.log}]); state.crisis = defaultState().crisis; toast('Husk: genopfyld lageret. Indkøbslisten viser, hvad der mangler, når I har rettet antallene.'); },
+  cCheck: (d, el) => { state.crisis.checks[d.k] = el.checked; },
+  dCheck: (d, el) => { state.crisis.daily[d.k] = el.checked; },
+  logAdd: () => { const x = $('#logTxt').value.trim(); if (x) state.crisis.log.push({t:new Date().toISOString(), x}); },
+  openRecipe: d => { go('menu'); setTimeout(() => { const el = document.getElementById('r-' + d.r); if (el) el.scrollIntoView({behavior:'smooth'}); }, 30); return 'norender'; },
+  openViden: d => { if (view !== 'viden') go('viden'); setTimeout(() => { const el = document.getElementById('v-' + d.k); if (el) el.scrollIntoView({behavior:'smooth'}); }, 30); return 'norender'; },
+  revStart: () => { state.review = {active:true, started:new Date().toISOString(), step:1, checked:{}, tests:{}}; },
+  revNext: () => { state.review.step++; window.scrollTo(0,0); },
+  revPrev: () => { state.review.step = Math.max(0, state.review.step - 1); window.scrollTo(0,0); },
+  revCancel: () => { if (confirm('Afbryd gennemgangen? Rettelser i antal og datoer bevares.')) state.review = defaultState().review; },
+  revCheck: (d, el) => { state.review.checked[d.id] = el.checked; },
+  revAll: d => { allItems().filter(x => x.cat === d.k).forEach(x => state.review.checked[x.id] = true); },
+  revTest: (d, el) => { state.review.tests[d.k] = el.checked; },
+  revFinish: () => { const note = ($('#revNote')||{}).value || ''; const L = shoppingList().length; const m = today().getMonth(); state.history.push({date:iso(today()), type: (m >= 8 ? 'Halvårs- og årsgennemgang' : 'Halvårsgennemgang'), note: [note, `${L} linjer på indkøbslisten`].filter(Boolean).join(' · ')}); state.lastReview = iso(today()); state.review = defaultState().review; setTimeout(() => { if (confirm('Gennemgangen er registreret. Vil I gemme en ny app-fil med data nu?')) exportHTML(); }, 100); },
+  quarterOpen: () => { quarterModal(); return 'norender'; },
+  qCheck: (d, el) => { state.quarter.checks[d.k] = el.checked; save(); return 'norender'; },
+  qDone: () => { state.quarter.last = iso(today()); state.quarter.checks = {}; state.history.push({date:iso(today()), type:'Kvartalstjek'}); $('#modal').classList.remove('show'); },
+  mClose: () => { $('#modal').classList.remove('show'); return 'norender'; },
+  addMed: () => { state.meds.push({id:uid(), name:'', person:'', perDay:1, stock:0, unit:'stk.', asNeeded:false, exp:''}); },
+  delMed: d => { const [m] = state.meds.splice(+d.i, 1); if (m) tombstone('meds.' + m.id); },
+  addPet: () => { state.pets.push({id:uid(), name:'', species:'', kg:0, food:0, water:0}); },
+  delPet: d => { const [p] = state.pets.splice(+d.i, 1); if (p) tombstone('pets.' + p.id); },
+  addCon: () => { state.contacts.push({id:uid(), n:'', r:'', p:'', x:''}); },
+  delCon: d => { const [c] = state.contacts.splice(+d.i, 1); if (c) tombstone('contacts.' + c.id); },
+  printBook: () => { printBook(); return 'norender'; },
+  printShop: () => { printShop(); return 'norender'; },
+  exportHTML: () => { exportHTML(); return 'norender'; },
+  exportJSON: () => { exportJSON(); return 'norender'; },
+  syncNow: () => { syncNow(true); return 'norender'; },
+  syncForget: () => { if (confirm('Fjern tokenen fra denne browser? Data bliver liggende både lokalt og på GitHub.')) { syncCfg.token = ''; saveSyncCfg(); syncState.status = 'off'; } },
+  reset: () => { if (confirm('Sletter kun data i denne browser. Er synk slået til, hentes de igen fra GitHub ved næste synk. Vil I slette alt, så fjern først tokenen. Fortsæt?')) { localStorage.removeItem(KEY); state = normalize(defaultState()); snap = entries(state); render(); } return 'norender'; },
+  toggleDark: () => { dark = !dark; try { localStorage.setItem(DARKKEY, dark ? '1' : '0'); } catch(e){} render(); return 'norender'; },
+  setOffset: (d, el) => { state.crisis.offset = el.checked ? 1 : 0; },
+};
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g){ e.preventDefault(); go(g.dataset.go); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a || a.tagName === 'INPUT' && (a.type === 'checkbox' || a.type === 'file')) return;
+  e.preventDefault();
+  const r = ACT[a.dataset.act] && ACT[a.dataset.act](a.dataset, a);
+  if (r !== 'norender'){ save(); render(); }
+});
+document.addEventListener('change', e => {
+  const el = e.target, d = el.dataset;
+  if (d.act === 'importJSON'){
+    const f = el.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const s = JSON.parse(rd.result); if (!s || !s.settings) throw 0; state = normalize(Object.assign(defaultState(), s, {lastBackup: state.lastBackup})); state.mt = {}; snap = {}; save(true); render(); toast('Backup indlæst. Den vinder over andre enheder ved næste synk.'); } catch(x){ alert('Filen kunne ikke læses som backup.'); } };
+    rd.readAsText(f); return;
+  }
+  if (el.type === 'checkbox' && d.act){ const r = ACT[d.act](d, el); if (r !== 'norender'){ save(); render(); } return; }
+  if (d.ui){ ui[d.ui] = el.value; render(); return; }
+  if (d.sync){ syncCfg[d.sync] = el.value.trim(); saveSyncCfg(); syncState.status = syncCfg.token ? 'idle' : 'off'; if (syncCfg.token) syncNow(true); render(); return; }
+  if (d.f){ const st = istW(d.id); st[d.f] = d.f === 'have' ? Math.max(0, +el.value || 0) : el.value; }
+  else if (d.set){
+    if (d.set === 'dark'){ ACT.toggleDark(); return; }
+    const st = state.settings;
+    st[d.set] = el.type === 'checkbox' ? el.checked : (d.set === 'days' ? +el.value : Math.max(0, Math.round(+el.value || 0)));
+    st.persons = Math.max(1, st.persons); st.medDays = Math.max(3, st.medDays); st.petFoodDays = Math.max(3, st.petFoodDays);
+    if (st.under40 > st.persons) st.under40 = st.persons;
+    if (st.pregnant > st.persons - st.under40) st.pregnant = Math.max(0, st.persons - st.under40);
+  }
+  else if (d.med != null){ state.meds[+d.med][d.k] = d.k === 'asNeeded' ? el.checked : ['perDay','stock'].includes(d.k) ? +el.value || 0 : el.value; }
+  else if (d.pet != null){ state.pets[+d.pet][d.k] = ['kg','food','water'].includes(d.k) ? +el.value || 0 : el.value; const pt = state.pets[+d.pet]; if (!pt.water){ if (/hund/i.test(pt.species) && pt.kg) pt.water = Math.round(pt.kg) / 10; else if (/kat/i.test(pt.species)) pt.water = 0.2; } }
+  else if (d.house){ state.house[d.house] = el.value; }
+  else if (d.cw != null){ state.crisis.waterLeft = el.value === '' ? null : Math.max(0, +el.value || 0); }
+  else if (d.plan){ state.plan[d.plan] = el.value; }
+  else if (d.con != null){ state.contacts[+d.con][d.k] = el.value; }
+  else return;
+  save();
+  if (d.f === 'loc' || d.house || d.plan || d.con != null || (d.med != null && ['name','person','unit'].includes(d.k)) || (d.pet != null && ['name','species'].includes(d.k))) return; // undgå at miste fokus ved tekst
+  render();
+});
+document.addEventListener('input', e => { if (e.target.dataset.ui === 'q'){ ui.q = e.target.value; clearTimeout(ACT._q); ACT._q = setTimeout(() => { render(); const s = document.querySelector('[data-ui="q"]'); if (s){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 250); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'logTxt'){ ACT.logAdd(); save(); render(); } if (e.key === 'Escape') $('#modal').classList.remove('show'); });
+
+
+/* ====== SYNK via GitHub Contents API (privat data-repo) ======
+   Token gemmes KUN i denne browsers localStorage under en separat nøgle og
+   kommer aldrig med i backup, offline-kopi eller data.json. */
+const SYNC_KEY = 'hjemmeberedskab.sync';
+let syncCfg = (() => { const d = {repo:'hyldals/hjemmeberedskab-data', path:'data.json', token:''}; try { return Object.assign(d, JSON.parse(localStorage.getItem(SYNC_KEY) || '{}')); } catch(e){ return d; } })();
+let syncState = {status: syncCfg.token ? 'idle' : 'off', last: null, msg: '', busy: false, pending: false, deferRender: false};
+function saveSyncCfg(){ try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch(e){} }
+
+/* ---- GitHub API ---- */
+const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')), c => c.charCodeAt(0)));
+async function gh(method, body){
+  const url = `https://api.github.com/repos/${syncCfg.repo}/contents/${syncCfg.path}`;
+  const r = await fetch(method === 'GET' ? url + '?t=' + Date.now() : url, {
+    method, cache:'no-store',
+    headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer ' + syncCfg.token,'X-GitHub-Api-Version':'2022-11-28'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (method === 'GET' && r.status === 404) return {missing:true};
+  if (!r.ok){ const e = new Error('GitHub svarede ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function forUpload(s){
+  const c = JSON.parse(JSON.stringify(s));
+  for (const k of LOCALONLY) delete c[k];
+  return c;
+}
+
+async function syncNow(manual){
+  if (!syncCfg.token){ syncState.status = 'off'; return; }
+  if (!navigator.onLine){ syncState.status = 'offline'; renderSync(); return; }
+  if (syncState.busy){ syncState.pending = true; return; }
+  syncState.busy = true; syncState.status = 'busy'; renderSync();
+  try {
+    for (let attempt = 0; attempt < 3; attempt++){
+      const cur = await gh('GET');
+      let remote = null, sha;
+      if (!cur.missing){ sha = cur.sha; remote = JSON.parse(b64dec(cur.content)); }
+      const before = JSON.stringify(forUpload(state));
+      const merged = merge(state, remote);
+      const changedLocal = JSON.stringify(forUpload(merged)) !== before;
+      if (changedLocal){ state = merged; snap = entries(state); persistLocal(); }
+      const upload = JSON.stringify(forUpload(state), null, 1);
+      const remoteSame = remote && JSON.stringify(forUpload(remote), null, 1) === upload;
+      if (!remoteSame){
+        try {
+          await gh('PUT', {message:`Opdatering ${new Date().toISOString().slice(0,16).replace('T',' ')}`, content:b64enc(upload), sha});
+        } catch(e){ if (e.status === 409 || e.status === 422) continue; throw e; }
+      }
+      syncState.status = 'ok'; syncState.last = new Date().toISOString(); syncState.msg = '';
+      if (changedLocal) safeRender();
+      break;
+    }
+    if (syncState.status === 'busy'){ syncState.status = 'error'; syncState.msg = 'Konflikt med en anden enhed. Prøv igen om lidt.'; }
+  } catch(e){
+    syncState.status = 'error';
+    syncState.msg = e.status === 401 ? 'Token afvist (401). Tjek eller forny tokenen.' : e.status === 403 ? 'Ingen adgang (403). Tokenen skal have "Contents: Read and write" på data-repoet.' : e.status === 404 ? 'Repoet blev ikke fundet (404). Tjek navnet, og at tokenen har adgang til det.' : (e.message || 'Ukendt fejl') ;
+    if (manual) toast(syncState.msg);
+  } finally {
+    syncState.busy = false; renderSync();
+    if (syncState.pending){ syncState.pending = false; setTimeout(() => syncNow(), 500); }
+  }
+}
+let syncTimer;
+function scheduleSync(){ if (!syncCfg.token) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), 2000); }
+function renderSync(){
+  const el = document.getElementById('syncbadge'); if (!el) return;
+  const m = {off:['Kun lokalt',''], idle:['Synk klar',''], busy:['Synkroniserer …','busy'], ok:[`Synk ${syncState.last ? fmtDT(syncState.last).replace(/^.* kl\. /,'kl. ') : ''}`,'ok'], offline:['Offline · gemt lokalt','off'], error:['Synk-fejl','err']}[syncState.status] || ['',''];
+  el.textContent = m[0]; el.className = 'syncbadge ' + m[1]; el.title = syncState.msg || '';
+}
+window.addEventListener('online', () => syncNow());
+window.addEventListener('offline', () => { syncState.status = 'offline'; renderSync(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, 60000);
+
+/* ---- PWA: kun når appen ligger på https (GitHub Pages) ---- */
+if (location.protocol === 'https:'){
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+
+/* ====== START ====== */
+initSnap();
+persistLocal();
+render();
+renderSync();
+syncNow();
+
+</script>
+</body>
+</html>
