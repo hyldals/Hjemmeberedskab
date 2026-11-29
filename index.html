@@ -100,10 +100,7 @@ a.tel{text-decoration:none;color:inherit;border-bottom:1px dotted currentColor}
 details.card summary{list-style:none;cursor:pointer} details.card summary::-webkit-details-marker{display:none}
 .shop tr.grp td{background:var(--gray-bg);font-size:12px;font-weight:700;color:var(--mut);padding:4px 8px}
 .mnav{display:none}
-@media (max-width:820px){
- body.crisis aside #nav, body.crisis aside .sub, body.crisis .syncbadge{display:none} body.crisis.navopen aside #nav{display:flex} body.crisis .mnav{display:inline-block}
- body.crisis aside{padding:8px 12px} .ctop{font-size:14px} .ctop-btns{margin-left:0}
-}
+
 @media (max-width:600px){
  .tbl.items{table-layout:auto} .tbl.items thead{display:none}
  .tbl.items tr{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -116,16 +113,42 @@ details.card summary{list-style:none;cursor:pointer} details.card summary::-webk
 .tbl.kv td:first-child{overflow-wrap:normal;word-break:normal;hyphens:auto}
 @media (max-width:600px){ .tbl.kv td:first-child{width:40%;font-size:13px} }
 
+/* ---- hamburgermenu på mobil ---- */
+.hamb,.mkrise,.curview,.scrim{display:none}
+@media (max-width:820px){
+ aside{position:sticky!important;top:0;z-index:30;padding:8px 12px!important;border-bottom:1px solid var(--line);overflow:visible!important;height:auto!important}
+ .topbar{display:flex;align-items:center;gap:12px}
+ .brandwrap{flex:1;min-width:0} aside .brand{margin:0;font-size:16px} aside .sub{display:none}
+ .curview{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hamb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;padding:0 11px}
+ .hamb span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+ body.navopen .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg)} body.navopen .hamb span:nth-child(2){opacity:0} body.navopen .hamb span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .mkrise{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px}
+ body.crisis .mkrise{display:none}
+ #nav{display:none!important;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18);padding:8px 12px 14px;flex-direction:column;max-height:calc(100vh - 70px);overflow:auto}
+ body.navopen #nav{display:flex!important}
+ #nav a{padding:12px 12px;font-size:16px;border-radius:10px}
+ .syncbadge{position:absolute;right:12px;bottom:-22px;margin:0;font-size:11px}
+ body.navopen .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+ .mnav{display:none!important} .ctop{font-size:14px} .ctop-btns{margin-left:0}
+}
+pre.cmd{background:var(--gray-bg);padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-size:13px;user-select:all}
+ @media (max-width:820px){ body.navopen .syncbadge{display:none} }
+
 </style>
 </head>
 <body>
 <div class="layout">
   <aside>
-    <div class="brand">Hjemmeberedskab</div>
-    <div class="sub">Virker uden internet</div>
+    <div class="topbar">
+      <button class="hamb" data-act="toggleNav" aria-label="Åbn menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="brandwrap"><div class="brand">Hjemmeberedskab</div><div class="sub">Virker uden internet</div><div id="curview" class="curview"></div></div>
+      <a href="#" class="mkrise" data-go="krise">Krise</a>
+    </div>
     <nav id="nav"></nav>
     <span id="syncbadge" class="syncbadge"></span>
   </aside>
+  <div class="scrim" data-act="toggleNav"></div>
   <main id="main"></main>
 </div>
 <div id="print"></div>
@@ -731,6 +754,8 @@ function defaultState(){
 let state = load();
 let view = state.crisis && state.crisis.active ? 'krise' : 'overblik';
 const DARKKEY = 'hjemmeberedskab.dark';
+const AUTOKEY = 'hjemmeberedskab.autocopy';
+let autoCopy = (() => { try { return localStorage.getItem(AUTOKEY) === '1'; } catch(e){ return false; } })();
 let dark = (() => { try { return localStorage.getItem(DARKKEY) === '1'; } catch(e){ return false; } })();
 let ui = {cat:'alle', prio:'alle', stat:'alle', q:'', menuDay:0, openNote:{}, scenView:null};
 
@@ -916,6 +941,7 @@ function render(){
   document.body.classList.toggle('dark', dark);
   document.body.classList.toggle('crisis', view === 'krise' && state.crisis.active);
   renderNav();
+  const cv = document.getElementById('curview'); if (cv) cv.textContent = (NAV.find(n => n[0] === view) || ['',''])[1];
   const f = VIEWS[view] || VIEWS.overblik;
   $('#main').innerHTML = f();
   $('#main').scrollTop = 0;
@@ -933,7 +959,7 @@ VIEWS.overblik = () => {
   const soon = items.filter(([,st]) => st.code === 'soon');
   const mustMiss = items.filter(([i,st]) => i.prio === 'must' && (st.code === 'missing' || st.code === 'partial'));
   const alerts = [];
-  if (location.protocol === 'https:' && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) alerts.push(`<li class="a-red">Safari kan slette appens data efter 7 dage uden brug, når den åbnes i en almindelig fane. Føj appen til Dock (Mac: Arkiv → Føj til Dock) eller hjemmeskærmen (iPhone), og gem en offline-kopi under <a href="#" data-go="data">Data</a>.</li>`);
+  if (location.protocol === 'https:' && !autoCopy && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) alerts.push(`<li class="a-red">Safari kan slette appens data efter 7 dage uden brug, når den åbnes i en almindelig fane. Føj appen til Dock (Mac: Arkiv → Føj til Dock) eller hjemmeskærmen (iPhone), og gem en offline-kopi under <a href="#" data-go="data">Data</a>.</li>`);
   const pr = prevReview();
   const before = (d, n) => { const x = new Date(d); x.setDate(x.getDate() - n); return x; };
   if (!state.lastReview || pd(state.lastReview) < before(pr, 30)) alerts.push(`<li class="a-red">Halvårsgennemgangen ${fmtD(pr)} er ikke lavet. <a href="#" data-go="gennemgang">Start den nu</a>.</li>`);
@@ -945,7 +971,7 @@ VIEWS.overblik = () => {
   if (soon.length) alerts.push(`<li class="a-amber"><b>${soon.length} udløber inden 6 mdr.:</b> ${soon.map(([i]) => esc(i.name)).join(', ')}. Flyt dem til hverdagskøkkenet og køb nyt.</li>`);
   const nd = items.filter(([,st]) => st.code === 'nodate').length;
   if (nd) alerts.push(`<li class="a-amber">${nd} varer på lager mangler udløbsdato. Skriv datoen ind, så appen kan advare jer.</li>`);
-  if (location.protocol === 'https:' && (!state.lastBackup || (state.savedAt || '') > state.lastBackup && (new Date(state.savedAt) - new Date(state.lastBackup))/DAY > 1)) alerts.push(`<li class="a-amber">Offline-kopien på denne enhed er ældre end de seneste ændringer. Gem en ny under <a href="#" data-go="data">Data → Gem app med data</a>, så den virker, hvis nettet går ned.</li>`);
+  if (location.protocol === 'https:' && !autoCopy && (!state.lastBackup || (state.savedAt || '') > state.lastBackup && (new Date(state.savedAt) - new Date(state.lastBackup))/DAY > 1)) alerts.push(`<li class="a-amber">Offline-kopien på denne enhed er ældre end de seneste ændringer. Gem en ny under <a href="#" data-go="data">Data → Gem app med data</a>, så den virker, hvis nettet går ned.</li>`);
   else if (!state.lastBackup || (today() - new Date(state.lastBackup))/DAY > 183) alerts.push(`<li class="a-amber">Ingen backup de seneste 6 måneder. Tag en under <a href="#" data-go="data">Data</a>.</li>`);
   if (!state.contacts.some(c => c.r !== 'Myndighed' && c.r !== 'Sundhed' && c.p)) alerts.push(`<li class="a-amber">Udfyld jeres egne kontakter og familieaftalen under <a href="#" data-go="kontakter">Kontakter & plan</a>.</li>`);
   if (!alerts.length) alerts.push(`<li class="a-green">Alt obligatorisk er på plads, og intet er udløbet.</li>`);
@@ -1110,7 +1136,7 @@ const ownContacts = () => state.contacts.filter(c => c.p && c.r !== 'Myndighed' 
 function crisisTop(){
   return `<div class="ctop">
     <span>${tel('112','<b>112</b>')} akut fare for liv</span><span>${tel('1813','<b>1813</b>')} akut sygdom</span><span>${tel('114','<b>114</b>')} politi</span><span>${tel('82121212','<b>82 12 12 12</b>')} Giftlinjen</span><span>Radio: <b>DR P4 · FM 96,5</b></span>
-    <span class="ctop-btns"><button class="btn small mnav" data-act="toggleNav">Menu</button> <button class="btn small" data-act="toggleDark">${dark ? 'Dagtilstand' : 'Nattilstand'}</button> <button class="btn small" data-act="printBook">Print nødhæfte</button></span></div>`;
+    <span class="ctop-btns"><button class="btn small" data-act="toggleDark">${dark ? 'Dagtilstand' : 'Nattilstand'}</button> <button class="btn small" data-act="printBook">Print nødhæfte</button></span></div>`;
 }
 function whereBox(){
   const h = state.house, p = state.plan;
@@ -1362,6 +1388,13 @@ VIEWS.data = () => `<h1>Data, backup & print</h1>
    <ul><li><b>Gem app med data</b> laver en ny HTML-fil med alle jeres oplysninger indbygget. Erstat den gamle fil med den nye. Så har filen altid sin egen kopi.</li><li><b>Backup (JSON)</b> er en ren datafil, der kan indlæses igen med "Indlæs backup".</li></ul>
    <p><button class="btn primary" data-act="exportHTML">Gem app med data (HTML)</button> <button class="btn" data-act="exportJSON">Backup (JSON)</button> <label class="btn">Indlæs backup<input type="file" accept=".json,application/json" data-act="importJSON" hidden></label></p>
    <p class="muted small">Senest gemt i browseren: ${state.savedAt ? fmtDT(state.savedAt) : 'aldrig'} · Senest backup: ${state.lastBackup ? fmtDT(state.lastBackup) : 'aldrig'} · Browserlager: ${storageOK ? 'virker' : '<span class="warn">virker ikke, brug Gem app med data</span>'}</p>`)}
+  ${card('Automatisk offline-kopi på Mac\'en', `
+   <p><b>Hvorfor?</b> Online-appen og dens data ligger i browseren og på GitHub. Den dag nettet er nede, er det kun det, browseren selv har gemt, der virker. Det kan forsvinde: Safari sletter data fra sider, der ikke er brugt i 7 dage, og browsere rydder cache, når disken fyldes. En HTML-fil med indbygget data på Mac'ens disk afhænger ikke af noget af det. Den kan åbnes af enhver browser, også på en anden computer, uden net.</p>
+   <p><b>Automatisk:</b> En browser må af sikkerhedshensyn ikke selv skrive filer på disken. Derfor klarer et lille script på Mac'en det: hver time henter det appen og de nyeste data fra GitHub og bygger <code>~/Beredskab/Hjemmeberedskab.html</code>. Er nettet nede, rører det ikke den seneste kopi. Tokenen gemmes i macOS' Nøglering.</p>
+   <p>Installér én gang: åbn Terminal på Mac'en, og indsæt:</p>
+   <pre class="cmd">bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/installer.sh)"</pre>
+   <p class="muted small">Slå det fra igen: <code>bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/afinstaller.sh)"</code>. Indsæt også tokenen i offline-filen første gang, du åbner den, så ændringer lavet i den synkroniseres, når nettet kommer igen.</p>
+   <label class="chk"><input type="checkbox" data-act="setAuto" ${autoCopy ? 'checked' : ''}> Mac'en laver automatisk offline-kopi (stopper påmindelserne om at gemme manuelt på denne enhed)</label>`)}
   ${card('Print', `<p>Hvis strømmen er væk i flere dage, løber Mac'en tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
    <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
    <p class="muted small">Tip: Vælg "Gem som PDF" i printdialogen, og læg også en PDF på telefonen.</p>`)}
@@ -1491,7 +1524,8 @@ const ACT = {
   syncNow: () => { syncNow(true); return 'norender'; },
   syncForget: () => { if (confirm('Fjern tokenen fra denne browser? Data bliver liggende både lokalt og på GitHub.')) { syncCfg.token = ''; saveSyncCfg(); syncState.status = 'off'; } },
   reset: () => { if (confirm('Sletter kun data i denne browser. Er synk slået til, hentes de igen fra GitHub ved næste synk. Vil I slette alt, så fjern først tokenen. Fortsæt?')) { localStorage.removeItem(KEY); state = normalize(defaultState()); snap = entries(state); render(); } return 'norender'; },
-  toggleNav: () => { document.body.classList.toggle('navopen'); return 'norender'; },
+  setAuto: (d, el) => { autoCopy = el.checked; try { localStorage.setItem(AUTOKEY, autoCopy ? '1' : '0'); } catch(e){} render(); return 'norender'; },
+  toggleNav: () => { const o = document.body.classList.toggle('navopen'); const h = document.querySelector('.hamb'); if (h){ h.setAttribute('aria-expanded', o); h.setAttribute('aria-label', o ? 'Luk menu' : 'Åbn menu'); } return 'norender'; },
   toggleDark: () => { dark = !dark; try { localStorage.setItem(DARKKEY, dark ? '1' : '0'); } catch(e){} render(); return 'norender'; },
   setOffset: (d, el) => { state.crisis.offset = el.checked ? 1 : 0; },
 };

@@ -7,3 +7,8 @@ Offline-app til familiens hjemmeberedskab efter myndighedernes anbefalinger ("Fo
 - **Ingen personlige data i dette repo.** Det er offentligt og indeholder kun app-koden.
 
 Filer: `index.html` (hele appen), `sw.js` (offline-cache), `manifest.webmanifest` og ikoner (installation i Dock og på hjemmeskærm).
+
+## Automatisk offline-kopi på Mac'en
+Kør i Terminal: `bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/installer.sh)"`
+
+Scriptet gemmer tokenen i macOS' Nøglering og bygger hver time `~/Beredskab/Hjemmeberedskab.html` (app + nyeste data fra det private repo). Er nettet nede, røres den eksisterende kopi ikke. Fjern igen med `mac/afinstaller.sh`.
