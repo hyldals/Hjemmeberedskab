@@ -17,7 +17,7 @@ cat > "$PLIST" <<PL
 <plist version="1.0"><dict>
  <key>Label</key><string>dk.hjemmeberedskab.offline</string>
  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$SUP/opdater-offline-kopi.sh</string></array>
- <key>StartInterval</key><integer>3600</integer>
+ <key>StartCalendarInterval</key><dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
  <key>RunAtLoad</key><true/>
 </dict></plist>
 PL
@@ -25,7 +25,7 @@ launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 sleep 5
 if [ -f "$HOME/Beredskab/Hjemmeberedskab.html" ]; then
-  echo "Færdig. Offline-kopien ligger i ~/Beredskab/Hjemmeberedskab.html og opdateres hver time."
+  echo "Færdig. Offline-kopien ligger i ~/Beredskab/Hjemmeberedskab.html og opdateres én gang i døgnet (kl. 12, ved login, og når Mac'en vågner, hvis den sov kl. 12)."
   open "$HOME/Beredskab"
 else
   echo "Installeret, men første kørsel er ikke færdig endnu. Se ~/Beredskab/.opdatering.log om lidt."

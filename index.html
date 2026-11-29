@@ -134,6 +134,9 @@ details.card summary{list-style:none;cursor:pointer} details.card summary::-webk
 }
 pre.cmd{background:var(--gray-bg);padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-size:13px;user-select:all}
  @media (max-width:820px){ body.navopen .syncbadge{display:none} }
+#updbanner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:var(--acc);color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:14px;max-width:92vw}
+#updbanner .btn{background:#fff;color:var(--acc);border-color:#fff}
+@media print{#updbanner{display:none}}
 
 </style>
 </head>
@@ -664,11 +667,18 @@ function merge(local, remote){
   const lc = local.crisis || {}, rc = remote.crisis || {}, arch = new Set([...(local.crisisArchive||[]), ...(remote.crisisArchive||[])].map(a => a.start));
   for (const k of WHOLE){
     if (k === 'crisis' || k === 'review') continue;
-    if (k in remote && wins(k)){ out[k] = remote[k]; out.mt[k] = rm[k] || 0; }
+    if (k in remote && wins(k)){ out[k] = remote[k]; if (rm[k]) out.mt[k] = rm[k]; }
   }
   // arkiv: forening på start
-  const am = new Map(); for (const a of (local.crisisArchive||[]).concat(remote.crisisArchive||[])) if (!am.has(a.start)) am.set(a.start, a);
-  out.crisisArchive = [...am.values()];
+  const am = new Map();
+  for (const a of (local.crisisArchive||[]).concat(remote.crisisArchive||[])){
+    if (!am.has(a.start)){ am.set(a.start, JSON.parse(JSON.stringify(a))); continue; }
+    const x = am.get(a.start), seen = new Set((x.log||[]).map(l => l.t + l.x));
+    for (const l of (a.log||[])) if (!seen.has(l.t + l.x)){ (x.log = x.log || []).push(l); seen.add(l.t + l.x); }
+    x.log.sort((p,q) => String(p.t).localeCompare(String(q.t)));
+    x.scen = [...new Set([...(x.scen||[]), ...(a.scen||[])])];
+  }
+  if (local.crisisArchive || remote.crisisArchive) out.crisisArchive = [...am.values()];
   let cr;
   if (lc.active && rc.active){
     cr = JSON.parse(JSON.stringify(lc.start <= rc.start ? lc : rc));
@@ -694,14 +704,14 @@ function merge(local, remote){
   out.mt.review = Math.max(lm.review||0, rm.review||0);
   for (const k of OBJ){
     out[k] = out[k] || {};
-    for (const f in (remote[k] || {})){ const key = k + '.' + f; if (!(f in out[k]) || wins(key)){ out[k][f] = remote[k][f]; out.mt[key] = rm[key] || 0; } }
+    for (const f in (remote[k] || {})){ const key = k + '.' + f; if (!(f in out[k]) || wins(key)){ out[k][f] = remote[k][f]; if (rm[key]) out.mt[key] = rm[key]; } }
   }
   for (const L of LISTS){
     const list = (out[L] || []).slice(), idx = new Map(list.map((e,i) => [e.id, i]));
     for (const e of (remote[L] || [])){
       const key = L + '.' + e.id;
-      if (!idx.has(e.id)){ list.push(e); idx.set(e.id, list.length - 1); out.mt[key] = rm[key] || 0; }
-      else if (wins(key)){ list[idx.get(e.id)] = e; out.mt[key] = rm[key] || 0; }
+      if (!idx.has(e.id)){ list.push(e); idx.set(e.id, list.length - 1); if (rm[key]) out.mt[key] = rm[key]; }
+      else if (wins(key)){ list[idx.get(e.id)] = e; if (rm[key]) out.mt[key] = rm[key]; }
     }
     out[L] = list.filter(e => { const key = L + '.' + e.id; return !(del[key] && del[key] >= (out.mt[key] || 0)); });
   }
@@ -711,7 +721,7 @@ function merge(local, remote){
     for (const f of IFIELDS){
       const key = 'items.' + id + '.' + f, old = 'items.' + id;
       const r = rm[key] || rm[old] || 0, l = lm[key] || lm[old] || 0;
-      if (!(f in li) || r > l || (!r && !l)){ if (f in ri) li[f] = ri[f]; out.mt[key] = r; }
+      if (!(f in li) || r > l || (!r && !l)){ if (f in ri) li[f] = ri[f]; if (r) out.mt[key] = r; }
     }
   }
   const seen = new Set(), hist = [];
@@ -747,7 +757,7 @@ function defaultState(){
     crisis:{active:false, start:null, scen:[], checks:{}, daily:{}, log:[], offset:0, waterLeft:null, expectDays:null},
     review:{active:false, started:null, step:0, checked:{}, tests:{}},
     quarter:{last:null, checks:{}},
-    history:[], lastReview:null, lastBackup:null
+    history:[], crisisArchive:[], lastReview:null, lastBackup:null
   };
 }
 
@@ -791,11 +801,21 @@ function save(force){
   if (changed && typeof scheduleSync === 'function') scheduleSync();
 }
 function safeRender(){
-  const a = document.activeElement;
-  if (a && a.closest && a.closest('#main') && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['checkbox','radio','button','file'].includes(a.type)))){ syncState.deferRender = true; return; }
+  if (busyField() || dateOpen()){ syncState.deferRender = true; setTimeout(flushDeferred, 1500); return; }
   render();
 }
-document.addEventListener('focusout', () => { if (typeof syncState !== 'undefined' && syncState.deferRender){ syncState.deferRender = false; setTimeout(render, 0); } });
+function busyField(){
+  const a = document.activeElement;
+  return a && a.closest && a.closest('#main') && (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || (a.tagName === 'INPUT' && !['checkbox','radio','button','file'].includes(a.type)));
+}
+// En udskudt gentegning venter, til brugeren er færdig. Datovælgeren kan tage fokus fra feltet, mens den er åben,
+// så vi venter et øjeblik og tjekker igen i stedet for at tegne med det samme.
+function flushDeferred(){
+  if (typeof syncState === 'undefined' || !syncState.deferRender) return;
+  if (busyField() || dateOpen()){ setTimeout(flushDeferred, 1500); return; }
+  syncState.deferRender = false; render();
+}
+document.addEventListener('focusout', e => { if (typeof syncState !== 'undefined' && syncState.deferRender) setTimeout(flushDeferred, e.target && e.target.type === 'date' ? 2500 : 300); });
 
 /* ---------- datoer ---------- */
 const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
@@ -1109,8 +1129,8 @@ VIEWS.indkob = () => {
       <td><b>${x.i.mode==='bool' ? '' : fmtN(x.buy) + ' ' + esc(x.i.unit||'')}</b></td><td class="small">${esc(x.why)}</td></tr>`).join('')).join('');
     return card(`${PRIO[p]} <span class="muted">(${xs.length})</span>`, `<table class="tbl items shop"><tbody>${body}</tbody></table>`);
   };
-  const recent = Object.keys(ACT._bought || {}).map(id => ITEM[id] || state.custom.find(c => c.id === id)).filter(i => i && i.exp && !ist(i.id).exp);
-  const dates = recent.length ? card('Skriv udløbsdato på det, I lige har købt', `<table class="tbl">${recent.map(i => `<tr><td>${esc(i.name)}</td><td><input type="date" data-f="exp" data-id="${i.id}"></td></tr>`).join('')}</table>`) : '';
+  const recent = Object.keys(ACT._bought || {}).map(id => ITEM[id] || state.custom.find(c => c.id === id)).filter(i => i && i.exp);
+  const dates = recent.length ? card('Skriv udløbsdato på det, I lige har købt', `<table class="tbl">${recent.map(i => `<tr><td>${esc(i.name)}</td><td><input type="date" value="${esc(ist(i.id).exp || '')}" data-f="exp" data-id="${i.id}"></td><td>${ist(i.id).exp ? '<span class="pill s-ok">✓ gemt</span>' : ''}</td></tr>`).join('')}</table>`) : '';
 
   return `<h1>Indkøbsliste</h1>
   <p class="muted">Alt, der mangler, er udløbet eller udløber inden 6 måneder. Sæt flueben, når varen er købt og sat på plads. Husk at skrive den nye udløbsdato under Lager.</p>
@@ -1390,7 +1410,7 @@ VIEWS.data = () => `<h1>Data, backup & print</h1>
    <p class="muted small">Senest gemt i browseren: ${state.savedAt ? fmtDT(state.savedAt) : 'aldrig'} · Senest backup: ${state.lastBackup ? fmtDT(state.lastBackup) : 'aldrig'} · Browserlager: ${storageOK ? 'virker' : '<span class="warn">virker ikke, brug Gem app med data</span>'}</p>`)}
   ${card('Automatisk offline-kopi på Mac\'en', `
    <p><b>Hvorfor?</b> Online-appen og dens data ligger i browseren og på GitHub. Den dag nettet er nede, er det kun det, browseren selv har gemt, der virker. Det kan forsvinde: Safari sletter data fra sider, der ikke er brugt i 7 dage, og browsere rydder cache, når disken fyldes. En HTML-fil med indbygget data på Mac'ens disk afhænger ikke af noget af det. Den kan åbnes af enhver browser, også på en anden computer, uden net.</p>
-   <p><b>Automatisk:</b> En browser må af sikkerhedshensyn ikke selv skrive filer på disken. Derfor klarer et lille script på Mac'en det: hver time henter det appen og de nyeste data fra GitHub og bygger <code>~/Beredskab/Hjemmeberedskab.html</code>. Er nettet nede, rører det ikke den seneste kopi. Tokenen gemmes i macOS' Nøglering.</p>
+   <p><b>Automatisk:</b> En browser må af sikkerhedshensyn ikke selv skrive filer på disken. Derfor klarer et lille script på Mac'en det: én gang i døgnet (kl. 12 og ved login) henter det appen og de nyeste data fra GitHub og bygger <code>~/Beredskab/Hjemmeberedskab.html</code>. Er nettet nede, rører det ikke den seneste kopi. Tokenen gemmes i macOS' Nøglering.</p>
    <p>Installér én gang: åbn Terminal på Mac'en, og indsæt:</p>
    <pre class="cmd">bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/installer.sh)"</pre>
    <p class="muted small">Slå det fra igen: <code>bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/afinstaller.sh)"</code>. Indsæt også tokenen i offline-filen første gang, du åbner den, så ændringer lavet i den synkroniseres, når nettet kommer igen.</p>
@@ -1454,6 +1474,7 @@ function exportHTML(){
   clone.querySelector('#main').innerHTML = ''; clone.querySelector('#nav').innerHTML = ''; clone.querySelector('#print').innerHTML = '';
   clone.querySelector('body').className = '';
   const tst = clone.querySelector('#toast'); if (tst) tst.innerHTML = '';
+  const ub = clone.querySelector('#updbanner'); if (ub) ub.remove();
   const md = clone.querySelector('#modal'); if (md){ md.innerHTML = ''; md.className = ''; }
   clone.querySelector('#embedded-state').textContent = JSON.stringify(state).replace(/</g, '\\u003c');
   download(`hjemmeberedskab-${iso(today())}.html`, '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html');
@@ -1530,6 +1551,10 @@ const ACT = {
   setOffset: (d, el) => { state.crisis.offset = el.checked ? 1 : 0; },
 };
 
+// En åben datovælger må ikke lukkes af en gentegning. Vi husker feltet, til en dato er valgt, eller brugeren trykker andetsteds.
+document.addEventListener('pointerdown', e => { if (e.target && e.target.type === 'date'){ window._dateOpen = Date.now(); } else window._dateOpen = 0; }, true);
+document.addEventListener('change', e => { if (e.target && e.target.type === 'date') window._dateOpen = 0; }, true);
+const dateOpen = () => window._dateOpen && Date.now() - window._dateOpen < 60000;
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
   if (g){ e.preventDefault(); go(g.dataset.go); return; }
@@ -1613,10 +1638,11 @@ async function syncNow(manual){
       const cur = await gh('GET');
       let remote = null, sha;
       if (!cur.missing){ sha = cur.sha; remote = JSON.parse(b64dec(cur.content)); }
-      const before = JSON.stringify(forUpload(state));
+      const content = o => { const c = forUpload(o); delete c.mt; delete c.del; delete c.savedAt; return JSON.stringify(c); };
+      const before = content(state), beforeFull = JSON.stringify(forUpload(state));
       const merged = merge(state, remote);
-      const changedLocal = JSON.stringify(forUpload(merged)) !== before;
-      if (changedLocal){ state = merged; snap = entries(state); persistLocal(); }
+      const changedLocal = content(merged) !== before;          // kun ægte indholdsændringer tegner siden igen
+      if (changedLocal || JSON.stringify(forUpload(merged)) !== beforeFull){ state = merged; snap = entries(state); persistLocal(); }
       const upload = JSON.stringify(forUpload(state), null, 1);
       const remoteSame = remote && JSON.stringify(forUpload(remote), null, 1) === upload;
       if (!remoteSame){
@@ -1653,8 +1679,23 @@ setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, 60
 /* ---- PWA: kun når appen ligger på https (GitHub Pages) ---- */
 if (location.protocol === 'https:'){
   const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator){
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) showUpdateBanner(); });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      setInterval(() => reg.update().catch(() => {}), 30 * 60000);
+    }).catch(() => {});
+  }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+
+function showUpdateBanner(){
+  if (document.getElementById('updbanner')) return;
+  const b = document.createElement('div'); b.id = 'updbanner';
+  b.innerHTML = 'Ny version af appen er klar. <button class="btn small primary">Genindlæs</button>';
+  b.querySelector('button').onclick = () => location.reload();
+  document.body.appendChild(b);
 }
 
 /* ====== START ====== */

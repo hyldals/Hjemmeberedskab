@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hjemmeberedskab: bygger en frisk offline-kopi (app + nyeste data) i ~/Beredskab.
-# Køres hver time af launchd. Fejler noget (fx intet net), røres den eksisterende kopi ikke.
+# Køres én gang i døgnet af launchd (kl. 12 og ved login). Fejler noget (fx intet net), røres den eksisterende kopi ikke.
 set -euo pipefail
 DIR="$HOME/Beredskab"
 APP_URL="https://hyldals.github.io/Hjemmeberedskab/index.html"
