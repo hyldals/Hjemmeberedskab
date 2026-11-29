@@ -518,6 +518,9 @@ code{font-family:var(--font-mono);font-size:13px}
 .alerts li .ic{margin-top:2px} .alerts li a{color:inherit}
 .a-red{background:var(--red-bg);color:var(--red-fg);border-color:var(--red-bd)} .a-amber{background:var(--amber-bg);color:var(--amber-fg);border-color:var(--amber-bd)} .a-green{background:var(--green-bg);color:var(--green-fg);border-color:var(--green-bd)}
 
+.notice{padding:12px 14px;border:1px solid var(--line2);border-radius:var(--radius-app-lg);margin:8px 0;background:var(--gray-bg)} .notice.n-red{background:var(--red-bg);color:var(--red-fg);border-color:var(--red-bd)} .notice.n-amber{background:var(--amber-bg);color:var(--amber-fg);border-color:var(--amber-bd)}
+.mbox{max-height:86vh;overflow:auto} .mbox details{margin:8px 0} .mbox summary{cursor:pointer;font-weight:500}
+
 /* lister og tjeklister */
 ul.tight,ol.tight{margin:0;padding-left:20px} ul.tight li,ol.tight li{margin:6px 0}
 .checks{list-style:none;padding:0;margin:0} .checks li{padding:10px 0;border-bottom:1px solid var(--line);margin:0} .checks li:last-child{border-bottom:0}
@@ -604,13 +607,13 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 20.50';
+const APP_VERSION = '2026-11-29 21.09';
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
 const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />"};
 const ic = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
 /* ====== DATA (genereres ind i HTML-filen) ====== */
-const CATS = [
+const BASE_CATS = [
   ['vand','Vand'],['mad','Mad og drikke'],['madlavning','Madlavning'],['lys','Lys og strøm'],
   ['kom','Kommunikation'],['med','Medicin og førstehjælp'],['hyg','Hygiejne'],['varme','Varme og tøj'],
   ['bet','Betaling'],['dok','Dokumenter og plan'],['braende','Brændeovn'],['brand','Brandsikkerhed'],['hus','Hus og have'],
@@ -619,7 +622,7 @@ const CATS = [
 const PRIO = {must:'Obligatorisk', rec:'Anbefalet', nice:'Ekstra', basis:'Basis (har I)'};
 /* mode: pd = pr. person-døgn, p = pr. person, d = pr. døgn, f = fast, gas, cash, iodine, meds, bool
    exp: spor udløbsdato. rot: kvartal/halvaar/aar */
-const ITEMS = [
+const BASE_ITEMS = [
  // VAND
  {id:'w01',cat:'vand',name:'Flaskevand, 1,5 L',base:24,mode:'pd',unit:'flasker',prio:'must',src:'Myndigheder',exp:1,shelf:'typisk 1–2 år',note:'3 L pr. person pr. døgn. Ca. 12 L går til madlavning, kaffe og te. Opbevares køligt og mørkt.'},
  {id:'w02',cat:'vand',name:'Fødevaregodkendte vanddunke à 10 L, fyldt med hanevand',base:2,mode:'f',unit:'dunke',prio:'rec',src:'Eget forslag',rot:'halvaar',note:'Til opvask, hænder og tænder. Myndighederne godkender opbevaret hanevand i lukket, fødevaregodkendt beholder, køligt og mørkt. Skift vandet hvert halve år.'},
@@ -1058,7 +1061,7 @@ const SOURCES = [
 ];
 
 /* ====== KERNE: ændringstider og fletning (bruges både ved indlæsning og synk) ====== */
-const WHOLE = ['crisis','review','quarter','lastReview','crisisArchive'];
+const WHOLE = ['crisis','review','quarter','lastReview','crisisArchive','catalog'];
 const IFIELDS = ['have','exp','loc'];
 const OBJ = ['settings','plan','house'];
 const LISTS = ['contacts','meds','pets','custom'];
@@ -1181,12 +1184,236 @@ function merge(local, remote){
   return out;
 }
 
+/* ====== VAREKATALOG: import fra Google Sheet (kun Mac) ======
+   Kataloget (kategorier og varer) kan erstattes af en .xlsx- eller .csv-eksport af Google Sheet'et.
+   Det importerede katalog gemmes i state.catalog og synkes som én helhed til alle enheder. */
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1VYPdZgcFgW0b4EvBmse39WCqcj6iATCnpt5JA6md1Dc/edit';
+const MODE_LBL = {pd:'Pr. person pr. døgn', p:'Pr. person', d:'Pr. døgn', f:'Fast antal', bool:'Ja/nej (har eller gjort)', gas:'Gas (beregnes)', cash:'Kontanter (beregnes)', iodine:'Jod (beregnes)', meds:'Medicin (fra medicinlisten)'};
+const ROT_LBL = {kvartal:'Kvartal', halvaar:'Halvår', aar:'År'};
+/* Varer, som appens beregninger og Overblik bygger på. De kan ikke slettes, og ID og beregning er faste. */
+const LOCKED = new Set(['w01','k02','l01','l06','c01','v01','br01','b01'].concat(BASE_ITEMS.filter(i => ['gas','cash','iodine','meds'].includes(i.mode)).map(i => i.id)));
+const IFIELDS_CAT = ['cat','name','base','mode','unit','prio','exp','shelf','rot','use','src','note'];
+const FIELD_LBL = {cat:'kategori', name:'navn', base:'behov', mode:'beregning', unit:'enhed', prio:'prioritet', exp:'udløbsdato', shelf:'holdbarhed', rot:'rotation', use:'bruges i', src:'kilde', note:'note'};
+
+/* --- læs .xlsx (zip + XML) uden biblioteker --- */
+async function unzip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), files = {};
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  if (eocd < 0) throw new Error('Filen er ikke en gyldig .xlsx-fil.');
+  let p = dv.getUint32(eocd + 16, true); const n = dv.getUint16(eocd + 10, true);
+  const td = new TextDecoder();
+  for (let k = 0; k < n; k++){
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nl));
+    files[name] = {method, csize, off};
+    p += 46 + nl + xl + cl;
+  }
+  const read = async name => {
+    const f = files[name]; if (!f) return null;
+    const lnl = dv.getUint16(f.off + 26, true), lxl = dv.getUint16(f.off + 28, true);
+    const data = u8.subarray(f.off + 30 + lnl + lxl, f.off + 30 + lnl + lxl + f.csize);
+    if (f.method === 0) return td.decode(data);
+    if (f.method !== 8) throw new Error('Ukendt komprimering i .xlsx-filen.');
+    if (typeof DecompressionStream === 'undefined') throw new Error('Browseren kan ikke pakke .xlsx ud. Brug Safari 16.4 eller nyere, eller download fanen Varer som .csv.');
+    const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(s).text();
+  };
+  return {names: Object.keys(files), read};
+}
+async function readXlsx(buf){
+  const z = await unzip(buf), P = new DOMParser();
+  const xml = t => P.parseFromString(t, 'application/xml');
+  const kids = (el, tag) => Array.from(el.getElementsByTagName(tag));
+  const wb = xml(await z.read('xl/workbook.xml'));
+  const rels = xml(await z.read('xl/_rels/workbook.xml.rels'));
+  const target = {}; kids(rels, 'Relationship').forEach(r => target[r.getAttribute('Id')] = r.getAttribute('Target'));
+  const sstTxt = await z.read('xl/sharedStrings.xml');
+  const sst = sstTxt ? kids(xml(sstTxt), 'si').map(si => kids(si, 't').map(t => t.textContent).join('')) : [];
+  const colIdx = ref => { let c = 0; for (const ch of ref.replace(/\d+/g, '')) c = c * 26 + ch.charCodeAt(0) - 64; return c - 1; };
+  const sheets = {};
+  for (const s of kids(wb, 'sheet')){
+    const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let path = target[rid] || ''; path = path.startsWith('/') ? path.slice(1) : 'xl/' + path.replace(/^\.\//, '');
+    const txt = await z.read(path); if (!txt) continue;
+    const rows = [];
+    for (const r of kids(xml(txt), 'row')){
+      const ri = (+r.getAttribute('r') || rows.length + 1) - 1, row = [];
+      for (const c of kids(r, 'c')){
+        const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0];
+        let val = '';
+        if (t === 's') val = sst[+(v && v.textContent)] ?? '';
+        else if (t === 'inlineStr') val = kids(c, 't').map(x => x.textContent).join('');
+        else if (t === 'b') val = v && v.textContent === '1' ? 'Ja' : 'Nej';
+        else val = v ? v.textContent : '';
+        row[colIdx(c.getAttribute('r') || '')] = val;
+      }
+      rows[ri] = Array.from(row, x => x ?? '');
+    }
+    sheets[s.getAttribute('name')] = Array.from(rows, x => x || []);
+  }
+  return sheets;
+}
+function readCsv(txt){
+  txt = txt.replace(/^﻿/, '');
+  const first = txt.split('\n')[0], sep = (first.split(';').length > first.split(',').length) ? ';' : (first.includes('\t') ? '\t' : ',');
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < txt.length; i++){
+    const ch = txt[i];
+    if (q){ if (ch === '"'){ if (txt[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep){ row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && txt[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+
+/* --- fra rækker til katalog, med kontrol --- */
+function buildCatalog(sheets, fileName){
+  const errors = [], warns = [];
+  const norm = s => String(s ?? '').trim();
+  const low = s => norm(s).toLowerCase();
+  const findSheet = name => { const k = Object.keys(sheets).find(n => low(n) === name); return k ? sheets[k] : null; };
+  const varer = findSheet('varer') || (Object.keys(sheets).length === 1 ? Object.values(sheets)[0] : null);
+  if (!varer) return {errors: ['Fanen "Varer" blev ikke fundet i filen.'], warns};
+  // kategorier
+  const cur = CATS;
+  let cats = [];
+  const katRows = findSheet('kategorier');
+  if (katRows){
+    const h = (katRows[0] || []).map(low), ik = h.indexOf('nøgle'), iname = h.indexOf('kategori');
+    if (ik < 0 || iname < 0) errors.push('Fanen Kategorier skal have kolonnerne "Nøgle" og "Kategori".');
+    else katRows.slice(1).forEach((r, i) => {
+      const k = low(r[ik]), n = norm(r[iname]); if (!k && !n) return;
+      if (!k || !/^[a-z0-9_-]+$/.test(k)) errors.push(`Kategorier, række ${i + 2}: nøglen "${norm(r[ik])}" må kun have små bogstaver, tal, - og _.`);
+      else if (!n) errors.push(`Kategorier, række ${i + 2}: kategorien mangler et navn.`);
+      else if (cats.some(c => c[0] === k)) errors.push(`Kategorier, række ${i + 2}: nøglen "${k}" står to gange.`);
+      else cats.push([k, n]);
+    });
+  } else {
+    cats = cur.map(c => c.slice());
+    warns.push('Filen har ingen fane Kategorier (fx en .csv). De nuværende kategorier bruges, og ukendte kategorinavne oprettes nye sidst.');
+  }
+  const byName = {}; cats.forEach(([k, n]) => byName[low(n)] = k);
+  // varer
+  const H = (varer[0] || []).map(low);
+  const col = {id:'id', cat:'kategori', name:'vare', base:'behov', mode:'beregning', unit:'enhed', prio:'prioritet', exp:'udløbsdato', shelf:'holdbarhed', rot:'rotation', use:'bruges i', src:'kilde', note:'note'};
+  const ci = {};
+  for (const k in col){ ci[k] = H.findIndex(h => h === col[k] || h.startsWith(col[k] + ' ')); }
+  const missing = ['id','cat','name','base','mode','prio'].filter(k => ci[k] < 0).map(k => col[k]);
+  if (missing.length) return {errors: errors.concat(`Fanen Varer mangler kolonnerne: ${missing.join(', ')}.`), warns};
+  const modeBy = Object.fromEntries(Object.entries(MODE_LBL).map(([k, v]) => [low(v), k]));
+  const prioBy = Object.fromEntries(Object.entries(PRIO).map(([k, v]) => [low(v), k]));
+  const rotBy = Object.fromEntries(Object.entries(ROT_LBL).map(([k, v]) => [low(v), k]));
+  const items = [], seen = new Set();
+  varer.slice(1).forEach((r, i) => {
+    const g = k => ci[k] >= 0 ? norm(r[ci[k]]) : '';
+    if (IFIELDS_CAT.every(k => !g(k)) && !g('id')) return; // tom række
+    const rn = `Varer, række ${i + 2}`, id = low(g('id'));
+    if (!id){ errors.push(`${rn} (${g('name') || 'uden navn'}): mangler ID. Giv varen et nyt, unikt ID, fx f47.`); return; }
+    if (!/^[a-z0-9_-]+$/.test(id)){ errors.push(`${rn}: ID "${g('id')}" må kun have små bogstaver, tal, - og _.`); return; }
+    if (seen.has(id)){ errors.push(`${rn}: ID "${id}" står to gange.`); return; }
+    seen.add(id);
+    if (!g('name')) errors.push(`${rn} (${id}): mangler navn.`);
+    let cat = byName[low(g('cat'))];
+    if (!cat){
+      if (!katRows && g('cat')){ cat = 'k' + (cats.length + 1); while (cats.some(c => c[0] === cat)) cat += 'x'; cats.push([cat, g('cat')]); byName[low(g('cat'))] = cat; }
+      else { errors.push(`${rn} (${id}): kategorien "${g('cat')}" findes ikke i fanen Kategorier.`); return; }
+    }
+    const mode = modeBy[low(g('mode'))];
+    if (!mode){ errors.push(`${rn} (${id}): ukendt beregning "${g('mode')}".`); return; }
+    const prio = prioBy[low(g('prio'))];
+    if (!prio){ errors.push(`${rn} (${id}): ukendt prioritet "${g('prio')}".`); return; }
+    const baseTxt = g('base').replace(',', '.'), base = baseTxt === '' ? 0 : +baseTxt;
+    if (!isFinite(base) || base < 0){ errors.push(`${rn} (${id}): behovet "${g('base')}" er ikke et tal.`); return; }
+    if (['pd','p','d','f'].includes(mode) && !(base > 0)) errors.push(`${rn} (${id}): behovet skal være større end 0 for "${MODE_LBL[mode]}".`);
+    const rot = g('rot') ? rotBy[low(g('rot'))] : '';
+    if (rot === undefined){ errors.push(`${rn} (${id}): ukendt rotation "${g('rot')}". Brug Kvartal, Halvår, År eller tom.`); return; }
+    if (LOCKED.has(id)){ const b = BASE_ITEMS.find(x => x.id === id); if (b && b.mode !== mode) errors.push(`${rn} (${id}): varen er låst, og beregningen skal være "${MODE_LBL[b.mode]}".`); }
+    const it = {id, cat, name: g('name'), base, mode, prio};
+    if (g('unit')) it.unit = g('unit');
+    if (['ja','yes','true','1'].includes(low(g('exp')))) it.exp = 1;
+    for (const k of ['shelf','use','src','note']) if (g(k)) it[k] = g(k);
+    if (rot) it.rot = rot;
+    items.push(it);
+  });
+  for (const id of LOCKED) if (!seen.has(id)){ const b = BASE_ITEMS.find(x => x.id === id); errors.push(`Den låste vare ${id} (${b ? b.name : ''}) mangler. Appen regner med den, så den kan ikke slettes.`); }
+  const used = new Set(items.map(i => i.cat));
+  cats.filter(([k]) => !used.has(k)).forEach(([, n]) => warns.push(`Kategorien "${n}" har ingen varer og vises ikke.`));
+  if (!items.length) errors.push('Filen indeholder ingen varer.');
+  return {errors, warns, catalog: {v:1, at: new Date().toISOString(), file: fileName || '', cats, items}};
+}
+function diffCatalog(next){
+  const cur = Object.fromEntries(ITEMS.map(i => [i.id, i])), nxt = Object.fromEntries(next.items.map(i => [i.id, i]));
+  const added = next.items.filter(i => !cur[i.id]);
+  const removed = ITEMS.filter(i => !nxt[i.id]);
+  const changed = next.items.filter(i => cur[i.id]).map(i => ({i, f: IFIELDS_CAT.filter(k => String(cur[i.id][k] ?? '') !== String(i[k] ?? ''))})).filter(x => x.f.length);
+  const catsChanged = JSON.stringify(next.cats) !== JSON.stringify(CATS);
+  return {added, removed, changed, catsChanged};
+}
+let _pendingCatalog = null;
+async function importCatalogFile(file){
+  try {
+    const name = file.name || '';
+    const sheets = /\.csv$/i.test(name) ? {Varer: readCsv(await file.text())} : await readXlsx(await file.arrayBuffer());
+    const res = buildCatalog(sheets, name);
+    showCatalogPreview(res);
+  } catch(e){ showCatalogPreview({errors: [e.message || 'Filen kunne ikke læses.'], warns: []}); }
+}
+function showCatalogPreview(res){
+  const li = xs => `<ul class="tight small">${xs.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  let body;
+  if (res.errors.length){
+    _pendingCatalog = null;
+    body = `<h2>Kataloget kan ikke indlæses</h2><div class="notice n-red">${res.errors.length} fejl skal rettes i Google Sheet'et først. Intet er ændret i appen.</div>${li(res.errors.slice(0, 30).map(esc))}${res.errors.length > 30 ? `<p class="small muted">… og ${res.errors.length - 30} mere.</p>` : ''}
+      <p><button class="btn" data-act="mClose">Luk</button></p>`;
+  } else {
+    _pendingCatalog = res.catalog;
+    const d = diffCatalog(res.catalog), stock = id => (+((state.items[id] || {}).have) || 0) > 0;
+    const none = !d.added.length && !d.removed.length && !d.changed.length && !d.catsChanged;
+    body = `<h2>Opdatér varekataloget</h2>
+      <p class="small muted">${esc(res.catalog.file)} · ${res.catalog.items.length} varer i ${new Set(res.catalog.items.map(i => i.cat)).size} kategorier</p>
+      ${none ? '<div class="notice">Ingen ændringer i forhold til appens nuværende katalog.</div>' : `
+      <p><b>${d.added.length}</b> nye · <b>${d.changed.length}</b> ændrede · <b>${d.removed.length}</b> fjernede varer${d.catsChanged ? ' · kategorier ændret' : ''}</p>
+      ${d.added.length ? `<details open><summary>Nye varer</summary>${li(d.added.map(i => `${esc(i.name)} <span class="muted">(${esc(i.id)}, ${PRIO[i.prio]})</span>`))}</details>` : ''}
+      ${d.changed.length ? `<details ${d.changed.length <= 8 ? 'open' : ''}><summary>Ændrede varer</summary>${li(d.changed.map(x => `${esc(x.i.name)} <span class="muted">(${x.f.map(f => FIELD_LBL[f]).join(', ')})</span>`))}</details>` : ''}
+      ${d.removed.length ? `<details open><summary>Fjernede varer</summary>${li(d.removed.map(i => `${esc(i.name)}${stock(i.id) ? ' <span class="warn">(har beholdning: den gemmes og kommer igen, hvis varen tilføjes igen med samme ID)</span>' : ''}`))}</details>` : ''}`}
+      ${res.warns.length ? `<div class="notice n-amber">${res.warns.map(esc).join('<br>')}</div>` : ''}
+      <p class="small muted">Ændringen synkes til alle enheder. Beholdning, udløbsdatoer og placeringer berøres ikke.</p>
+      <p><button class="btn primary" data-act="catApply" ${none ? 'disabled' : ''}>Opdatér appen</button> <button class="btn" data-act="mClose">Annullér</button></p>`;
+  }
+  $('#modal').innerHTML = `<div class="mbox">${body}</div>`;
+  $('#modal').classList.add('show');
+}
+function catalogCard(){
+  const c = state.catalog;
+  return card('Varekatalog', `<p>Varer, mængder, prioriteter og noter kommer fra <a href="${SHEET_URL}" target="_blank" rel="noopener">Google Sheet'et "Hjemmeberedskab – varekatalog"</a>. Beholdning, udløbsdatoer og placeringer ligger i appen og berøres ikke.</p>
+    <p class="small">${c && c.items ? `Bruger kataloget fra <b>${esc(c.file || 'Google Sheet')}</b>, indlæst ${fmtDT(c.at)} (${c.items.length} varer).` : `Bruger standardkataloget (${BASE_ITEMS.length} varer).`}</p>
+    <ol class="tight small"><li>Ret i fanerne Varer og Kategorier i Google Sheet'et.</li><li>Vælg Filer → Download → Microsoft Excel (.xlsx).</li><li>Vælg filen her, tjek ændringerne, og tryk Opdatér appen.</li></ol>
+    <p><label class="btn primary">Vælg fil (.xlsx)<input type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" data-act="importCatalog" hidden></label>
+    ${c && c.items ? ' <button class="btn" data-act="catReset">Gå tilbage til standardkataloget</button>' : ''}</p>
+    <p class="muted small">Kun på Mac'en. Det nye katalog synkes til iPhone og Christinas enheder.</p>`);
+}
+
 /* ====== APP ====== */
 const KEY = 'hjemmeberedskab.v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATNAME = Object.fromEntries(CATS);
-const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+/* Aktivt katalog: standard fra data.js eller importeret fra Google Sheet (state.catalog) */
+let ITEMS, CATS, CATNAME, ITEM, _catRef = 0;
+function applyCatalog(c){
+  if (c === _catRef && ITEM) return; _catRef = c;
+  const ok = c && Array.isArray(c.items) && c.items.length && Array.isArray(c.cats);
+  ITEMS = ok ? c.items.slice() : BASE_ITEMS; CATS = ok ? c.cats : BASE_CATS;
+  if (ok) for (const id of LOCKED) if (!ITEMS.some(i => i.id === id)){ const b = BASE_ITEMS.find(i => i.id === id); if (b) ITEMS.push(b); }
+  if (ok) for (const i of ITEMS) if (!CATS.some(x => x[0] === i.cat)) CATS = CATS.concat([[i.cat, (BASE_CATS.find(x => x[0] === i.cat) || [0, i.cat])[1]]]);
+  CATNAME = Object.fromEntries(CATS); ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+}
+applyCatalog(null);
 const DAY = 864e5;
 
 function defaultState(){
@@ -1207,11 +1434,12 @@ function defaultState(){
     crisis:{active:false, start:null, scen:[], checks:{}, daily:{}, log:[], offset:0, waterLeft:null, expectDays:null},
     review:{active:false, started:null, step:0, checked:{}, tests:{}},
     quarter:{last:null, checks:{}},
-    history:[], crisisArchive:[], lastReview:null, lastBackup:null
+    history:[], crisisArchive:[], lastReview:null, lastBackup:null, catalog:null
   };
 }
 
 let state = load();
+applyCatalog(state.catalog);
 let view = state.crisis && state.crisis.active ? 'krise' : 'overblik';
 const DARKKEY = 'hjemmeberedskab.dark';
 const AUTOKEY = 'hjemmeberedskab.autocopy';
@@ -1418,6 +1646,7 @@ function renderNav(){
   $('#nav').innerHTML = NAV.map(([k,t]) => `<a href="#" data-go="${k}" class="${view===k?'on':''} ${k==='krise'?'crisis':''}">${t}${k==='indkob' && miss ? ` <span class="cnt">${miss}</span>` : ''}${k==='gennemgang' && state.review.active ? ' <span class="cnt">i gang</span>' : ''}</a>`).join('');
 }
 function render(){
+  applyCatalog(state.catalog);
   applyTheme();
   document.body.classList.toggle('crisis', view === 'krise' && state.crisis.active);
   renderNav();
@@ -1903,6 +2132,7 @@ VIEWS.data = () => `<h1>Data, backup & print</h1>
    <pre class="cmd">bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/installer.sh)"</pre>
    <p class="muted small">Slå det fra igen: <code>bash -c "$(curl -fsSL https://hyldals.github.io/Hjemmeberedskab/mac/afinstaller.sh)"</code>. Indsæt også tokenen i offline-filen første gang, du åbner den, så ændringer lavet i den synkroniseres, når nettet kommer igen.</p>
    <label class="chk"><input type="checkbox" data-act="setAuto" ${autoCopy ? 'checked' : ''}> Mac'en laver automatisk offline-kopi (stopper påmindelserne om at gemme manuelt på denne enhed)</label>`)}
+  ${IS_IOS ? '' : catalogCard()}
   ${card('Print', `<p>Hvis strømmen er væk i flere dage, løber Mac'en tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
    <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
    <p class="muted small">Tip: Vælg "Gem som PDF" i printdialogen, og læg også en PDF på telefonen.</p>`)}
@@ -2021,6 +2251,8 @@ const ACT = {
   quarterOpen: () => { quarterModal(); return 'norender'; },
   qCheck: (d, el) => { state.quarter.checks[d.k] = el.checked; save(); return 'norender'; },
   qDone: () => { if (!Object.values(state.quarter.checks).some(Boolean) && !confirm('Intet er afkrydset. Registrér kvartalstjekket alligevel?')) return 'norender'; state.quarter.last = iso(today()); state.quarter.checks = {}; state.history.push({date:iso(today()), type:'Kvartalstjek'}); $('#modal').classList.remove('show'); },
+  catApply: () => { if (!_pendingCatalog) return 'norender'; state.catalog = _pendingCatalog; _pendingCatalog = null; state.history.push({date: iso(today()), type: 'Varekatalog opdateret fra Google Sheet'}); $('#modal').classList.remove('show'); setTimeout(() => toast('Varekataloget er opdateret og synkes til alle enheder.'), 50); },
+  catReset: () => { if (!confirm('Gå tilbage til standardkataloget? Beholdningen berøres ikke.')) return 'norender'; state.catalog = null; state.history.push({date: iso(today()), type: 'Varekatalog sat til standard'}); },
   mClose: () => { $('#modal').classList.remove('show'); return 'norender'; },
   addMed: () => { state.meds.push({id:uid(), name:'', person:'', perDay:1, stock:0, unit:'stk.', asNeeded:false, exp:''}); },
   delMed: d => delById('meds', d.id, m => m.name || 'medicinen'),
@@ -2057,6 +2289,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target, d = el.dataset;
+  if (d.act === 'importCatalog'){ const f = el.files[0]; el.value = ''; if (f) importCatalogFile(f); return; }
   if (d.act === 'importJSON'){
     const f = el.files[0]; if (!f) return;
     const rd = new FileReader();
