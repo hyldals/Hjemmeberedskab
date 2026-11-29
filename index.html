@@ -653,7 +653,8 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 21.38';
+const APP_VERSION = '2026-11-29 22.11';
+const SOLO = false;
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
 const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
 const ic = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -1446,7 +1447,7 @@ function catalogCard(){
 }
 
 /* ====== APP ====== */
-const KEY = 'hjemmeberedskab.v1';
+const KEY = SOLO ? 'hjemmeberedskab.solo.v1' : 'hjemmeberedskab.v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Aktivt katalog: standard fra data.js eller importeret fra Google Sheet (state.catalog) */
@@ -1685,7 +1686,7 @@ function card(t, body, cls=''){ return `<section class="card ${cls}">${t ? `<h3>
 const NAV = [
  ['overblik','Overblik'],['lager','Lager'],['indkob','Indkøbsliste'],['gennemgang','Halvårsgennemgang'],
  ['menu','Menu & opskrifter'],['gas','Madlavning & gas'],['husstand','Husstand & medicin'],['hus','Hus & varme'],
- ['kontakter','Kontakter & plan'],['viden','Viden'],['data','Data, backup & print']
+ ['kontakter','Kontakter & plan'],['viden','Viden'],['data', SOLO ? 'Sikkerhedskopi & print' : 'Data, backup & print']
 ];
 function renderNav(){
   const miss = allItems().filter(i => !isOK(status(i).code) || status(i).code === 'soon').length;
@@ -1740,10 +1741,11 @@ VIEWS.overblik = () => {
   if (soon.length) alerts.push(`<li class="a-amber"><b>${soon.length} udløber inden 6 mdr.:</b> ${soon.map(([i]) => esc(i.name)).join(', ')}. Flyt dem til hverdagskøkkenet og køb nyt.</li>`);
   const nd = items.filter(([,st]) => st.code === 'nodate').length;
   if (nd) alerts.push(`<li class="a-amber">${nd} varer på lager mangler udløbsdato. Skriv datoen ind, så appen kan advare jer.</li>`);
-  if (location.protocol === 'https:' && !IS_IOS && !autoCopy && (!state.lastBackup || (state.savedAt || '') > state.lastBackup && (new Date(state.savedAt) - new Date(state.lastBackup))/DAY > 1)) alerts.push(`<li class="a-amber">Offline-kopien på denne enhed er ældre end de seneste ændringer. Gem en ny under <a href="#" data-go="data">Data → Gem app med data</a>, så den virker, hvis nettet går ned.</li>`);
+  if (!SOLO && location.protocol === 'https:' && !IS_IOS && !autoCopy && (!state.lastBackup || (state.savedAt || '') > state.lastBackup && (new Date(state.savedAt) - new Date(state.lastBackup))/DAY > 1)) alerts.push(`<li class="a-amber">Offline-kopien på denne enhed er ældre end de seneste ændringer. Gem en ny under <a href="#" data-go="data">Data → Gem app med data</a>, så den virker, hvis nettet går ned.</li>`);
   /* Backup er dækket, når Mac'en tager daglig kopi, eller når data synkes (data-repoet gemmer hver version) */
   const backupCovered = autoCopy || (typeof syncCfg !== 'undefined' && syncCfg.token && syncState.status !== 'error');
-  if (!backupCovered && (!state.lastBackup || (today() - new Date(state.lastBackup))/DAY > 183)) alerts.push(`<li class="a-amber">Ingen backup de seneste 6 måneder. Tag en under <a href="#" data-go="data">Data</a>.</li>`);
+  if (SOLO && bkDue()) alerts.push(`<li class="a-amber">${state.lastBackup ? 'Der er ændringer siden sidste sikkerhedskopi.' : 'Der er endnu ikke gemt en sikkerhedskopi.'} <a href="#" data-act="bkNow">Gem den i iCloud nu</a>.</li>`);
+  if (!SOLO && !backupCovered && (!state.lastBackup || (today() - new Date(state.lastBackup))/DAY > 183)) alerts.push(`<li class="a-amber">Ingen backup de seneste 6 måneder. Tag en under <a href="#" data-go="data">Data</a>.</li>`);
   if (!state.contacts.some(c => c.r !== 'Myndighed' && c.r !== 'Sundhed' && c.p)) alerts.push(`<li class="a-amber">Udfyld jeres egne kontakter og familieaftalen under <a href="#" data-go="kontakter">Kontakter & plan</a>.</li>`);
   if (!alerts.length) alerts.push(`<li class="a-green">Alt obligatorisk er på plads, og intet er udløbet.</li>`);
 
@@ -1779,7 +1781,7 @@ VIEWS.overblik = () => {
     ${card('Sådan bruger I appen', `<ol class="tight">
       <li><b>Nu:</b> Gå <a href="#" data-go="lager">Lager</a> igennem, og sæt antal og udløbsdato på det, I har. Resten havner på indkøbslisten.</li>
       <li><b>Hver 6. måned:</b> Kør <a href="#" data-go="gennemgang">Halvårsgennemgang</a> den sidste søndag i marts og oktober.</li>
-      ${syncOn() ? (IS_IOS || autoCopy ? '<li><b>Ændringer:</b> Gemmes og synkes automatisk via GitHub. Der er intet at gemme manuelt.</li>' : '<li><b>Én gang:</b> Sæt den automatiske offline-kopi på Mac\'en op under <a href="#" data-go="data">Data</a>. Derefter gemmes og synkes alt automatisk.</li>') : '<li><b>Efter hver ændring:</b> Synk er ikke sat op. Sæt den op, eller tag en backup under <a href="#" data-go="data">Data</a>.</li>'}
+      ${SOLO ? '<li><b>Sikkerhedskopi:</b> Tryk "Gem sikkerhedskopi i iCloud" under <a href="#" data-go="data">Sikkerhedskopi</a>, når du har ændret noget. Appen minder dig om det.</li>' : syncOn() ? (IS_IOS || autoCopy ? '<li><b>Ændringer:</b> Gemmes og synkes automatisk via GitHub. Der er intet at gemme manuelt.</li>' : '<li><b>Én gang:</b> Sæt den automatiske offline-kopi på Mac\'en op under <a href="#" data-go="data">Data</a>. Derefter gemmes og synkes alt automatisk.</li>') : '<li><b>Efter hver ændring:</b> Synk er ikke sat op. Sæt den op, eller tag en backup under <a href="#" data-go="data">Data</a>.</li>'}
       <li><b>På papir:</b> Print nødhæftet, så I klarer jer, også når strømmen og batterierne er væk.</li>
       <li><b>På dagen:</b> Tryk <b>Krise nu</b> øverst.</li></ol>`)}
     ${card('Historik', `<ul class="tight">${hist}</ul>`)}
@@ -2152,7 +2154,7 @@ VIEWS.kontakter = () => {
   const p = state.plan;
   const f = (k, lbl, ph) => `<label class="fld wide">${lbl}<input value="${esc(p[k])}" data-plan="${k}" placeholder="${esc(ph)}"></label>`;
   return `<h1>Kontakter & plan</h1>
-  ${card('Familieaftale', `${f('meet1','Mødested 1, nær hjemmet','Fx hjemme, eller hos naboen nr. 12')}${f('meet2','Mødested 2, hvis hjemmet ikke kan bruges','Fx Værløse Kirke eller hos familie')}${f('outside','Kontaktperson uden for området, som alle melder sig til','Fx moster i Aarhus')}${f('nophone','Aftale, hvis telefonnettet er nede','Fx alle tager hjem; den, der ikke kan, går til mødested 2 kl. 12')}${f('roles','Roller i krisen','Fx Allan: vand og mad · X: varme · Y: lys/strøm · Z: naboer')}${f('neighbors','Naboer, vi tjekker på, og som tjekker på os','')}`)}
+  ${card('Familieaftale', `${f('meet1','Mødested 1, nær hjemmet','Fx hjemme, eller hos naboen nr. 12')}${f('meet2','Mødested 2, hvis hjemmet ikke kan bruges','Fx kirken eller hos familie')}${f('outside','Kontaktperson uden for området, som alle melder sig til','Fx moster i Aarhus')}${f('nophone','Aftale, hvis telefonnettet er nede','Fx alle tager hjem; den, der ikke kan, går til mødested 2 kl. 12')}${f('roles','Roller i krisen','Fx én tager vand og mad, en anden varme og lys')}${f('neighbors','Naboer, vi tjekker på, og som tjekker på os','')}`)}
   ${card('Telefonliste', `<table class="tbl"><tr><th>Navn</th><th>Relation</th><th>Telefon</th><th>Note</th><th></th></tr>
    ${state.contacts.map((c,i) => `<tr><td><input value="${esc(c.n)}" data-con="${esc(c.id)}" data-k="n"></td><td><input value="${esc(c.r)}" data-con="${esc(c.id)}" data-k="r" style="width:9em"></td><td><input value="${esc(c.p)}" data-con="${esc(c.id)}" data-k="p" style="width:9em"></td><td><input value="${esc(c.x)}" data-con="${esc(c.id)}" data-k="x"></td><td><button class="link" data-act="delCon" data-id="${esc(c.id)}">Slet</button></td></tr>`).join('')}</table>
    <p><button class="btn" data-act="addCon">Tilføj kontakt</button> <button class="btn" data-act="printBook">Print nødhæfte</button></p>
@@ -2167,7 +2169,15 @@ VIEWS.viden = () => `<h1>Viden</h1>
   ${card('Kilder', `<ul class="small">${SOURCES.map(([t,u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul><p class="muted small">Links kræver internet. Alt indhold ovenfor virker offline.</p>`)}`;
 
 /* ----- Data ----- */
-VIEWS.data = () => `<h1>Data, backup & print</h1>
+VIEWS.data = () => SOLO ? dataSolo() : dataFull();
+const dataSolo = () => `<h1>Sikkerhedskopi & print</h1>
+  ${backupCard()}
+  ${locCard()}
+  ${printCard()}
+  ${card('Visning', themeSel())}
+  ${card('Installér på iPhone', `<ol class="tight"><li>Åbn adressen i Safari, tryk Del og vælg <b>Føj til hjemmeskærm</b>.</li><li>Brug altid ikonet på hjemmeskærmen. Data gemmes i appen, og de bliver der, også uden internet.</li><li>Slet ikke ikonet: så slettes data på telefonen. Kopien i iCloud Drive kan hentes igen.</li><li>Gem også nødhæftet som PDF i Filer, og print det.</li></ol>`)}
+  ${card('Version', `<p class="muted small">App-version ${esc(APP_VERSION)}. Appen henter selv nye versioner, når der er internet.</p><p><button class="btn small" data-act="checkUpdate">${ic('refresh-cw')} Søg efter ny version</button></p>`)}`;
+const dataFull = () => `<h1>Data, backup & print</h1>
   ${card('Deling og synkronisering via GitHub', `
    <p>Når der er internet, gemmes alt i et privat GitHub-repo, så du og Christina ser de samme data fra Mac, iPhone og andre enheder. Når nettet er væk, kører appen videre på det, der ligger lokalt, og fletter ændringerne, når forbindelsen er tilbage. Ved samtidige ændringer vinder den nyeste pr. vare.</p>
    <div class="form-row"><label class="fld wide">Data-repo<input value="${esc(syncCfg.repo)}" data-sync="repo" placeholder="hyldals/hjemmeberedskab-data"></label>
@@ -2200,14 +2210,17 @@ VIEWS.data = () => `<h1>Data, backup & print</h1>
    <label class="chk"><input type="checkbox" data-act="setAuto" ${autoCopy ? 'checked' : ''}> Mac'en laver automatisk offline-kopi (stopper påmindelserne om at gemme manuelt på denne enhed)</label>`)}
   ${IS_IOS ? '' : locCard()}
   ${IS_IOS ? '' : catalogCard()}
-  ${card('Print', `<p>Hvis strømmen er væk i flere dage, løber Mac'en tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
-   <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
-   <p class="muted small">Tip: Vælg "Gem som PDF" i printdialogen, og læg også en PDF på telefonen.</p>`)}
-  ${card('Visning', `<label class="fld">Lyst eller mørkt tema<select data-themesel="1">${[['auto','Følg systemet'],['light','Altid lyst'],['dark','Altid mørkt']].map(([v,t]) => `<option value="${v}" ${theme===v?'selected':''}>${t}</option>`).join('')}</select></label><p class="muted small">"Følg systemet" skifter automatisk med iPhone og Mac, fx mørkt om aftenen. Gælder kun denne enhed.</p>`)}
+  ${printCard()}
+  ${card('Visning', themeSel())}
   ${IS_IOS ? '' : card('Sådan har I appen på Mac\'en', `<ol class="tight"><li>Læg filen i en fast mappe, fx Dokumenter/Beredskab, og lav et alias på skrivebordet.</li><li>Åbn den altid i den samme browser (Safari eller Chrome), så browserlageret følger med.</li><li>Læg en kopi på en USB-nøgle i beredskabskassen og evt. på en anden computer.</li><li>Appen virker uden internet. Kun synk til GitHub bruger nettet.</li><li>På GitHub Pages: føj appen til Dock i Safari (Arkiv → Føj til Dock), så Safari ikke sletter dens data.</li></ol>`)}
   ${!IS_IOS ? '' : card('iPhone', `<ul class="tight"><li>Åbn appen fra GitHub Pages i Safari, og vælg Del → Føj til hjemmeskærm. Kun sådan bevarer iPhone appen og dens data offline.</li><li>En downloadet HTML-fil kan normalt ikke køre i iPhones Filer-app. Gem derfor også nødhæftet som PDF på telefonen.</li><li>Indsæt tokenen under synk på telefonen også, så den henter de fælles data.</li></ul>`)}
   ${card('Version', `<p class="muted small">App-version ${esc(APP_VERSION)}. På iPhone og Mac henter appen selv nye versioner, når der er net, og viser en besked med "Genindlæs".</p><p><button class="btn small" data-act="checkUpdate">${ic('refresh-cw')} Søg efter ny version</button></p>`)}
   ${card('Nulstil', `<p><button class="btn danger" data-act="reset">Slet data i denne browser</button></p><p class="muted small">Sletter kun data i denne browser. Er synk slået til, hentes de igen fra GitHub. I en app-fil med indbygget data kommer data igen ved genindlæsning. Tag en backup først.</p>`)}`;
+
+const printCard = () => card('Print', `<p>Hvis strømmen er væk i flere dage, løber telefon og computer tør. Print nødhæftet nu, og læg det i beredskabskassen og på køleskabet. Det indeholder kontakter, familieaftale, tjeklister for alle situationer, menu og opskrifter, lagerliste med placering, gasplan og de vigtigste råd.</p>
+   <p><button class="btn primary" data-act="printBook">Print nødhæfte</button> <button class="btn" data-act="printShop">Print indkøbsliste</button></p>
+   <p class="muted small">Tip: Vælg "Gem som PDF" i printdialogen, og læg også en PDF på telefonen.</p>`);
+const themeSel = () => `<label class="fld">Lyst eller mørkt tema<select data-themesel="1">${[['auto','Følg systemet'],['light','Altid lyst'],['dark','Altid mørkt']].map(([v,t]) => `<option value="${v}" ${theme===v?'selected':''}>${t}</option>`).join('')}</select></label><p class="muted small">"Følg systemet" skifter automatisk med iPhone og Mac, fx mørkt om aftenen. Gælder kun denne enhed.</p>`;
 
 /* ---------- print ---------- */
 function printHTML(html){
@@ -2392,7 +2405,7 @@ document.addEventListener('change', e => {
   if (d.act === 'importJSON'){
     const f = el.files[0]; if (!f) return;
     const rd = new FileReader();
-    rd.onload = () => { try { const s = JSON.parse(rd.result); if (!s || !s.settings) throw 0; state = normalize(Object.assign(defaultState(), s, {lastBackup: state.lastBackup})); state.mt = {}; snap = {}; save(true); render(); toast('Backup indlæst. Ved næste synk vinder backuppens indhold over ældre ændringer. Poster, der kun findes på andre enheder, bevares.'); } catch(x){ alert('Filen kunne ikke læses som backup.'); } };
+    rd.onload = () => { try { const s = JSON.parse(rd.result); if (!s || !s.settings) throw 0; state = normalize(Object.assign(defaultState(), s, {lastBackup: state.lastBackup})); state.mt = {}; snap = {}; save(true); $('#modal').classList.remove('show'); render(); toast('Backup indlæst. Ved næste synk vinder backuppens indhold over ældre ændringer. Poster, der kun findes på andre enheder, bevares.'); } catch(x){ alert('Filen kunne ikke læses som backup.'); } };
     rd.readAsText(f); return;
   }
   if (el.type === 'checkbox' && d.act){ const r = ACT[d.act](d, el); if (r !== 'norender'){ save(); render(); } return; }
@@ -2491,7 +2504,7 @@ function locCard(){
   const L = locList();
   const used = [...new Set(Object.values(state.items).map(s => (s.loc || '').trim()).filter(Boolean))].filter(x => !L.includes(x));
   const txt = (L.length ? L : used).join('\n');
-  return card('Placeringer', `<p>Kasser, hylder og rum, som varerne kan stå i. Listen bliver til en rulleliste ved hver vare på alle enheder.</p>
+  return card('Placeringer', `<p>Kasser, hylder og rum, som varerne kan stå i. Listen bliver til en rulleliste ved hver vare${SOLO ? '' : ' på alle enheder'}.</p>
     <label class="fld wide">Én placering pr. linje, i den rækkefølge de skal vises<textarea id="locTxt" rows="7" placeholder="Kasse 1 · kælder&#10;Kasse 2 · kælder&#10;Køkkenskab&#10;Bryggers">${esc(txt)}</textarea></label>
     ${!L.length && used.length ? '<p class="small muted">Feltet er udfyldt med de placeringer, I allerede har skrevet. Ret dem til, og gem.</p>' : ''}
     <p><button class="btn primary" data-act="locSave">Gem placeringer</button></p>
@@ -2502,13 +2515,71 @@ ACT.locSave = () => {
   state.locations = L; toast(L.length ? `${L.length} placeringer gemt.` : 'Listen er tom. Placering er nu et tekstfelt igen.');
 };
 
+/* ====== ENBRUGER-UDGAVE (SOLO): ingen synk, sikkerhedskopi til iCloud Drive via Genveje ====== */
+const BK_SHORTCUT = 'Beredskab sikkerhedskopi';
+const BK_FILE = 'beredskab-sikkerhedskopi.json';
+function backupPayload(){
+  const s = JSON.parse(JSON.stringify(state)); delete s.mt; delete s.del; delete s.lastBackup; delete s.catalog;
+  return JSON.stringify(s);
+}
+function backupNow(){
+  state.lastBackup = new Date().toISOString(); save(true);
+  $('#modal').classList.remove('show');
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(BK_SHORTCUT) + '&input=text&text=' + encodeURIComponent(backupPayload());
+}
+async function backupShare(){
+  const f = new File([backupPayload()], BK_FILE, {type: 'application/json'});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], title: 'Beredskab sikkerhedskopi'}); state.lastBackup = new Date().toISOString(); save(true); render(); toast('Sikkerhedskopi delt. Vælg "Arkivér i Filer" og iCloud Drive, hvis du ikke allerede gjorde.'); return; }
+  } catch(e){ if (e && e.name === 'AbortError') return; }
+  exportJSON();
+}
+const bkDue = () => !state.lastBackup || ((state.savedAt || '') > state.lastBackup && (Date.now() - Date.parse(state.lastBackup)) / DAY > 14);
+function backupCard(){
+  return card('Sikkerhedskopi', `<p>Alt gemmes på telefonen, også uden internet. iPhone tager ikke appens data med i sin egen iCloud-backup, så appen gemmer en kopi i <b>iCloud Drive</b>. Får du ny telefon, henter du kopien med knappen nedenfor.</p>
+    <p class="small">${state.lastBackup ? `Sidste kopi: <b>${fmtDT(state.lastBackup)}</b>.` : '<b>Der er endnu ikke gemt en kopi.</b>'}${bkDue() && state.lastBackup ? ' Der er ændringer siden.' : ''}</p>
+    <p><button class="btn primary big" data-act="bkNow">${ic('refresh-cw')} Gem sikkerhedskopi i iCloud</button></p>
+    <p><button class="btn" data-act="bkShare">Del kopien som fil</button> <label class="btn">Hent sikkerhedskopi<input type="file" accept=".json,application/json,text/plain" data-act="importJSON" hidden></label></p>
+    <details><summary>Opsætning (gøres én gang, ca. 3 min.)</summary><ol class="tight small">
+      <li>Åbn appen <b>Genveje</b>, og tryk +. Kald genvejen <b>${BK_SHORTCUT}</b> (præcis det navn).</li>
+      <li>Tilføj handlingen <b>Indstil navn</b> (Set Name): Genvejsinput, navn <b>${BK_FILE}</b>.</li>
+      <li>Tilføj <b>Arkivér fil</b> (Save File): vælg iCloud Drive og en mappe, fx Beredskab. Slå "Spørg, hvor der skal arkiveres" fra, og slå "Erstat" til.</li>
+      <li>Tryk "Gem sikkerhedskopi i iCloud" her i appen. Svar <b>Tillad altid</b>, når Genveje spørger. Gå tilbage til appen med "‹ Beredskab" øverst til venstre.</li>
+      <li>Tjek i Filer-appen, at filen ligger i iCloud Drive.</li></ol>
+      <p class="small muted">Uden genvejen virker "Del kopien som fil" også: vælg "Arkivér i Filer" og iCloud Drive.</p></details>`);
+}
+function soloWizard(){
+  const s = Object.assign({}, S(), {persons: 1, under40: 0, hasPets: false, hasStove: false, house: true, noMeds: false});
+  $('#modal').innerHTML = `<div class="mbox"><h2>Velkommen til Hjemmeberedskab</h2>
+    <p class="small">Appen hjælper dig med at have det, myndighederne anbefaler, så du kan klare dig selv i 3 døgn. Fortæl lidt om husstanden. Det kan ændres senere under Husstand & medicin.</p>
+    <div class="form-row"><label class="fld">Antal personer<input type="number" id="wzP" min="1" max="20" value="${s.persons}"></label>
+    <label class="fld">Heraf under 40 år<input type="number" id="wzU" min="0" max="20" value="${s.under40}"></label></div>
+    <p><label class="chk"><input type="checkbox" id="wzPets" ${s.hasPets ? 'checked' : ''}> Husdyr</label><br>
+    <label class="chk"><input type="checkbox" id="wzStove" ${s.hasStove ? 'checked' : ''}> Brændeovn eller pejs</label><br>
+    <label class="chk"><input type="checkbox" id="wzHouse" ${s.house ? 'checked' : ''}> Hus med have eller kælder</label><br>
+    <label class="chk"><input type="checkbox" id="wzMeds" ${s.noMeds ? '' : 'checked'}> Nogen tager fast medicin</label></p>
+    <p><button class="btn primary big" data-act="wzDone">Kom i gang</button></p>
+    <p class="small muted">Har du brugt appen før på en anden telefon? <label class="link">Hent sikkerhedskopi<input type="file" accept=".json,application/json,text/plain" data-act="importJSON" hidden></label></p></div>`;
+  $('#modal').classList.add('show');
+}
+Object.assign(ACT, {
+  bkNow: () => { backupNow(); return 'norender'; },
+  bkShare: () => { backupShare(); return 'norender'; },
+  wzDone: () => {
+    const s = state.settings, n = id => Math.max(0, Math.round(+($('#' + id) || {}).value || 0));
+    s.persons = Math.max(1, n('wzP')); s.under40 = Math.min(s.persons, n('wzU'));
+    s.hasPets = $('#wzPets').checked; s.hasStove = $('#wzStove').checked; s.house = $('#wzHouse').checked; s.noMeds = !$('#wzMeds').checked; s.setupDone = true;
+    $('#modal').classList.remove('show');
+  }
+});
+
 /* ====== SYNK via GitHub Contents API (privat data-repo) ======
    Token gemmes KUN i denne browsers localStorage under en separat nøgle og
    kommer aldrig med i backup, offline-kopi eller data.json. */
 const SYNC_KEY = 'hjemmeberedskab.sync';
-let syncCfg = (() => { const d = {repo:'hyldals/hjemmeberedskab-data', path:'data.json', token:''}; try { return Object.assign(d, JSON.parse(localStorage.getItem(SYNC_KEY) || '{}')); } catch(e){ return d; } })();
+let syncCfg = SOLO ? {repo:'', path:'', token:''} : (() => { const d = {repo:'hyldals/hjemmeberedskab-data', path:'data.json', token:''}; try { return Object.assign(d, JSON.parse(localStorage.getItem(SYNC_KEY) || '{}')); } catch(e){ return d; } })();
 let syncState = {status: syncCfg.token ? 'idle' : 'off', last: null, msg: '', busy: false, pending: false, deferRender: false};
-function saveSyncCfg(){ try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch(e){} }
+function saveSyncCfg(){ if (SOLO) return; try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch(e){} }
 
 /* ---- GitHub API ---- */
 const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
@@ -2531,6 +2602,7 @@ function forUpload(s){
 }
 
 async function syncNow(manual){
+  if (SOLO) return;
   if (!syncCfg.token){ syncState.status = 'off'; return; }
   if (!navigator.onLine){ syncState.status = 'offline'; renderSync(); return; }
   if (syncState.busy){ syncState.pending = true; return; }
@@ -2570,6 +2642,7 @@ let syncTimer;
 function scheduleSync(){ if (!syncCfg.token) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), 2000); }
 function renderSync(){
   const el = document.getElementById('syncbadge'); if (!el) return;
+  if (SOLO){ el.style.display = 'none'; return; }
   const m = {off:['Kun lokalt',''], idle:['Synk klar',''], busy:['Synkroniserer …','busy'], ok:[`Synk ${syncState.last ? fmtDT(syncState.last).replace(/^.* kl\. /,'kl. ') : ''}`,'ok'], offline:['Offline · gemt lokalt','off'], error:['Synk-fejl','err']}[syncState.status] || ['',''];
   el.textContent = m[0]; el.className = 'syncbadge ' + m[1]; el.title = syncState.msg || '';
 }
@@ -2618,6 +2691,8 @@ persistLocal();
 render();
 renderSync();
 syncNow();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if (SOLO && !state.settings.setupDone) soloWizard();
 
 </script>
 </body>
