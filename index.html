@@ -479,10 +479,24 @@ section.flash{animation-name:flashcard} @keyframes flashcard{0%,40%{box-shadow:0
 .tbl td{border-top:1px solid var(--line);padding:8px 12px;vertical-align:top;overflow-wrap:anywhere}
 .tbl.kv td:first-child{color:var(--mut);width:34%;overflow-wrap:normal;word-break:normal;hyphens:auto}
 .tbl.kv td{padding-left:0}
-.items .nm{font-weight:600} .items .note{color:var(--mut);margin-top:6px;background:var(--gray-bg);border-radius:var(--radius-app-md);padding:6px 10px;font-size:12px;line-height:16px}
+.items td{padding-top:8px;padding-bottom:8px}
+.items .nm{font-weight:600;line-height:20px}
+.items .meta{color:var(--mut);font-size:12px;line-height:16px;margin-top:1px}
+.items .inote{color:var(--mut);font-size:12px;line-height:16px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.items .inote.open{-webkit-line-clamp:unset;display:block}
 .c-q{width:44px}
-.tbl.items{table-layout:fixed} .items th:nth-child(1){width:44px} .items th:nth-child(3){width:120px} .items th:nth-child(4){width:170px} .items th:nth-child(5){width:150px} .items th:nth-child(6){width:150px}
-.items input[type=date]{width:100%}
+.tbl.items{table-layout:fixed} .items th:nth-child(1){width:44px} .items th:nth-child(3){width:250px} .items th:nth-child(4){width:190px} .items.rev th:nth-child(5){width:100px}
+.items input[type=date]{width:100%;min-height:32px;font-size:13px}
+.qrow{display:flex;align-items:center;gap:8px} .need{color:var(--mut);font-size:12px;line-height:16px;min-width:0}
+.items .step button{width:32px;min-height:32px} .items .step input{width:52px;min-height:32px}
+/* prioritet som bogstav og status som symbol */
+.pl{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:var(--radius-app-sm);border:1px solid transparent;font-size:11px;line-height:1;font-weight:600;vertical-align:1px}
+.p-must{background:var(--red-bg);color:var(--red-fg);border-color:var(--red-bd)} .p-rec{background:var(--blue-bg);color:var(--blue-fg);border-color:var(--blue-bd)} .p-nice,.p-basis{background:var(--gray-bg);color:var(--mut);border-color:var(--line2)}
+.si{display:inline-flex;align-items:center;gap:2px;margin-left:6px;vertical-align:-2px;font-size:12px;line-height:16px}
+.si .ic{width:16px;height:16px;vertical-align:0} .si b{font-weight:600}
+.s2-missing,.s2-partial,.s2-expired{color:var(--red)} .s2-soon,.s2-nodate{color:var(--amber-fg)} .s2-ok{color:var(--green-fg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mut);margin:0 0 12px} .legend .lg-g{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center} .legend .pl,.legend .si{margin-left:0}
+.legend .lg-g>span{display:inline-flex;align-items:center;gap:5px}
 .shop tr.grp td{background:var(--gray-bg);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:6px 12px}
 .tbl.big td{font-size:16px;line-height:24px}
 
@@ -501,7 +515,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;background-rep
 [data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7b9ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 input::placeholder{color:var(--mut)}
 input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;vertical-align:-4px;accent-color:var(--acc)} input[type=checkbox].big{width:22px;height:22px}
-input.loc{width:100%;margin-top:8px;font-size:13px;min-height:32px}
+input.loc{width:100%;margin-top:6px;font-size:12px;min-height:28px;padding:2px 8px;border-color:transparent;background:var(--gray-bg)} input.loc:hover{border-color:var(--line2)} input.loc:focus{background:var(--card)}
 .step{display:flex;align-items:stretch}
 .step button{width:36px;min-height:36px;border:1px solid var(--line2);background:var(--gray-bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .step button:first-child{border-radius:var(--radius-app-md) 0 0 var(--radius-app-md)} .step button:last-child{border-radius:0 var(--radius-app-md) var(--radius-app-md) 0}
@@ -569,6 +583,10 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
  .tbl.items td{border:0;padding:0} .tbl.items td:nth-child(n+3){grid-column:2} .items th{width:auto!important}
  .tbl.items.shop tr.grp{display:block;padding:0} .tbl.items.shop tr.grp td{display:block;border-radius:var(--radius-app-sm)}
  .tbl.items td.c-q{padding-top:2px}
+ .tbl.items:not(.shop) tr{grid-template-columns:36px auto minmax(0,1fr);gap:6px 10px;padding:10px 0}
+ .items .qrow{flex-direction:column;align-items:flex-start;gap:2px} .items .c-e input[type=date]{width:100%;min-width:0} .tbl.items:not(.shop) td.c-e{align-self:start}
+ .tbl.items:not(.shop) td.c-v{grid-column:2/4} .tbl.items:not(.shop) td.c-h{grid-column:2} .tbl.items:not(.shop) td.c-e{grid-column:3} .tbl.items:not(.shop) td.c-r{grid-column:2/4}
+ .items .step button{width:44px;min-height:44px} .items .step input{width:52px;min-height:44px} .items input[type=date]{min-height:44px;font-size:14px} input.loc{max-width:none;min-height:36px;font-size:13px}
  .filters select,.filters input{flex:1 1 45%;min-height:44px}
  .tbl{display:block;overflow-x:auto} .tbl.items,.tbl.kv{display:table}
  .tbl.kv td:first-child{width:40%;font-size:13px}
@@ -607,9 +625,9 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 21.09';
+const APP_VERSION = '2026-11-29 21.17';
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
-const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />"};
+const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />"};
 const ic = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
 /* ====== DATA (genereres ind i HTML-filen) ====== */
@@ -1764,29 +1782,35 @@ function fixRes(k){
   }, 40);
 }
 /* ----- Lager ----- */
+/* Kompakt visning: prioritet som bogstav og status som symbol efter navnet (forklaring øverst) */
+const PRIO_L = {must:'O', rec:'A', nice:'E', basis:'B'};
+const ST_IC = {missing:['circle-x','Mangler'], partial:['circle-dashed','Mangler delvis'], expired:['triangle-alert','Udløbet'], soon:['clock','Udløber inden 6 mdr.'], nodate:['calendar-x','På lager, dato mangler'], ok:['circle-check','På lager']};
+const prioL = p => `<span class="pl p-${p}" title="${PRIO[p]}" aria-label="${PRIO[p]}">${PRIO_L[p] || '?'}</span>`;
+const stIc = (s, bare) => { const [n, t] = ST_IC[s.code] || ['info', s.label]; return `<span class="si s2-${s.code}" title="${esc(s.label || t)}" role="img" aria-label="${esc(s.label || t)}">${ic(n)}${s.code === 'partial' && !bare ? `<b>${esc(s.label.replace(/^Mangler /, '−'))}</b>` : ''}</span>`; };
+function itemLegend(){
+  return `<div class="legend small"><span class="lg-g">${['must','rec','nice','basis'].map(p => `<span>${prioL(p)}${PRIO[p].replace(' (har I)', '')}</span>`).join('')}</span><span class="lg-g">${['missing','partial','expired','soon','nodate','ok'].map(c => `<span>${stIc({code:c, label:ST_IC[c][1]}, true)}${ST_IC[c][1]}</span>`).join('')}</span></div>`;
+}
 function itemRow(it, opts={}){
   const st = ist(it.id), s = status(it), n = need(it);
   const unit = esc(it.unit || '');
   let qty;
   if (it.mode === 'meds') qty = `<a href="#" data-go="husstand">Se medicinliste</a>`;
   else if (it.mode === 'bool') qty = `<label class="chk"><input type="checkbox" data-act="toggleBool" data-id="${it.id}" ${(+st.have||0)>=1?'checked':''}> Har / gjort</label>`;
-  else qty = `<div class="step"><button data-act="dec" data-id="${it.id}" aria-label="Færre">${ic('minus')}</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}"><button data-act="inc" data-id="${it.id}" aria-label="Flere">${ic('plus')}</button></div><div class="muted small">behov ${fmtN(n)} ${unit}</div>`;
-  const exp = it.exp ? `<input type="date" value="${esc(st.exp||'')}" data-f="exp" data-id="${it.id}" title="Udløbsdato (tidligste på hylden)">` : '<span class="muted small">–</span>';
+  else qty = `<div class="qrow"><div class="step"><button data-act="dec" data-id="${it.id}" aria-label="Færre">${ic('minus')}</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}" aria-label="Antal på lager"><button data-act="inc" data-id="${it.id}" aria-label="Flere">${ic('plus')}</button></div><span class="need">af ${fmtN(n)} ${unit}</span></div>`;
+  const exp = it.exp ? `<input type="date" value="${esc(st.exp||'')}" data-f="exp" data-id="${it.id}" title="Udløbsdato (tidligste på hylden)" aria-label="Udløbsdato">` : '';
   const meta = [it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
-  const quick = it.mode === 'meds' ? '' : `<input type="checkbox" class="big" title="Købt / på lager" data-act="quick" data-id="${it.id}" ${isOK(s.code)?'checked':''}>`;
+  const quick = it.mode === 'meds' ? '' : `<input type="checkbox" class="big" title="Købt / på lager" aria-label="Købt / på lager" data-act="quick" data-id="${it.id}" ${isOK(s.code)?'checked':''}>`;
   return `<tr class="r-${s.code}" id="it-${it.id}">
     <td class="c-q">${quick}</td>
-    <td><div class="nm">${esc(it.name)} ${it.custom ? '<span class="muted small">(egen)</span>' : ''}</div><div class="muted small">${meta}</div>${it.note ? `<div class="note small">${esc(it.note)}</div>` : ''}
-      ${opts.review ? '' : `<input class="loc" placeholder="Placering, fx kasse 2 i kælderen" value="${esc(st.loc||'')}" data-f="loc" data-id="${it.id}">`}
+    <td class="c-v"><div class="nm">${esc(it.name)} ${prioL(it.prio)}${stIc(s)}${it.custom ? ' <span class="muted small">(egen)</span>' : ''}</div>${meta ? `<div class="meta">${meta}</div>` : ''}${it.note ? `<div class="inote" data-act="noteToggle" title="Vis hele noten">${esc(it.note)}</div>` : ''}
       ${it.custom && !opts.review ? `<button class="link small" data-act="delCustom" data-id="${it.id}">Slet egen vare</button>` : ''}</td>
-    <td>${badge(it.prio)}</td>
-    <td>${qty}</td>
-    <td>${exp}</td>
-    <td>${pill(s)}${opts.review ? `<label class="chk small"><input type="checkbox" data-act="revCheck" data-id="${it.id}" ${state.review.checked[it.id]?'checked':''}> Tjekket</label>` : ''}</td>
+    <td class="c-h">${qty}</td>
+    <td class="c-e">${exp}${opts.review ? '' : `<input class="loc" placeholder="Placering" value="${esc(st.loc||'')}" data-f="loc" data-id="${it.id}" aria-label="Placering" title="Placering, fx kasse 2 i kælderen">`}</td>
+    ${opts.review ? `<td class="c-r"><label class="chk small"><input type="checkbox" data-act="revCheck" data-id="${it.id}" ${state.review.checked[it.id]?'checked':''}> Tjekket</label></td>` : ''}
   </tr>`;
 }
 function itemTable(list, opts={}){
-  return `<table class="tbl items"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Prioritet</th><th>Har</th><th>Udløb</th><th>Status</th></tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
+  return `<table class="tbl items${opts.review ? ' rev' : ''}"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Har</th><th>Udløb og placering</th>${opts.review ? '<th>Tjekket</th>' : ''}</tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
 }
 VIEWS.lager = () => {
   let L = allItems();
@@ -1806,6 +1830,7 @@ VIEWS.lager = () => {
     <select data-ui="stat">${opt('alle',ui.stat,'Alle')}${opt('mangler',ui.stat,'Mangler')}${opt('udlob',ui.stat,'Udløbet / udløber snart')}${opt('ok',ui.stat,'På lager')}</select>
     <input type="search" placeholder="Søg vare" value="${esc(ui.q)}" data-ui="q">
   </div>
+  ${itemLegend()}
   ${groups.map(([k,t]) => card(t, itemTable(L.filter(i => i.cat === k)))).join('') || '<p>Ingen varer matcher filteret.</p>'}
   ${card('Tilføj egen vare', `<div class="form-row">
      <input id="cName" placeholder="Navn, fx Glutenfri knækbrød">
@@ -1979,7 +2004,7 @@ VIEWS.gennemgang = () => {
   } else {
     const L = allItems().filter(x => x.cat === k);
     const done = L.filter(x => R.checked[x.id]).length;
-    body = card(`${esc(t)} <span class="muted">(${done}/${L.length} tjekket)</span>`, `<p><button class="btn small" data-act="revAll" data-k="${k}">Markér alle i kategorien som tjekket</button></p>${itemTable(L, {review:true})}${k==='med' ? `<p><a href="#" data-go="husstand">Opdater medicinlisten</a></p>` : ''}${k==='basis' ? '<p class="muted small">Basisvarer købes ikke ind til beredskabet, men opskrifterne regner med dem. Krydderier mister smag efter 1–2 år.</p>' : ''}`);
+    body = card(`${esc(t)} <span class="muted">(${done}/${L.length} tjekket)</span>`, `${itemLegend()}<p><button class="btn small" data-act="revAll" data-k="${k}">Markér alle i kategorien som tjekket</button></p>${itemTable(L, {review:true})}${k==='med' ? `<p><a href="#" data-go="husstand">Opdater medicinlisten</a></p>` : ''}${k==='basis' ? '<p class="muted small">Basisvarer købes ikke ind til beredskabet, men opskrifterne regner med dem. Krydderier mister smag efter 1–2 år.</p>' : ''}`);
   }
   return `<h1>Halvårsgennemgang</h1>${bar(prog,'blue')}${nav}${body}${nav}`;
 };
@@ -2253,6 +2278,7 @@ const ACT = {
   qDone: () => { if (!Object.values(state.quarter.checks).some(Boolean) && !confirm('Intet er afkrydset. Registrér kvartalstjekket alligevel?')) return 'norender'; state.quarter.last = iso(today()); state.quarter.checks = {}; state.history.push({date:iso(today()), type:'Kvartalstjek'}); $('#modal').classList.remove('show'); },
   catApply: () => { if (!_pendingCatalog) return 'norender'; state.catalog = _pendingCatalog; _pendingCatalog = null; state.history.push({date: iso(today()), type: 'Varekatalog opdateret fra Google Sheet'}); $('#modal').classList.remove('show'); setTimeout(() => toast('Varekataloget er opdateret og synkes til alle enheder.'), 50); },
   catReset: () => { if (!confirm('Gå tilbage til standardkataloget? Beholdningen berøres ikke.')) return 'norender'; state.catalog = null; state.history.push({date: iso(today()), type: 'Varekatalog sat til standard'}); },
+  noteToggle: (d, el) => { el.classList.toggle('open'); return 'norender'; },
   mClose: () => { $('#modal').classList.remove('show'); return 'norender'; },
   addMed: () => { state.meds.push({id:uid(), name:'', person:'', perDay:1, stock:0, unit:'stk.', asNeeded:false, exp:''}); },
   delMed: d => delById('meds', d.id, m => m.name || 'medicinen'),
