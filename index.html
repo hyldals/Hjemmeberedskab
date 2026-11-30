@@ -653,7 +653,7 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-30 09.33';
+const APP_VERSION = '2026-11-30 14.52';
 const SOLO = false;
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
 const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
@@ -736,27 +736,30 @@ const BASE_ITEMS = [
  {id:'l07',cat:'lys',name:'Ladekabler til alle telefoner + USB-ladestik til bilen, opbevaret ved powerbanks',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag'},
  {id:'l05',cat:'lys',name:'Stearinlys og fyrfadslys',base:1,mode:'f',unit:'pakke af hver',prio:'nice',src:'Myndigheder (valgfrit)',note:'Kun på fast underlag, væk fra gardiner og tæpper, og aldrig uden opsyn.'},
  // KOMMUNIKATION
- {id:'c01',cat:'kom',name:'FM-radio med håndsving, solcelle eller batteri',base:1,mode:'f',unit:'stk.',prio:'must',src:'Myndigheder',rot:'kvartal',note:'DR sender myndighedernes beredskabsmeddelelser på radio, hvis andre systemer er nede. Gem DR P4 København (96,5 MHz) som forvalg. Bilradioen er backup.'},
+ {id:'c01',cat:'kom',name:'FM-radio med håndsving, solcelle eller batteri',base:1,mode:'f',unit:'stk.',prio:'must',src:'Myndigheder',rot:'kvartal',note:'DR sender myndighedernes beredskabsmeddelelser på P4 på FM-båndet. Gem DR P4 København (96,5 MHz) som forvalg, og tjek kanalen på kriseinformation.dk. Bilradioen er backup.'},
  {id:'c02',cat:'kom',name:'Printet nødhæfte med telefonnumre og aftaler (fra denne app)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder: vigtige numre på papir',note:'Brug knappen "Print nødhæfte". Læg ét eksemplar i beredskabskassen og ét på køleskabet.'},
- {id:'c03',cat:'kom',name:'S!RENEN slået til på alle telefoner (cell broadcast)',base:1,mode:'bool',unit:'',prio:'rec',src:'Politiet / S!RENEN',note:'Telefonen skal være tændt for at modtage advarslen. Tjek indstillingen for nødadvarsler på hver telefon.'},
+ {id:'c03',cat:'kom',name:'Telefonerne er tændte og opladte, så S!RENEN kan nå jer',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder',note:'S!RENEN sendes til alle telefoner i fareområdet. Man skal ikke tilmelde sig, og den kan kun undgås ved at slukke telefonen.'},
  {id:'c04',cat:'kom',name:'Ældre mobiltelefon med lang batteritid',base:1,mode:'f',unit:'stk.',prio:'nice',src:'Bolius'},
  // MEDICIN
- {id:'m01',cat:'med',name:'Fast medicin (se Husstand & medicin)',base:0,mode:'meds',unit:'',prio:'must',src:'Myndigheder: mindst 3 døgn',note:'Planen sigter efter 7 døgn. Status beregnes ud fra medicinlisten.'},
- {id:'m02',cat:'med',name:'Førstehjælpskasse: plastre, kompresser, elastikbind, gaze, sårrens og desinfektion',base:1,mode:'f',unit:'kasse',prio:'must',src:'Myndigheder',exp:1},
- {id:'m06',cat:'med',name:'Medicinske jodtabletter (fra apoteket)',base:0,mode:'iodine',unit:'personer dækket',prio:'must',src:'Myndigheder (evt., under 40 år)',exp:1,note:'Kun til personer under 40 år, gravide og ammende. Tages kun efter myndighedernes besked. Det er kun medicinske jodtabletter, der virker. Kosttilskud med jod gør ikke.'},
- {id:'m03',cat:'med',name:'Smertestillende (paracetamol og/eller ibuprofen)',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1},
+ {id:'m01',cat:'med',name:'Fast medicin (se Husstand & medicin)',base:0,mode:'meds',unit:'',prio:'must',src:'Myndigheder: 7 døgn for fast medicin',note:'Status beregnes ud fra medicinlisten. Skriv også dosering og hvad medicinen tages for.'},
+ {id:'m02',cat:'med',name:'Førstehjælpskasse: plastre, kompresser og forbindinger, sårrens og desinfektion',base:1,mode:'f',unit:'kasse',prio:'must',src:'Myndigheder',exp:1},
+ {id:'m06',cat:'med',name:'Medicinske jodtabletter (fra apoteket)',base:0,mode:'iodine',unit:'personer dækket',prio:'must',src:'Myndigheder: under 40 år, gravide og ammende',exp:1,note:'Kun til personer under 40 år, gravide og ammende. Tages kun efter myndighedernes besked. Det er kun medicinske jodtabletter, der virker. Kosttilskud med jod gør ikke.'},
+ {id:'m03',cat:'med',name:'Smertestillende (paracetamol og/eller ibuprofen)',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Myndigheder (førstehjælpskasse)',exp:1},
  {id:'m04',cat:'med',name:'Antihistamin',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1},
- {id:'m05',cat:'med',name:'Termometer (batteri eller analogt)',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Eget forslag'},
+ {id:'m05',cat:'med',name:'Termometer (batteri eller analogt)',base:1,mode:'f',unit:'stk.',prio:'rec',src:'Myndigheder (førstehjælpskasse)'},
  {id:'m07',cat:'med',name:'Væskeerstatning (pulver) mod diarré og opkast',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag',exp:1,note:'Dårlig hygiejne og vand øger risikoen for maveinfektion i en krise.'},
  {id:'m09',cat:'med',name:'Førstehjælpskursus for alle voksne, genopfrisket hvert 2. år',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag'},
+ {id:'m10',cat:'med',name:'Førstehjælpskasse i bilen',base:1,mode:'f',unit:'kasse',prio:'rec',src:'Myndigheder',exp:1},
  {id:'m08',cat:'med',name:'Ekstra briller, kontaktlinser og høreapparatbatterier (efter behov)',base:1,mode:'bool',unit:'',prio:'nice',src:'Eget forslag'},
  // HYGIEJNE
  {id:'h01',cat:'hyg',name:'Toiletpapir',base:12,mode:'pd',unit:'ruller',prio:'must',src:'Myndigheder'},
  {id:'h02',cat:'hyg',name:'Håndsprit, 500 ml',base:2,mode:'pd',unit:'flasker',prio:'must',src:'Myndigheder',exp:1,note:'Erstatter håndvask og sparer vand.'},
  {id:'h03',cat:'hyg',name:'Vådservietter',base:4,mode:'pd',unit:'pakker',prio:'must',src:'Myndigheder'},
- {id:'h04',cat:'hyg',name:'Bind og tamponer (efter behov)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder'},
- {id:'h05',cat:'hyg',name:'Nødtoilet: spand med låg, kraftige affaldssække (1 rulle ekstra) og kattegrus',base:1,mode:'f',unit:'sæt',prio:'rec',src:'Eget forslag',note:'Hvis vand og kloak svigter. Se Viden → Hygiejne og nødtoilet.'},
+ {id:'h04',cat:'hyg',name:'Bind, tamponer og bleer (efter behov)',base:1,mode:'bool',unit:'',prio:'must',src:'Myndigheder'},
+ {id:'h05',cat:'hyg',name:'Solide affaldsposer til afføring (nødtoilet), 1 rulle ekstra',base:1,mode:'f',unit:'rulle',prio:'must',src:'Myndigheder',note:'Posen spændes over toiletkummen eller en spand. Se Krise → Toilettet virker ikke.'},
  {id:'h06',cat:'hyg',name:'Engangshandsker',base:1,mode:'f',unit:'æske',prio:'rec',src:'Eget forslag',note:'Til nødtoilet, affald og førstehjælp.'},
+ {id:'h07',cat:'hyg',name:'Spand med låg og kattegrus til nødtoilettet',base:1,mode:'f',unit:'sæt',prio:'nice',src:'Eget forslag',note:'Dæmper lugt, hvis posen skal stå et stykke tid.'},
+ {id:'h08',cat:'hyg',name:'Ekstra tandbørster og tandpasta',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder'},
  // VARME
  {id:'v01',cat:'varme',name:'Tæpper, dyner, uldundertøj og huer',base:4,mode:'p',unit:'sæt (ét pr. person)',prio:'must',src:'Myndigheder',note:'Saml jer i ét rum, hvis kulden varer.'},
  {id:'v02',cat:'varme',name:'Sovepose (komfort ca. 0 °C)',base:4,mode:'p',unit:'stk.',prio:'rec',src:'Eget forslag',note:'I har sandsynligvis allerede udstyr fra bjergture.'},
@@ -765,10 +768,12 @@ const BASE_ITEMS = [
  {id:'b01',cat:'bet',name:'Kontanter i mønter og små sedler',base:250,mode:'cash',unit:'kr.',prio:'must',src:'Nationalbanken: pejlemærke 250 kr. pr. person',note:'Planen foreslår op mod ca. 2.000 kr. i alt (eget forslag). Små sedler gør det let for butikken at give tilbage.'},
  {id:'b02',cat:'bet',name:'Fysiske betalingskort af forskellige mærker (fx Dankort + Visa/Mastercard)',base:2,mode:'f',unit:'kort',prio:'must',src:'Nationalbanken',note:'Husk PIN-koderne: offline-betaling kan kræve PIN. Alle fysiske Dankort (også Visa/Dankort og Mastercard/Dankort) og de fleste Mastercard kan ofte bruges offline. Spørg banken, om jeres Visa- eller Mastercard kan. Er kortet et Visa/Dankort, så hav også et separat Visa- eller Mastercard (Nationalbanken).'},
  {id:'b03',cat:'bet',name:'MobilePay eller mobilbank installeret',base:1,mode:'bool',unit:'',prio:'must',src:'Nationalbanken'},
+ {id:'b04',cat:'bet',name:'Lavere beløbsgrænse for overførsler i netbanken',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder (digital sikkerhed)',note:'Gør det sværere for svindlere at få jer til at overføre store beløb.'},
  // DOKUMENTER
  {id:'d02',cat:'dok',name:'Kopi af pas/kørekort, sundhedskort, forsikringspolicer og receptliste',base:1,mode:'bool',unit:'',prio:'rec',src:'Eget forslag',note:'På papir i en lynlåspose eller på en krypteret USB-nøgle i beredskabskassen.'},
  {id:'d03',cat:'dok',name:'Familieaftale: mødested og hvem ringer til hvem (udfyldt i appen)',base:1,mode:'bool',unit:'',prio:'must',src:'Eget forslag'},
- {id:'d04',cat:'dok',name:'Aftale med en eller to naboer om at hjælpe hinanden',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder: hjælp familie, naboer og venner'},
+ {id:'d04',cat:'dok',name:'Aftale med en eller to naboer om at hjælpe hinanden',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder: aftal med familie, venner og naboer, hvordan I hjælper hinanden'},
+ {id:'d05',cat:'dok',name:'Dækningssted ved luftalarm aftalt og skrevet under Hus & varme',base:1,mode:'bool',unit:'',prio:'rec',src:'Myndigheder: midt i bygningen, bag to vægge, væk fra vinduer'},
  // BRÆNDEOVN
  {id:'br01',cat:'braende',name:'Tørt brænde (højst 18 % fugt), indendørs eller under tag',base:60,mode:'d',unit:'kg',prio:'must',src:'Eget forslag (mængde er et groft estimat)',note:'Uden strøm stopper husets varmekilde sandsynligvis, og så er ovnen jeres eneste varme. Mit estimat: ca. 20 kg pr. døgn ved fyring i ét rum hele dagen (15–30 kg). En brændesæk på 40 L vejer ca. 12–15 kg. Mål jeres eget forbrug en kold weekend, og ret tallet.'},
  {id:'br02',cat:'braende',name:'Optændingsblokke og pindebrænde',base:1,mode:'f',unit:'pakke',prio:'rec',src:'Eget forslag'},
@@ -866,7 +871,7 @@ const SCEN = {
   'Tap vandet i rørene op i rene flasker og dunke til drikke og mad, hvis der stadig kommer lidt (Bolius).',
   'Sluk for varmtvandsbeholderen. Vandet i den kan tappes til toiletskyl og gulvvask, ikke til drikke (Bolius).',
   'Skyl kun ud, når det er nødvendigt. Brug det lille skyl, eller hæld en spand regnvand i kummen.',
-  'Svigter kloakken også: brug nødtoilettet (dobbelt pose + kattegrus). Se Viden → Hygiejne.',
+  'Svigter kloakken også: brug nødtoilettet. Vælg også "Toilettet virker ikke".',
   'Brug håndsprit i stedet for håndvask, og engangsservice i stedet for opvask.',
   'Når vandet kommer tilbage: gå huset igennem og luk vandhaner, der stod åbne. Lad vandet løbe, hvis det er brunt af rust, og tænd for varmtvandsbeholderen igen (Bolius).']},
  varme:{t:'Varmen er væk (kulde)',items:[
@@ -884,14 +889,23 @@ const SCEN = {
   'Start aldrig bilen i garage eller lukket carport for at varme jer eller lade op (eget råd).',
   'Aftal en grænse for at forlade huset, fx under 12 °C inde i mere end et døgn, eller hvis nogen bliver syg. Tag så hen til familie eller til et varmested, kommunen anviser (eget råd; 12 °C er et eksempel).',
   'Frost i rørene: falder temperaturen mod frysepunktet i rum med vandrør, så overvej at lukke hovedhanen og tømme installationen ved at åbne alle haner og skylle toiletterne ud. Tø aldrig rør op med varmepistol (TEKNIQ, Bolius).']},
- sirene:{t:'Sirenen lyder / S!RENEN på telefonen',items:[
-  'Gå indenfor eller bliv indenfor.',
-  'Søg information hos DR eller TV 2: FM-radio (DR P4 København 96,5 MHz), tv, dr.dk, tv2.dk eller tekst-tv side 150.',
-  'Læs advarslen fra S!RENEN på telefonen: STOP. LÆS. REAGÉR. Følg anvisningerne præcist.',
+ sirene:{t:'Sirenen lyder: søg indenfor / S!RENEN på telefonen',items:[
+  'Signalet "Søg indenfor": tonen stiger hurtigt og falder langsomt, fire gange, 45 sekunder i alt. Gå indenfor, eller bliv indenfor (myndighederne).',
+  'Hurtigt faldende toner på ca. ét sekund hver er luftalarm: søg straks dækning. Vælg "Luftalarm".',
+  'Søg information hos DR, TV 2 eller TV 2-regionerne: FM-radio (DR P4 København 96,5 MHz), tv, dr.dk, tv2.dk eller tekst-tv side 150.',
+  'Læs advarslen fra S!RENEN på telefonen. Den fortæller, hvad der sker, hvor det sker, og hvad I skal gøre. Følg anvisningerne (myndighederne).',
   'Sørg for, at alle i huset og naboerne har forstået signalet.',
   'Ved røg eller udslip: luk døre og vinduer, og sluk ventilation og emhætte (eget råd, bygger på de tidligere officielle anvisninger).',
   'Ring kun 112, hvis der er akut fare for liv.',
-  'Faren er forbi: én lang tone i 45 sekunder. Først da går I ud igen.']},
+  'Afvarsling: én lang tone i 45 sekunder. Først da går I ud igen.']},
+ luft:{t:'Luftalarm: søg straks dækning',items:[
+  'Søg straks dækning: midt i huset, bag så mange vægge som muligt, gerne to. Væk fra vinduer, glas og døre (myndighederne).',
+  'Er nogen udenfor: kom ind, hvis det kan nås på få minutter. Ellers væk fra biler, brændbart materiale og vinduer, dækning bag en solid mur eller i en grøft, læg dig ned, og beskyt hovedet (myndighederne).',
+  'Tjek, at alle i husstanden er i dækning. Hent kun husdyr, hvis det kan ske med det samme (eget råd).',
+  'Følg med via S!RENEN på telefonen, FM-radio (DR P4 København 96,5 MHz) eller tv (myndighederne).',
+  'Bliv i dækning til afvarsling: én lang tone i 45 sekunder, S!RENEN skriver "Myndighederne afvarsler luftalarm", eller en beredskabsmeddelelse på DR og TV 2 (myndighederne).',
+  'Meld jer i sikkerhed til familien med en kort tekstbesked. Undgå opkald, video og billeder, så nettet ikke belastes (myndighederne).',
+  'Ring kun 112 ved akut fare for liv.']},
  atom:{t:'Atomulykke / radioaktivt udslip',items:[
   'Det vigtigste råd er at gå indenfor og blive der (myndighederne).',
   'Luk døre og vinduer, og sluk ventilation (eget råd).',
@@ -902,9 +916,17 @@ const SCEN = {
  betal:{t:'Internet, mobil eller betaling er nede',items:[
   'Brug fysiske kort. Alle fysiske Dankort og de fleste Mastercard kan ofte bruges offline. Det kan kræve PIN (Nationalbanken).',
   'Brug kontanter i små sedler og mønter.',
-  'Mobilnettet kan være overbelastet: send sms frem for at ringe, og hold opkald korte.',
+  'Mobilnettet kan være overbelastet: meld jer i sikkerhed med en tekstbesked (sms, Signal, WhatsApp). Undgå videoopkald, billeder og video (myndighederne).',
   'Følg nyheder på FM-radio.',
-  'Del kun information fra troværdige kilder, så rygter ikke spredes (myndighederne).']},
+  'Stop op, tænk efter, og tjek kilden, før I deler noget. Brug DR, TV 2 og TV 2-regionerne som kilder (myndighederne).',
+  'Banker, politi og myndigheder beder aldrig om at overføre penge eller oplyse MitID- og kortoplysninger. Læg på, og ring selv til det officielle nummer (myndighederne).']},
+ toilet:{t:'Toilettet virker ikke',items:[
+  'Spænd en solid affaldspose, fx en restaffaldspose, ud over toiletkummen eller en spand (myndighederne).',
+  'Læg evt. toiletpapir eller et hygiejnebind i posen, så det suger væske (myndighederne).',
+  'Brug posen til afføring. I kan tisse i toilettet uden at trække ud, men kom ikke toiletpapir i (myndighederne).',
+  'Luk posen forsvarligt, og smid den ud som restaffald (myndighederne). En håndfuld kattegrus i posen dæmper lugten (eget råd).',
+  'Vask hænder med sæbe, hvis I kan, ellers håndsprit (myndighederne). Brug engangshandsker, når posen skiftes (eget råd).',
+  'Følg eventuelle anvisninger fra kommunen eller forsyningsselskabet (myndighederne).']},
  flom:{t:'Skybrud, storm eller vand i kælderen',items:[
   'Følg varsler på radio og fra kommunen.',
   'Løft beredskabskasser, papirer og elapparater op fra kældergulvet nu (eget råd).',
@@ -924,8 +946,8 @@ const SCEN = {
 const ROTATION = [
  ['Hver gang I tager noget fra lageret','1 min','Den brugte vare','Skriv den på indkøbslisten med det samme (markér "mangler" i appen). Nye varer bagerst, ældste forrest.'],
  ['Kvartalsvis: ultimo marts, juni, september, december','15 min','UHT-mælk, powerbanks, radio, lygter','Brug mælken i hverdagen og køb ny. Oplad powerbanks til 100 %. Tænd radio og lygter.'],
- ['Halvårligt: sidste søndag i marts og oktober','1–1½ time','Alt med under 6 mdr. til dato, vanddunken, fast medicin, basisvarer','Kør "Halvårsgennemgang" i appen. Varer med under 6 mdr. flyttes til hverdagskøkkenet og købes nye.'],
- ['Årligt: oktober, før vinteren','2 timer','Fuld gennemgang inkl. udstyr','Som halvårligt, plus: test PrimeTech (O-ring og tænder), førstehjælpskasse, jodtabletter, skorsten fejet, røgalarmer, telefonliste og familieaftale. Spørg husstanden, om menuen stadig passer.']
+ ['Halvårligt: sidste søndag i marts og oktober','1–1½ time','Alt med under 6 mdr. til dato, vanddunken, fast medicin, basisvarer','Kør "Halvårsgennemgang" i appen. Varer med under 6 mdr. flyttes til hverdagskøkkenet og købes nye. Tjek kriseinformation.dk for nye anbefalinger.'],
+ ['Årligt: oktober, før vinteren','2 timer','Fuld gennemgang inkl. udstyr','Som halvårligt, plus: test PrimeTech (O-ring og tænder), førstehjælpskasser (også i bilen), jodtabletter, skorsten fejet, røgalarmer, telefonliste og familieaftale. Spørg husstanden, om menuen stadig passer.']
 ];
 
 /* ====== VIDEN: samlet opslagsværk. Kilde i parentes; (eget råd) og (estimat) er markeret. ====== */
@@ -935,22 +957,34 @@ const VIDEN = [
 <tr><td><b>1-1-2</b></td><td>Kun ved akut fare for liv, brand eller alvorlig ulykke. Ikke-akutte opkald kan blokere linjerne. Er 112 nede, oplyser myndighederne alternative numre (myndighederne).</td></tr>
 <tr><td><b>114</b></td><td>Politiet, når det ikke haster.</td></tr>
 <tr><td><b>1813</b></td><td>Akuttelefonen i Region Hovedstaden ved akut sygdom og skade, der ikke er livstruende.</td></tr>
-<tr><td><b>82 12 12 12</b></td><td>Giftlinjen, døgnåben. Også ved mistanke om kulilteforgiftning.</td></tr></table>
+<tr><td><b>82 12 12 12</b></td><td>Giftlinjen, døgnåben. Også ved mistanke om kulilteforgiftning.</td></tr>
+<tr><td><b>33 37 00 37</b></td><td>Cyberhotline for digital sikkerhed, fx ved svindel eller hackede konti (myndighederne).</td></tr></table>
+<p>Meld jer i sikkerhed med en tekstbesked (sms, Signal, WhatsApp). Undgå videoopkald, billeder og video, så telefonnettet ikke belastes (myndighederne).</p>
 <p>Jeres egne kontakter står under <a href="#" data-go="kontakter">Kontakter & plan</a>.</p>`},
  {id:'sirene',t:'Sirener og S!RENEN',h:`
 <ul>
-<li><b>Signal 1, gå ind:</b> tonen stiger hurtigt og falder langsomt i 45 sekunder. Gå ind, og søg information hos DR eller TV 2 (borger.dk).</li>
-<li><b>Signal 2, faren er forbi:</b> én lang, ensartet tone i 45 sekunder.</li>
-<li><b>S!RENEN</b> sender advarsler med lyd og tekst direkte til telefoner i området. Rådet er: STOP. LÆS. REAGÉR. Telefonen skal være tændt, men kræver ikke internet (borger.dk, Ingeniøren).</li>
-<li>Når politiet varsler, udsender de også en beredskabsmeddelelse via DR og TV 2. Den står også på tekst-tv side 150 (myndighederne).</li>
+<li><b>Signal 1, søg indenfor:</b> tonen stiger hurtigt og falder langsomt. Den gentages fire gange og varer 45 sekunder i alt. Gå ind, og søg information hos DR, TV 2 eller TV 2-regionerne (myndighederne).</li>
+<li><b>Signal 2, luftalarm:</b> hurtigt faldende toner på ca. ét sekund hver i 45 sekunder. Signalet gentages. Søg straks dækning (myndighederne). Se Luftalarm.</li>
+<li><b>Signal 3, afvarsling:</b> én lang tone i 45 sekunder. Den akutte fare er overstået (myndighederne).</li>
+<li><b>S!RENEN</b> sendes til alle telefoner i det område, politiet udpeger. Man skal ikke tilmelde sig, og den kan kun undgås ved at slukke telefonen. Beskeden fortæller, hvad der sker, hvor det sker, og hvad I skal gøre (myndighederne).</li>
+<li>Når der varsles, udsendes der altid en beredskabsmeddelelse på DR, TV 2 og TV 2-regionerne. Den gentages med jævne mellemrum (myndighederne).</li>
 <li>Sirenerne testes med lyd den første onsdag i maj kl. 12.</li>
+</ul>`},
+ {id:'luft',t:'Luftalarm',h:`
+<p>Der varsles fx med luftalarm ved en farlig drone. En luftalarm betyder ikke, at nogen kommer til skade, men risikoen er der. Søg dækning hurtigst muligt (myndighederne).</p>
+<ul>
+<li><b>Sådan lyder den:</b> hurtigt faldende toner fra sirenerne. På telefonen står der: "Myndighederne advarer: Luftalarm. Søg straks dækning."</li>
+<li><b>Indenfor:</b> gå mod midten af bygningen, bag så mange vægge som muligt, gerne to. Væk fra vinduer, glas og døre.</li>
+<li><b>Udenfor:</b> kom indenfor, hvis det kan nås på få minutter. Ellers væk fra biler, brændbart materiale og vinduer. Søg dækning bag en solid mur eller i en grøft. Læg dig ned, og beskyt hovedet.</li>
+<li><b>Afvarsling:</b> bliv i dækning, til der afvarsles. På telefonen står der: "Myndighederne afvarsler luftalarm. Du kan nu forlade dit tilflugtssted." Sirenerne giver én lang tone, og DR og TV 2 sender en beredskabsmeddelelse.</li>
+<li>I et parcelhus er et rum i kælderen uden vinduer eller en gang midt i huset typisk det bedste sted. Aftal stedet nu, og skriv det under <a href="#" data-go="hus">Hus & varme</a> (eget råd).</li>
 </ul>`},
  {id:'radio',t:'Radio og information',h:`
 <ul>
 <li>Er andre systemer nede, sender DR myndighedernes beredskabsmeddelelser på radio. Brug en FM-radio på batteri, håndsving eller solcelle, eller bilradioen (myndighederne).</li>
-<li><b>DR P4 København: FM 96,5 MHz</b> (offentlige frekvenslister). Find den på jeres egen radio nu, og gem den som forvalg. Modtagelsen kan variere.</li>
+<li><b>DR P4 København: FM 96,5 MHz</b> (offentlige frekvenslister). DR sender beredskabsmeddelelser på P4 på FM-båndet. Find jeres P4-kanal på kriseinformation.dk, gem den som forvalg, og tjek modtagelsen nu (myndighederne).</li>
 <li>Mobilnet og internet kan være forstyrret eller nede ved store og lange udfald (myndighederne).</li>
-<li>Del kun bekræftet information fra troværdige kilder, så rygter ikke spredes (myndighederne).</li>
+<li>Del kun bekræftet information fra troværdige kilder, så rygter ikke spredes. Se Mis- og desinformation (myndighederne).</li>
 <li>Lyt til nyheder på faste tidspunkter, fx morgen, middag og aften, og sluk ellers for at spare batteri og nerver (eget råd).</li>
 </ul>`},
  {id:'strom',t:'Strømsvigt',h:`
@@ -1011,11 +1045,17 @@ const VIDEN = [
 <li>Bulede, rustne eller svulmende dåser kasseres (eget råd).</li>
 </ul>`},
  {id:'hyg',t:'Hygiejne og nødtoilet',h:`
+<ol>
+<li>Spænd en solid affaldspose, fx en restaffaldspose, ud over toiletkummen eller en spand.</li>
+<li>Læg evt. toiletpapir eller et hygiejnebind i posen, så det suger væske.</li>
+<li>Brug posen til afføring. I kan tisse i toilettet uden at trække ud, men kom ikke toiletpapir i.</li>
+<li>Luk posen forsvarligt, og smid den ud som restaffald.</li>
+<li>Vask hænder med sæbe, hvis I kan, ellers håndsprit (myndighederne).</li>
+</ol>
 <ul>
-<li>Nødtoilet: træk to kraftige affaldssække over toiletkummen eller en spand. Kom kattegrus eller avispapir i efter hver brug. Bind sækken med dobbeltknude, læg den i en ekstra sæk, og stil den udenfor i en lukket beholder (DSB Norge, 72h.gov.cz).</li>
-<li>Tis og afføring holdes gerne adskilt: tis fylder mest og kan med begrænset skyl ofte stadig gå i toilettet, hvis kloakken virker (eget råd).</li>
-<li>Håndsprit efter toiletbesøg og før mad. Engangshandsker ved tømning af nødtoilet (eget råd).</li>
-<li>Hæld ikke vand i afløbet under et strømsvigt (Bolius).</li>
+<li>En håndfuld kattegrus i posen dæmper lugten. Brug engangshandsker, når posen skiftes (eget råd).</li>
+<li>Hav ekstra toiletpapir, håndsprit, vådservietter, bind, tamponer, bleer efter behov, tandbørster og tandpasta (myndighederne).</li>
+<li>Hæld ikke vand i afløbet under et strømsvigt (Bolius). Følg anvisninger fra kommunen eller forsyningsselskabet (myndighederne).</li>
 </ul>`},
  {id:'atom',t:'Atomulykke og jodtabletter',h:`
 <ul>
@@ -1031,6 +1071,22 @@ const VIDEN = [
 <li>Alle fysiske Dankort (også Visa/Dankort og Mastercard/Dankort) og de fleste Mastercard kan ofte bruges offline. Spørg banken, om jeres Visa- eller Mastercard kan. Har I et samlet Visa/Dankort, så hav også et separat Visa- eller Mastercard (Nationalbanken).</li>
 <li>Hav et mindre beløb i mønter og små sedler. Pejlemærket er 250 kr. pr. person (Nationalbanken). Planen foreslår op mod 2.000 kr. for jer fire (eget forslag).</li>
 <li>Hav en mobilbetaling, der laver kontooverførsler, fx MobilePay (Nationalbanken).</li>
+</ul>`},
+ {id:'desinfo',t:'Mis- og desinformation',h:`
+<p>Under kriser spredes rygter og falske historier, også fra fremmede magter, der vil skabe splittelse. Hold jer orienteret via DR, TV 2 og TV 2-regionerne (myndighederne).</p>
+<ol>
+<li><b>Stop op:</b> appellerer historien med vilje til vrede eller frygt? Kan den have en skjult hensigt?</li>
+<li><b>Tænk efter:</b> kan I stå inde for indholdet? Hvem har gavn af, at I deler det?</li>
+<li><b>Tjek kilden:</b> hvem er afsender? Findes historien også i nyhedsmedier og ikke kun på sociale medier?</li>
+</ol>`},
+ {id:'digital',t:'Digital sikkerhed og svindel',h:`
+<ul>
+<li>Banker, politi og myndigheder beder aldrig om at overføre penge til en anden konto eller oplyse MitID- eller kortoplysninger. Afbryd, og ring selv til det officielle nummer (myndighederne).</li>
+<li>Klik ikke på links i mails, sms'er og beskeder. Søg selv siden frem (myndighederne).</li>
+<li>Læs altid, hvad I godkender med MitID. Sæt en lavere beløbsgrænse for overførsler i banken. Brug to-trins-login og stærke, unikke kodeord. Gør profiler på sociale medier private (myndighederne).</li>
+<li>Opret en kreditadvarsel på borger.dk, hvis jeres oplysninger kan være misbrugt (myndighederne).</li>
+<li>Hav sikkerhedskopier af de vigtigste oplysninger (myndighederne). Appens daglige offline-kopi på Mac'en og det printede nødhæfte er jeres (eget råd).</li>
+<li>Cyberhotline for digital sikkerhed: <b>33 37 00 37</b>. Mere på sikkerdigital.dk.</li>
 </ul>`},
  {id:'dyr',t:'Husdyr',h:`
 <ul>
@@ -1054,12 +1110,13 @@ const VIDEN = [
 <li><b>Forbrænding:</b> flyt straks personen fra varmekilden, og køl med koldt vand i mindst 20 minutter. Dæk derefter med en løs, steril forbinding eller husholdningsfilm (Det Europæiske Genoplivningsråd, Falck). Læg aldrig is på (sundhed.dk). Brug vanddunkene, ikke drikkevandet.</li>
 <li><b>Blødning:</b> stands synlige blødninger med tryk direkte på såret (sundhed.dk).</li>
 <li><b>Chok:</b> læg en vågen person fladt på ryggen med benene højt, dæk til mod afkøling, og giv ikke noget at drikke (sundhed.dk).</li>
+<li>Førstehjælpskassen: plastre, smertestillende i håndkøb, kompresser og forbindinger, termometer og midler til sårrens og desinfektion. Hav også en i bilen (myndighederne).</li>
 <li>Et førstehjælpskursus for alle voksne er det mest værdifulde, I kan "købe" til beredskabet (eget råd).</li>
 </ul>`},
  {id:'evak',t:'Evakueringstaske (pr. person)',h:`
 <p>Eget forslag. Lille rygsæk, der står klar ved beredskabskassen:</p>
 <ul class="cols">
-<li>Fast medicin til 3 døgn + receptliste</li><li>Telefonoplader og powerbank</li><li>Pandelampe og ekstra batterier</li>
+<li>Fast medicin til 7 døgn + medicinliste med dosering</li><li>Telefonoplader og powerbank</li><li>Pandelampe og ekstra batterier</li>
 <li>Kontanter og betalingskort</li><li>Kopi af pas/kørekort og sundhedskort</li><li>1 L vand og 2–3 müslibarer</li>
 <li>Skiftetøj, uldtrøje, hue og regnjakke</li><li>Tandbørste, lille håndsprit, toiletpapir</li><li>Papirkopi af nødhæftet</li>
 <li>Ekstra nøgler til hus og bil</li><li>Briller/linser</li><li>Notesblok og blyant</li></ul>`},
@@ -1068,24 +1125,27 @@ const VIDEN = [
 <li>Lav en fast dagsrytme: måltider, nyheder, opgaver og hvile på faste tidspunkter (eget råd).</li>
 <li>Del opgaverne: én har vand og mad, én har lys og strøm, én har varme, én holder kontakt med naboer og familie (eget råd).</li>
 <li>Tjek op på naboer, især ældre og enlige. Det er myndighedernes udtrykkelige ønske, at vi hjælper hinanden.</li>
+<li>Har I overskud før en krise: hjælp naboer med indkøb til deres beredskab, foreslå en beredskabsplan i grundejerforeningen, eller meld jer som frivillige (myndighederne).</li>
 <li>Skriv dagbog i appen: hvad der er brugt, hvad I har hørt i radioen, og hvem I har talt med.</li>
 </ul>`},
  {id:'varighed',t:'3 døgn eller 7?',h:`
 <ul>
-<li>Danske myndigheder anbefaler 3 døgn. Rådene og myndighedernes beredskabsberegner ligger nu hos Styrelsen for Samfundssikkerhed (borger.dk, samsik.dk).</li>
+<li>Danske myndigheder anbefaler 3 døgn, men 7 døgn for medicin, man tager fast (Forberedt på kriser, nov. 2026). Rådene og beredskabsberegneren ligger på kriseinformation.dk.</li>
 <li>Norge hævede i 2024 anbefalingen fra 3 dage til én uge (Statsforvalteren). Min vurdering (spekulativt): Danmark kan følge efter.</li>
 <li>Appen kan regne mængderne om under <a href="#" data-go="husstand">Husstand & medicin</a>. Ved 7 døgn gentages menuen, og vandet bliver den tunge post: 84 L drikkevand til fire personer.</li>
 </ul>`}
 ];
 
 const SOURCES = [
- ['Forberedt på kriser – Styrelsen for Samfundssikkerhed','https://samsik.dk/forberedt/'],
- ['Faktaark om sirenevarsling (tekst-tv side 150) – Beredskabsstyrelsen','https://www.brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/krisekommunikation/2023/varslingstest-2023/-faktaark---sirenevarsling-.pdf'],
- ['Forberedt på kriser (pjece) – Beredskabsstyrelsen (nu Styrelsen for Samfundssikkerhed)','https://brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/forberedt/oversaettelser/-forberedt-pa-kriser_da-.pdf'],
- ['Tjekliste – Forberedt på kriser (Beredskabsstyrelsen, nu Styrelsen for Samfundssikkerhed)','https://brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/forberedt/-tjekliste-.pdf'],
+ ['Kriseinformation.dk – myndighedernes samlede råd (Styrelsen for Samfundssikkerhed)','https://kriseinformation.dk/'],
+ ['Forberedt på kriser, pjece nov. 2026 – Styrelsen for Samfundssikkerhed','https://kriseinformation.dk/media/o0qm0eoz/forberedt_paa_kriser_26_digital_enkeltsider_wcag21.pdf'],
+ ['Opbyg dit hjemmeberedskab og beredskabsberegner – kriseinformation.dk','https://kriseinformation.dk/hvad-kan-du-goere-inden-en-krise/opbyg-dit-hjemmeberedskab/'],
+ ['Varsling i Danmark: sirener, luftalarm og S!RENEN – kriseinformation.dk','https://kriseinformation.dk/hvad-goer-myndighederne/varsling-i-danmark/'],
+ ['Faktaark om sirenevarsling (tekst-tv side 150), 2023 – Beredskabsstyrelsen','https://www.brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/krisekommunikation/2023/varslingstest-2023/-faktaark---sirenevarsling-.pdf'],
  ['Forberedt på kriser – borger.dk','https://www.borger.dk/politi-retsvaesen-forsvar/Forsvar-og-beredskab/forberedt-paa-kriser'],
  ['Varsling ved ulykker og katastrofer – borger.dk','https://www.borger.dk/politi-retsvaesen-forsvar/Forsvar-og-beredskab/Varsling-ved-ulykker-og-katastrofer'],
  ['Styrelsen for Samfundssikkerhed','https://www.samsik.dk'],
+ ['Digital sikkerhed og Cyberhotline – sikkerdigital.dk','https://sikkerdigital.dk/'],
  ['Anbefalinger til borgere om betaling – Nationalbanken','https://www.nationalbanken.dk/da/vores-arbejde/sikre-og-effektive-betalinger/robuste-betalinger/beredskabsanbefalinger-til-borgere'],
  ['Sådan klarer du dig gennem strømsvigt – Bolius','https://www.bolius.dk/saadan-klarer-du-dig-gennem-stroemsvigt-99583'],
  ['Sådan klarer du dig, hvis vandforsyningen svigter – Bolius','https://www.bolius.dk/saadan-klarer-du-dig-hvis-vandforsyningen-svigter-99584'],
@@ -1469,7 +1529,7 @@ function defaultState(){
     v:1, savedAt:null,
     settings:{persons:4, days:3, under40:2, pregnant:0, medDays:7, noMeds:false, hasStove:true, hasPets:true, house:true, petFoodDays:14},
     items:{}, custom:[], meds:[], pets:[],
-    house:{hovedhane:'', eltavle:'', varmtvand:'', hoejvand:'', kasser:'', gas:'', braende:'', varmekilde:'', andet:''},
+    house:{daekning:'', hovedhane:'', eltavle:'', varmtvand:'', hoejvand:'', kasser:'', gas:'', braende:'', varmekilde:'', andet:''},
     contacts:[
       {id:'k112',n:'Alarm (akut fare for liv)',r:'Myndighed',p:'112',x:''},
       {id:'k114',n:'Politiet, ikke akut',r:'Myndighed',p:'114',x:''},
@@ -1623,13 +1683,14 @@ function need(it){
 }
 const ist = id => state.items[id] || {have: (ITEM[id] && ITEM[id].prio === 'basis') ? 1 : 0, exp:'', loc:''};
 const istW = id => state.items[id] || (state.items[id] = Object.assign({}, ist(id)));
+const MED_MIN = 7; /* myndighedernes anbefaling for fast medicin (Forberedt på kriser, nov. 2026) */
 function medOne(m){
   const s = S(), t = today(), e = pd(m.exp);
   const days = m.perDay > 0 ? m.stock / m.perDay : Infinity;
   if (e && e < t) return {code:'expired', label:'Udløbet', days};
   if (m.asNeeded) return (+m.stock || 0) > 0 ? (e && (e - t)/DAY < 183 ? {code:'soon', label:'Efter behov · udløber snart', days} : {code:'ok', label:'Efter behov · på lager', days}) : {code:'missing', label:'Efter behov · tom', days};
   if (!(m.perDay > 0)) return {code:'missing', label:'Udfyld dosis pr. døgn eller vælg Efter behov', days:0};
-  if (days < 3) return {code:'missing', label:`${fmtN(Math.floor(days))} døgn (under 3)`, days};
+  if (days < MED_MIN) return {code:'missing', label:`${fmtN(Math.floor(days))} døgn (under ${MED_MIN})`, days};
   if (days < s.medDays) return {code:'soon', label:`${fmtN(Math.floor(days))} døgn (mål ${s.medDays})`, days};
   if (e && (e - t)/DAY < 183) return {code:'soon', label:`${fmtN(Math.floor(days))} døgn · udløber snart`, days};
   return {code:'ok', label:`${fmtN(Math.floor(days))} døgn`, days};
@@ -1949,10 +2010,19 @@ function crisisTop(){
     <span>${ic('phone')}${tel('112','<b>112</b>')} akut fare for liv</span><span>${tel('1813','<b>1813</b>')} akut sygdom</span><span>${tel('114','<b>114</b>')} politi</span><span>${tel('82121212','<b>82 12 12 12</b>')} Giftlinjen</span><span>${ic('radio')}Radio: <b>DR P4 · FM 96,5</b></span>
     <span class="ctop-btns"><button class="btn small" data-act="toggleDark">${ic(dark ? 'sun' : 'moon')} ${dark ? 'Dagtilstand' : 'Nattilstand'}</button><button class="btn small" data-act="printBook">${ic('printer')} Print nødhæfte</button></span></div>`;
 }
+function luftCard(open){
+  const h = state.house;
+  const sted = h.daekning ? ` Vores dækningssted: <b>${esc(h.daekning)}</b>.` : ` <span class="small">Aftal jeres dækningssted under <a href="#" data-go="hus">Hus & varme</a>.</span>`;
+  return `<details class="card warnbox" ${open ? 'open' : ''}><summary><h3 style="display:inline">Luftalarm: søg straks dækning</h3></summary>
+    <p><b>Signal:</b> hurtigt faldende toner på ca. ét sekund hver i 45 sekunder, gentaget. På telefonen: "Myndighederne advarer: Luftalarm. Søg straks dækning."</p>
+    <p><b>Indenfor:</b> gå mod midten af huset, bag så mange vægge som muligt, gerne to. Væk fra vinduer, glas og døre.${sted}</p>
+    <p><b>Udenfor:</b> kom ind, hvis det kan nås på få minutter. Ellers væk fra biler, brændbart materiale og vinduer. Dækning bag en solid mur eller i en grøft. Læg dig ned, og beskyt hovedet.</p>
+    <p><b>Bliv i dækning til afvarsling:</b> én lang tone i 45 sekunder, eller på telefonen: "Myndighederne afvarsler luftalarm. Du kan nu forlade dit tilflugtssted."</p></details>`;
+}
 function whereBox(){
   const h = state.house, p = state.plan;
   const row = (l, v) => v ? `<tr><td>${l}</td><td><b>${esc(v)}</b></td></tr>` : '';
-  const rows = row('Hovedvandhane', h.hovedhane) + row('Eltavle / HPFI', h.eltavle) + row('Varmtvandsbeholder', h.varmtvand) + row('Højvandslukke', h.hoejvand) + row('Beredskabskasser', h.kasser) + row('Gas og PrimeTech', h.gas) + row('Brænde', h.braende) + row('Mødested 1', p.meet1) + row('Mødested 2', p.meet2) + row('Kontakt uden for området', p.outside) + row('Roller', p.roles);
+  const rows = row('Dækningssted (luftalarm)', h.daekning) + row('Hovedvandhane', h.hovedhane) + row('Eltavle / HPFI', h.eltavle) + row('Varmtvandsbeholder', h.varmtvand) + row('Højvandslukke', h.hoejvand) + row('Beredskabskasser', h.kasser) + row('Gas og PrimeTech', h.gas) + row('Brænde', h.braende) + row('Mødested 1', p.meet1) + row('Mødested 2', p.meet2) + row('Kontakt uden for området', p.outside) + row('Roller', p.roles);
   const own = ownContacts().slice(0, 10).map(c => `<tr><td>${esc(c.n || c.r)}${c.n && c.r ? ` <span class="muted small">${esc(c.r)}</span>` : ''}</td><td>${tel(c.p, '<b>' + esc(c.p) + '</b>')}</td></tr>`).join('');
   return card('Hvor sidder det, og hvad har vi aftalt?', (rows ? `<table class="tbl kv">${rows}</table>` : `<p class="warn">Ikke udfyldt. Udfyld Hus & varme og Kontakter & plan, før krisen kommer.</p>`) + (own ? `<h4>Vores numre</h4><table class="tbl kv">${own}</table>` : '<p class="warn small">Ingen egne telefonnumre udfyldt under Kontakter & plan.</p>'));
 }
@@ -1961,6 +2031,7 @@ VIEWS.krise = () => {
   const scenPick = Object.entries(SCEN).map(([k,v]) => `<label class="chip ${c.scen.includes(k)?'on':''}"><input type="checkbox" data-act="scen" data-k="${k}" ${c.scen.includes(k)?'checked':''}> ${esc(v.t)}</label>`).join('');
   const first5 = card('De første 5 minutter, uanset situation', `<ol class="tight big">
       <li>Er nogen i fare? Ring <b>112</b> kun ved akut fare for liv.</li>
+      <li><b>Luftalarm</b> (hurtigt faldende toner): søg straks dækning. Se den røde boks.</li>
       <li>Ved brand: kom ud, luk døren efter jer, og ring 112.</li>
       <li>Tænd FM-radioen: <b>DR P4 København 96,5 MHz</b>.</li>
       <li>Saml husstanden, og fordel rollerne (se aftalerne herunder).</li>
@@ -1968,6 +2039,7 @@ VIEWS.krise = () => {
       <li>Start krisetilstand her i appen.</li></ol>`);
   if (!c.active){
     return `<h1 class="red-t">Krise nu</h1>${crisisTop()}
+    ${luftCard(true)}
     ${card('Hvad er der sket?', `<div class="chips">${scenPick}</div><p><button class="btn big red" data-act="crisisStart" ${c.scen.length?'':'disabled'}>Start krisetilstand</button></p><p class="muted small">Vælg alt, der passer. Appen viser så tjeklister, ressourcer, dagens menu og en logbog. Alt virker uden internet.</p>`)}
     ${first5}${whereBox()}`;
   }
@@ -1995,6 +2067,7 @@ VIEWS.krise = () => {
   return `<div class="hero crisis-on compact"><div><h1>Krise · dag ${dayN}</h1><p class="small">Startet ${fmtDT(c.start)} · ${c.scen.map(k => esc(SCEN[k].t)).join(' · ')}</p></div>
     <button class="btn small" data-act="crisisEnd">Afslut krise</button></div>
   ${crisisTop()}
+  ${luftCard(c.scen.includes('luft'))}
   ${whereBox()}
   ${res}
   ${card(`Dagens rutine · dag ${dayN}`, daily)}
@@ -2015,11 +2088,12 @@ const TESTS = [
   'Tæl gasdåserne, og tjek at de har skruegevind (EN 417)',
   'Tøm vanddunken på 25 L (til blomster), skyl den, fyld frisk postevand, og sæt dagens dato i appen',
   'Tæl kontanterne, og tjek at alle kan PIN-koderne',
-  'Gennemgå medicinlisten og jodtabletternes udløbsdato',
+  'Gennemgå medicinlisten: 7 døgns lager, dosering og hvad medicinen tages for. Tjek jodtabletternes udløbsdato',
   'Tjek førstehjælpskassen, og genopfyld det brugte',
   'Test røgalarmerne (og skift batteri én gang om året)',
   'Opdater kontakter og familieaftale, og print nødhæftet igen',
-  'Tjek, at nødtoilet-sættet og affaldssækkene er komplette'
+  'Tjek, at nødtoilet-sættet og affaldsposerne er komplette',
+  'Tjek kriseinformation.dk for nye anbefalinger, og gennemgå sirenesignalerne og dækningsstedet med husstanden'
 ];
 function reviewSteps(){
   const cats = CATS.filter(([k]) => allItems().some(i => i.cat === k));
@@ -2126,8 +2200,8 @@ VIEWS.husstand = () => {
   const tog = (k, lbl) => `<label class="chk"><input type="checkbox" data-set="${k}" ${s[k]?'checked':''}> ${lbl}</label>`;
   const meds = state.meds.map((m,i) => {
     const st = medOne(m);
-    return `<tr><td><input value="${esc(m.name)}" data-med="${esc(m.id)}" data-k="name" placeholder="Navn og styrke"></td><td><input value="${esc(m.person)}" data-med="${esc(m.id)}" data-k="person" placeholder="Hvem"></td>
-      <td><input type="number" min="0" step="0.5" value="${m.perDay}" data-med="${esc(m.id)}" data-k="perDay" style="width:5em" ${m.asNeeded?'disabled':''}><label class="chk small"><input type="checkbox" data-med="${esc(m.id)}" data-k="asNeeded" ${m.asNeeded?'checked':''}> Efter behov</label></td><td><input type="number" min="0" value="${m.stock}" data-med="${esc(m.id)}" data-k="stock" style="width:6em"> <input value="${esc(m.unit||'stk.')}" data-med="${esc(m.id)}" data-k="unit" style="width:5em" title="Enhed"></td>
+    return `<tr><td><input value="${esc(m.name)}" data-med="${esc(m.id)}" data-k="name" placeholder="Navn og styrke"><input value="${esc(m.reason||'')}" data-med="${esc(m.id)}" data-k="reason" placeholder="Tages for, fx blodtryk" style="margin-top:4px"></td><td><input value="${esc(m.person)}" data-med="${esc(m.id)}" data-k="person" placeholder="Hvem"></td>
+      <td><input type="number" min="0" step="0.5" value="${m.perDay}" data-med="${esc(m.id)}" data-k="perDay" style="width:5em" ${m.asNeeded?'disabled':''}><label class="chk small"><input type="checkbox" data-med="${esc(m.id)}" data-k="asNeeded" ${m.asNeeded?'checked':''}> Efter behov</label><input value="${esc(m.dose||'')}" data-med="${esc(m.id)}" data-k="dose" placeholder="Dosering, fx 1 morgen og aften" style="margin-top:4px"></td><td><input type="number" min="0" value="${m.stock}" data-med="${esc(m.id)}" data-k="stock" style="width:6em"> <input value="${esc(m.unit||'stk.')}" data-med="${esc(m.id)}" data-k="unit" style="width:5em" title="Enhed"></td>
       <td>${dateBtn('med', m.id, m.exp)}</td><td>${pill(st)}</td><td><button class="link" data-act="delMed" data-id="${esc(m.id)}">Slet</button></td></tr>`;
   }).join('');
   const pets = state.pets.map((p,i) => `<tr><td><input value="${esc(p.name)}" data-pet="${esc(p.id)}" data-k="name" placeholder="Navn"></td><td><input value="${esc(p.species)}" data-pet="${esc(p.id)}" data-k="species" placeholder="Hund, kat …"></td>
@@ -2138,11 +2212,11 @@ VIEWS.husstand = () => {
   ${card('Husstanden', `<div class="form-row">
     ${num('persons','Antal personer',1,20)}
     <label class="fld">Antal døgn<select data-set="days">${[3,5,7,10,14].map(d => `<option ${s.days==d?'selected':''}>${d}</option>`).join('')}</select></label>
-    ${num('under40','Heraf under 40 år',0,20)}${num('pregnant','Gravide/ammende (over 40)',0,20)}${num('medDays','Medicinmål (døgn)',3,60)}</div>
-    <p class="muted small">Alle mængder i Lager, Indkøbsliste og opskrifter regnes om automatisk. Myndighedernes minimum er 3 døgn. Norge anbefaler nu 7. Jodtabletter regnes til personer under 40 samt gravide og ammende. Tjek tallet "under 40".</p>
+    ${num('under40','Heraf under 40 år',0,20)}${num('pregnant','Gravide/ammende (over 40)',0,20)}${num('medDays','Medicinmål (døgn)',MED_MIN,60)}</div>
+    <p class="muted small">Alle mængder i Lager, Indkøbsliste og opskrifter regnes om automatisk. Myndighederne anbefaler 3 døgn og 7 døgn for fast medicin. Norge anbefaler nu 7 døgn for alt. Jodtabletter regnes til personer under 40 samt gravide og ammende. Tjek tallet "under 40".</p>
     <div class="form-row">${tog('hasStove','Vi har brændeovn eller pejs')}${tog('hasPets','Vi har husdyr')}${tog('house','Vi bor i hus med have/kælder')}${tog('noMeds','Ingen i husstanden tager fast medicin')}</div>`)}
-  ${card('Fast medicin', `<span id="medcard"></span><p class="muted small">Skriv hver fast medicin. Appen beregner, hvor mange døgn lageret rækker: rød under 3 døgn (myndighedernes minimum), gul under målet på ${s.medDays} døgn eller ved udløb inden 6 måneder. Medicin, der kun tages efter behov (fx inhalator, adrenalinpen), markeres "Efter behov". Myndighederne siger mindst 3 døgn. Tal med lægen om en ekstra recept, hvis lageret er for lille.</p>
-    <table class="tbl"><tr><th>Medicin</th><th>Person</th><th>Pr. døgn</th><th>På lager + enhed</th><th>Udløb</th><th>Status</th><th></th></tr>${meds || '<tr><td colspan="7" class="muted">Ingen medicin registreret</td></tr>'}</table>
+  ${card('Fast medicin', `<span id="medcard"></span><p class="muted small">Skriv hver fast medicin. Appen beregner, hvor mange døgn lageret rækker: rød under ${MED_MIN} døgn (myndighedernes anbefaling for fast medicin), gul under målet på ${s.medDays} døgn eller ved udløb inden 6 måneder. Medicin, der kun tages efter behov (fx inhalator, adrenalinpen), markeres "Efter behov". Skriv også, hvad medicinen tages for, og doseringen. Listen kommer med i nødhæftet. Tal med lægen om en ekstra recept, hvis lageret er for lille.</p>
+    <table class="tbl"><tr><th>Medicin og formål</th><th>Person</th><th>Dosis</th><th>På lager + enhed</th><th>Udløb</th><th>Status</th><th></th></tr>${meds || '<tr><td colspan="7" class="muted">Ingen medicin registreret</td></tr>'}</table>
     <p><button class="btn" data-act="addMed">Tilføj medicin</button></p>`)}
   ${s.hasPets ? card('Husdyr', `<p class="muted small">Dyreværnet anbefaler foder til 7–14 døgn. Hunde drikker ca. 1 L pr. 10 kg pr. døgn (Dansk Kennel Klub). Foder beregnes til <input type="number" min="3" max="30" value="${s.petFoodDays}" data-set="petFoodDays" style="width:4em"> døgn, vand til planens ${s.days} døgn. Dyrenes vand lægges til husstandens drikkevandsbehov.</p>
     <table class="tbl"><tr><th>Navn</th><th>Art</th><th>Vægt (kg)</th><th>Foder pr. døgn (g)</th><th>Vand pr. døgn (L)</th><th>Behov</th><th></th></tr>${pets || '<tr><td colspan="7" class="muted">Ingen dyr registreret</td></tr>'}</table>
@@ -2154,7 +2228,7 @@ VIEWS.hus = () => {
   const h = state.house;
   const f = (k, lbl, ph) => `<label class="fld wide">${lbl}<input value="${esc(h[k])}" data-house="${k}" placeholder="${esc(ph)}"></label>`;
   return `<h1>Hus & varme</h1>
-  ${card('Hvor sidder det? (udfyld nu, ikke i mørket)', `${f('hovedhane','Hovedvandhane','Fx i bryggers bag vaskemaskinen')}${f('eltavle','Eltavle og HPFI-relæ','Fx entré, skab til venstre')}${f('varmtvand','Varmtvandsbeholder og tømmehane','')}${f('hoejvand','Højvandslukke eller kontraventil i kælderen','Fx gulvafløb i bryggerskælder, eller: har vi ikke')}${f('varmekilde','Husets varmekilde, og om den kræver strøm','Fx fjernvarme med elektrisk pumpe: stopper ved strømsvigt')}${f('kasser','Beredskabskasser','Fx kælder, reol 2')}${f('gas','Gasdåser og PrimeTech','Indendørs, frostfrit')}${f('braende','Brænde og optænding','')}${f('andet','Andet vigtigt','Fx nøgle til naboens hus, stige, værktøj')}`)}
+  ${card('Hvor sidder det? (udfyld nu, ikke i mørket)', `${f('daekning','Dækningssted ved luftalarm','Fx kælderrummet uden vinduer eller gangen midt i huset, bag to vægge')}${f('hovedhane','Hovedvandhane','Fx i bryggers bag vaskemaskinen')}${f('eltavle','Eltavle og HPFI-relæ','Fx entré, skab til venstre')}${f('varmtvand','Varmtvandsbeholder og tømmehane','')}${f('hoejvand','Højvandslukke eller kontraventil i kælderen','Fx gulvafløb i bryggerskælder, eller: har vi ikke')}${f('varmekilde','Husets varmekilde, og om den kræver strøm','Fx fjernvarme med elektrisk pumpe: stopper ved strømsvigt')}${f('kasser','Beredskabskasser','Fx kælder, reol 2')}${f('gas','Gasdåser og PrimeTech','Indendørs, frostfrit')}${f('braende','Brænde og optænding','')}${f('andet','Andet vigtigt','Fx nøgle til naboens hus, stige, værktøj')}`)}
   ${S().hasStove ? card('Brændeovnen som nødvarme', `<ul><li>Saml husstanden i stuen med ovnen, og luk dørene til resten af huset.</li><li>Kun rent, tørt og kløvet træ (højst 18 % fugt). Rigeligt med luft. Luk først spjældet, når flammerne er døde (Bolius).</li><li>Mål jeres forbrug en kold weekend, så I ved, hvor meget brænde 3 døgn kræver. Mit estimat er ca. 20 kg pr. døgn ved fyring i ét rum hele dagen (15–30 kg).</li><li>Aske i metalspand med låg, udenfor på ikke-brændbart underlag.</li><li>Røgalarmer på hver etage. Se også <a href="#" data-act="openViden" data-k="braende">Viden → Brændeovn og kulilte</a>.</li></ul>`) : ''}
   ${card('Frost i vandrørene', `<ul><li>Huset bør normalt holdes på mindst 17–18 grader for at undgå frostsprængte rør (Bolius). Det kan ikke lade sig gøre uden varme i en lang krise.</li><li>Truer frosten i rum med vandrør: luk hovedhanen, og tøm installationen ved at åbne alle haner og skylle toiletterne ud (TEKNIQ). Sluk og tøm varmtvandsbeholderen først.</li><li>Tø aldrig frosne rør op med varmepistol eller ukrudtsbrænder. Kald en VVS-installatør (Bolius).</li><li>Når varmen er tilbage: tjek alle rør for frostskader, og hold øje med vandtab fra varmeanlægget (Bolius).</li></ul>`)}
   ${S().house ? card('Have og kælder', `<ul><li>Regnvandstønde eller spande til toiletskyl. Sæt baljer ud, når der er regn i vejret (Bolius).</li><li>Kælder: opbevar beredskabskasserne køligt, tørt og mørkt, men løft dem fra gulvet, hvis der kan komme vand ind (eget råd).</li><li>Skur og garage er dårlige lagre: frost og varme svinger for meget.</li></ul>`) : ''}`;
@@ -2242,23 +2316,24 @@ function printBook(){
   const s = S(), p = state.plan, h = state.house;
   const contacts = state.contacts.filter(c => c.n || c.p).map(c => `<tr><td>${esc(c.n)}</td><td>${esc(c.r)}</td><td><b>${esc(c.p)}</b></td><td>${esc(c.x)}</td></tr>`).join('');
   const inv = CATS.map(([k,t]) => { const L = allItems().filter(i => i.cat === k && i.mode !== 'meds'); if (!L.length) return ''; return `<h3>${t}</h3><table class="tbl"><tr><th>Vare</th><th>Behov</th><th>Placering</th><th>Har / notat</th></tr>${L.map(i => { const st = ist(i.id); return `<tr><td>${esc(i.name)}</td><td>${i.mode==='bool'?'Ja':fmtN(need(i))+' '+esc(i.unit||'')}</td><td>${esc(st.loc||'')}</td><td style="width:22%"></td></tr>`; }).join('')}</table>`; }).join('');
-  const meds = state.meds.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.person)}</td><td>${m.asNeeded ? 'Efter behov' : fmtN(m.perDay) + ' pr. døgn'}</td><td>${esc(m.exp)}</td></tr>`).join('');
+  const meds = state.meds.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.reason||'')}</td><td>${esc(m.person)}</td><td>${esc(m.dose || (m.asNeeded ? 'Efter behov' : fmtN(m.perDay) + ' pr. døgn'))}</td><td>${esc(m.exp)}</td></tr>`).join('');
   const kv = (l, v) => `<tr><td>${l}</td><td><b>${esc(v)}</b></td></tr>`;
   const vid = ids => ids.map(id => { const v = VIDEN.find(x => x.id === id); return v ? `<h3>${esc(v.t)}</h3>${v.h}` : ''; }).join('');
   printHTML(`<div class="pbook">
    <div class="fridge"><h1>KØLESKABSKORT · Hjemmeberedskab</h1><p>${s.persons} personer · ${s.days} døgn · printet ${fmtD(today())}</p>
-   <table class="tbl big"><tr><td><b>112</b></td><td>Akut fare for liv, brand, alvorlig ulykke</td></tr><tr><td><b>1813</b></td><td>Akuttelefonen, Region Hovedstaden</td></tr><tr><td><b>114</b></td><td>Politiet, ikke akut</td></tr><tr><td><b>82 12 12 12</b></td><td>Giftlinjen (også kulilte)</td></tr><tr><td><b>FM 96,5</b></td><td>DR P4 København: beredskabsmeddelelser</td></tr></table>
+   <table class="tbl big"><tr><td><b>112</b></td><td>Akut fare for liv, brand, alvorlig ulykke</td></tr><tr><td><b>1813</b></td><td>Akuttelefonen, Region Hovedstaden</td></tr><tr><td><b>114</b></td><td>Politiet, ikke akut</td></tr><tr><td><b>82 12 12 12</b></td><td>Giftlinjen (også kulilte)</td></tr><tr><td><b>FM 96,5</b></td><td>DR P4 København: beredskabsmeddelelser</td></tr><tr><td><b>33 37 00 37</b></td><td>Cyberhotline: svindel og hackede konti</td></tr></table>
    <h2>De første 5 minutter</h2><ol><li>Er nogen i fare? Ring 112 kun ved akut fare for liv.</li><li>Ved brand: kom ud, luk døren efter jer, ring 112.</li><li>Tænd FM-radioen på 96,5 MHz.</li><li>Saml husstanden, og fordel rollerne.</li><li>Telefoner på strømbesparelse.</li><li>Find nødhæftet og tjeklisten for situationen.</li></ol>
-   <p><b>Sirene:</b> stigende/faldende tone 45 sek. = gå ind, søg info hos DR/TV 2. Én lang tone = faren er forbi.</p>
+   <p><b>Sirener:</b> stiger hurtigt og falder langsomt, 45 sek. = søg indenfor, find info hos DR/TV 2. <b>Hurtigt faldende toner = luftalarm: søg straks dækning</b> midt i huset, bag to vægge, væk fra vinduer${h.daekning ? ` (${esc(h.daekning)})` : ''}. Bliv der til afvarsling. Én lang tone = afvarsling.</p>
+   <p><b>Meld jer i sikkerhed</b> med en tekstbesked. Undgå opkald, video og billeder.</p>
    ${ownContacts().length ? `<h2>Vores numre</h2><table class="tbl cols2">${ownContacts().slice(0,10).map(c => `<tr><td>${esc(c.n || c.r)}</td><td><b>${esc(c.p)}</b></td></tr>`).join('')}</table>` : ''}
-   <h2>Hvor sidder det, og hvad har vi aftalt?</h2><table class="tbl kv">${kv('Hovedvandhane', h.hovedhane)}${kv('Eltavle / HPFI', h.eltavle)}${kv('Varmtvandsbeholder', h.varmtvand)}${kv('Højvandslukke', h.hoejvand)}${kv('Beredskabskasser', h.kasser)}${kv('Mødested 1', p.meet1)}${kv('Mødested 2', p.meet2)}${kv('Kontakt uden for området', p.outside)}${kv('Hvis telefonnettet er nede', p.nophone)}</table>
+   <h2>Hvor sidder det, og hvad har vi aftalt?</h2><table class="tbl kv">${kv('Dækningssted (luftalarm)', h.daekning)}${kv('Hovedvandhane', h.hovedhane)}${kv('Eltavle / HPFI', h.eltavle)}${kv('Varmtvandsbeholder', h.varmtvand)}${kv('Højvandslukke', h.hoejvand)}${kv('Beredskabskasser', h.kasser)}${kv('Mødested 1', p.meet1)}${kv('Mødested 2', p.meet2)}${kv('Kontakt uden for området', p.outside)}${kv('Hvis telefonnettet er nede', p.nophone)}</table>
    <h2>Kulilte: ingen alarm i huset</h2><p>Stormkøkken udendørs. Brændeovnen med fuld luft og brændt ud før sengetid. Rummet med ovnen aldrig helt tætnet. Hovedpine, kvalme eller svimmelhed hos flere på én gang: alle ud i frisk luft, ring 82 12 12 12 eller 112.</p></div>
    <h2 class="pb">Familieaftale og telefonliste</h2><table class="tbl kv">${kv('Roller', p.roles)}${kv('Naboer', p.neighbors)}</table><table class="tbl">${contacts}</table>
    <h2>Hus</h2><table class="tbl kv">${kv('Varmekilde', h.varmekilde)}${kv('Gas og PrimeTech', h.gas)}${kv('Brænde', h.braende)}${kv('Andet', h.andet)}</table>
-   ${meds ? `<h2>Fast medicin</h2><table class="tbl">${meds}</table>` : ''}
+   ${meds ? `<h2>Fast medicin</h2><table class="tbl"><tr><th>Medicin</th><th>Tages for</th><th>Hvem</th><th>Dosering</th><th>Udløb</th></tr>${meds}</table>` : ''}
    <h2 class="pb">Tjeklister</h2>${Object.values(SCEN).map(v => `<h3>${esc(v.t)}</h3><ul class="pchk">${v.items.map(x => `<li><span class="box"></span> ${esc(x)}</li>`).join('')}</ul>`).join('')}
    <h3>Dagens rutine</h3><ul class="pchk">${DAILY.map(x => `<li><span class="box"></span> ${esc(x)}</li>`).join('')}</ul>
-   <h2 class="pb">Vigtigste råd</h2>${vid(['forste','brand','braende','varme','vand','hyg','strom','mad','atom','betal','dyr','evak'])}
+   <h2 class="pb">Vigtigste råd</h2>${vid(['luft','sirene','forste','brand','braende','varme','vand','hyg','strom','mad','atom','betal','digital','desinfo','dyr','evak'])}
    <h2 class="pb">Menu og opskrifter</h2><table class="tbl">${MENU.map(m => `<tr><td>Dag ${m.d}</td><td>${m.m}</td><td>${m.r} · ${esc(m.t)}</td><td>${m.h}</td></tr>`).join('')}</table>
    ${Object.keys(RECIPES).map(k => `<div class="prec">${recipeHTML(k)}</div>`).join('')}
    <h2 class="pb">Madlavning på PrimeTech</h2><p>Lav mad udendørs. Ved åbent vindue kun i nødstilfælde, kortvarigt og aldrig i et rum, hvor nogen sover. Planen bruger ca. 250 g gas på 3 døgn (estimat). Kog i varmevekslergryden, og brug termotasken som høkasse. A2 laves i to hold à 250 g pasta. Grill aldrig indendørs.</p>
@@ -2377,7 +2452,7 @@ const ACT = {
   catReset: () => { if (!confirm('Gå tilbage til standardkataloget? Beholdningen berøres ikke.')) return 'norender'; state.catalog = null; state.history.push({date: iso(today()), type: 'Varekatalog sat til standard'}); },
   noteToggle: (d, el) => { el.classList.toggle('open'); return 'norender'; },
   mClose: () => { _dp = null; $('#modal').classList.remove('show'); return 'norender'; },
-  addMed: () => { state.meds.push({id:uid(), name:'', person:'', perDay:1, stock:0, unit:'stk.', asNeeded:false, exp:''}); },
+  addMed: () => { state.meds.push({id:uid(), name:'', reason:'', person:'', perDay:1, dose:'', stock:0, unit:'stk.', asNeeded:false, exp:''}); },
   delMed: d => delById('meds', d.id, m => m.name || 'medicinen'),
   addPet: () => { state.pets.push({id:uid(), name:'', species:'', kg:0, food:0, water:0}); },
   delPet: d => delById('pets', d.id, p => p.name || 'dyret'),
@@ -2427,7 +2502,7 @@ document.addEventListener('change', e => {
   else if (d.set){
     const st = state.settings;
     st[d.set] = el.type === 'checkbox' ? el.checked : (d.set === 'days' ? +el.value : Math.max(0, Math.round(+el.value || 0)));
-    st.persons = Math.max(1, st.persons); st.medDays = Math.max(3, st.medDays); st.petFoodDays = Math.max(3, st.petFoodDays);
+    st.persons = Math.max(1, st.persons); st.medDays = Math.max(MED_MIN, st.medDays); st.petFoodDays = Math.max(3, st.petFoodDays);
     if (st.under40 > st.persons) st.under40 = st.persons;
     if (st.pregnant > st.persons - st.under40) st.pregnant = Math.max(0, st.persons - st.under40);
   }
