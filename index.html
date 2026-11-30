@@ -653,7 +653,7 @@ body.crisis main{font-size:16px;line-height:24px} body.crisis .checks input{widt
 <div id="toast"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
-const APP_VERSION = '2026-11-29 22.11';
+const APP_VERSION = '2026-11-30 09.33';
 const SOLO = false;
 /* Lucide-ikoner (ISC-licens, lucide.dev), indlejret for offline-brug */
 const ICONS = {"menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "calendar-x": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m14 13-4 4\" /> <path d=\"m10 13 4 4\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
@@ -672,7 +672,7 @@ const PRIO = {must:'Obligatorisk', rec:'Anbefalet', nice:'Ekstra', basis:'Basis 
 const BASE_ITEMS = [
  // VAND
  {id:'w01',cat:'vand',name:'Flaskevand, 1,5 L',base:24,mode:'pd',unit:'flasker',prio:'must',src:'Myndigheder',exp:1,shelf:'typisk 1–2 år',note:'3 L pr. person pr. døgn. Ca. 12 L går til madlavning, kaffe og te. Opbevares køligt og mørkt.'},
- {id:'w02',cat:'vand',name:'Fødevaregodkendte vanddunke à 10 L, fyldt med hanevand',base:2,mode:'f',unit:'dunke',prio:'rec',src:'Eget forslag',rot:'halvaar',note:'Til opvask, hænder og tænder. Myndighederne godkender opbevaret hanevand i lukket, fødevaregodkendt beholder, køligt og mørkt. Skift vandet hvert halve år.'},
+ {id:'w02',cat:'vand',name:'Fødevaregodkendt vanddunk, 25 L, fyldt med postevand',base:1,mode:'f',unit:'dunk',prio:'rec',exp:1,refill:6,src:'Eget forslag',rot:'halvaar',note:'Til opvask, hænder og tænder. Myndighederne godkender opbevaret postevand i lukket, fødevaregodkendt beholder, køligt og mørkt. Skift vandet hvert halve år, og skriv datoen for udskiftningen.'},
  // MAD
  {id:'f01',cat:'mad',name:'Havregryn',base:1,mode:'pd',unit:'pose à 1 kg',prio:'must',exp:1,shelf:'12 mdr',use:'M1, M3'},
  {id:'f02',cat:'mad',name:'Knækbrød',base:4,mode:'pd',unit:'pakker à ca. 250 g',prio:'must',exp:1,shelf:'12 mdr',use:'M2, F1, F2, F3'},
@@ -924,7 +924,7 @@ const SCEN = {
 const ROTATION = [
  ['Hver gang I tager noget fra lageret','1 min','Den brugte vare','Skriv den på indkøbslisten med det samme (markér "mangler" i appen). Nye varer bagerst, ældste forrest.'],
  ['Kvartalsvis: ultimo marts, juni, september, december','15 min','UHT-mælk, powerbanks, radio, lygter','Brug mælken i hverdagen og køb ny. Oplad powerbanks til 100 %. Tænd radio og lygter.'],
- ['Halvårligt: sidste søndag i marts og oktober','1–1½ time','Alt med under 6 mdr. til dato, vanddunke, fast medicin, basisvarer','Kør "Halvårsgennemgang" i appen. Varer med under 6 mdr. flyttes til hverdagskøkkenet og købes nye.'],
+ ['Halvårligt: sidste søndag i marts og oktober','1–1½ time','Alt med under 6 mdr. til dato, vanddunken, fast medicin, basisvarer','Kør "Halvårsgennemgang" i appen. Varer med under 6 mdr. flyttes til hverdagskøkkenet og købes nye.'],
  ['Årligt: oktober, før vinteren','2 timer','Fuld gennemgang inkl. udstyr','Som halvårligt, plus: test PrimeTech (O-ring og tænder), førstehjælpskasse, jodtabletter, skorsten fejet, røgalarmer, telefonliste og familieaftale. Spørg husstanden, om menuen stadig passer.']
 ];
 
@@ -1239,8 +1239,8 @@ const MODE_LBL = {pd:'Pr. person pr. døgn', p:'Pr. person', d:'Pr. døgn', f:'F
 const ROT_LBL = {kvartal:'Kvartal', halvaar:'Halvår', aar:'År'};
 /* Varer, som appens beregninger og Overblik bygger på. De kan ikke slettes, og ID og beregning er faste. */
 const LOCKED = new Set(['w01','k02','l01','l06','c01','v01','br01','b01'].concat(BASE_ITEMS.filter(i => ['gas','cash','iodine','meds'].includes(i.mode)).map(i => i.id)));
-const IFIELDS_CAT = ['cat','name','base','mode','unit','prio','exp','shelf','rot','use','src','note'];
-const FIELD_LBL = {cat:'kategori', name:'navn', base:'behov', mode:'beregning', unit:'enhed', prio:'prioritet', exp:'udløbsdato', shelf:'holdbarhed', rot:'rotation', use:'bruges i', src:'kilde', note:'note'};
+const IFIELDS_CAT = ['cat','name','base','mode','unit','prio','exp','refill','shelf','rot','use','src','note'];
+const FIELD_LBL = {refill:'udskiftning', cat:'kategori', name:'navn', base:'behov', mode:'beregning', unit:'enhed', prio:'prioritet', exp:'udløbsdato', shelf:'holdbarhed', rot:'rotation', use:'bruges i', src:'kilde', note:'note'};
 
 /* --- læs .xlsx (zip + XML) uden biblioteker --- */
 async function unzip(buf){
@@ -1384,6 +1384,7 @@ function buildCatalog(sheets, fileName){
     const it = {id, cat, name: g('name'), base, mode, prio};
     if (g('unit')) it.unit = g('unit');
     if (['ja','yes','true','1'].includes(low(g('exp')))) it.exp = 1;
+    if (low(g('exp')) === 'sidst skiftet'){ it.exp = 1; it.refill = {kvartal:3, halvaar:6, aar:12}[rot] || 6; }
     for (const k of ['shelf','use','src','note']) if (g(k)) it[k] = g(k);
     if (rot) it.rot = rot;
     items.push(it);
@@ -1642,9 +1643,18 @@ function medStatus(){
   for (const m of state.meds){ const r = medOne(m); if (rank[r.code] > rank[worst.code]) worst = r; }
   return worst;
 }
+function refillDue(it, last){ const d = pd(last); return new Date(d.getFullYear(), d.getMonth() + (+it.refill || 6), d.getDate()); }
 function status(it){
   if (it.mode === 'meds') return medStatus();
   const st = ist(it.id), n = need(it), h = +st.have || 0;
+  if (it.refill && h > 0){
+    /* Postevand o.l.: datoen er sidste udskiftning, og varen skal skiftes efter "refill" måneder */
+    if (!st.exp) return h >= n ? {code:'nodate', label:'OK · dato for udskiftning mangler'} : {code:'partial', label:`Mangler ${fmtN(n - h)}`};
+    const due = refillDue(it, st.exp), t = today();
+    if (due < t) return {code:'expired', label:'Skal skiftes'};
+    if ((due - t)/DAY < 31) return {code:'soon', label:'Skiftes inden for en måned'};
+    return h >= n ? {code:'ok', label:'OK'} : {code:'partial', label:`Mangler ${fmtN(n - h)}`};
+  }
   if (it.exp && st.exp && h > 0){
     const e = pd(st.exp), t = today();
     if (e < t) return {code:'expired', label:'Udløbet'};
@@ -1838,9 +1848,10 @@ function itemRow(it, opts={}){
   if (it.mode === 'meds') qty = `<a href="#" data-go="husstand">Se medicinliste</a>`;
   else if (it.mode === 'bool') qty = `<label class="chk"><input type="checkbox" data-act="toggleBool" data-id="${it.id}" ${(+st.have||0)>=1?'checked':''}> Har / gjort</label>`;
   else qty = `<div class="qrow"><div class="step"><button data-act="dec" data-id="${it.id}" aria-label="Færre">${ic('minus')}</button><input type="number" min="0" step="${it.mode==='cash'?50:1}" value="${+st.have||0}" data-f="have" data-id="${it.id}" aria-label="Antal på lager"><button data-act="inc" data-id="${it.id}" aria-label="Flere">${ic('plus')}</button></div></div>`;
-  const exp = it.exp ? dateBtn('item', it.id, st.exp, 'Udløbsdato (tidligste på hylden)') : '';
+  const exp = it.exp ? dateBtn('item', it.id, st.exp, it.refill ? 'Sidst skiftet' : 'Udløbsdato (tidligste på hylden)') : '';
   const needTxt = ['meds','bool'].includes(it.mode) ? '' : `<span class="nd">Behov ${fmtN(n)} ${unit}</span>`;
-  const meta = [needTxt, it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
+  const refTxt = it.refill ? (st.exp ? `Skiftet ${fmtShort(st.exp)}, næste gang ${fmtShort(iso(refillDue(it, st.exp)))}` : `Skiftes hver ${it.refill === 12 ? '12.' : it.refill + '.'} måned: vælg dato for sidste udskiftning`) : '';
+  const meta = [needTxt, refTxt, it.use ? `Bruges i ${esc(it.use)}` : '', it.shelf ? `Holdbarhed ${esc(it.shelf)}` : '', it.src ? esc(it.src) : '', it.rot === 'kvartal' ? 'Kvartalsvis rotation' : ''].filter(Boolean).join(' · ');
   const quick = it.mode === 'meds' ? '' : `<input type="checkbox" class="big" title="Købt / på lager" aria-label="Købt / på lager" data-act="quick" data-id="${it.id}" ${isOK(s.code)?'checked':''}>`;
   return `<tr class="r-${s.code}" id="it-${it.id}">
     <td class="c-q">${quick}</td>
@@ -1853,7 +1864,7 @@ function itemRow(it, opts={}){
   </tr>`;
 }
 function itemTable(list, opts={}){
-  return `<table class="tbl items${opts.review ? ' rev' : ''}"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Antal</th><th>Udløb</th>${opts.review ? '<th>Tjekket</th>' : '<th>Placering</th>'}</tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
+  return `<table class="tbl items${opts.review ? ' rev' : ''}"><thead><tr><th title="Købt / på lager">${ic('check')}</th><th>Vare</th><th>Antal</th><th>Dato</th>${opts.review ? '<th>Tjekket</th>' : '<th>Placering</th>'}</tr></thead><tbody>${list.map(i => itemRow(i, opts)).join('')}</tbody></table>`;
 }
 VIEWS.lager = () => {
   let L = allItems();
@@ -1892,8 +1903,8 @@ function shoppingList(){
     const s = status(i), n = need(i), h = +ist(i.id).have || 0;
     let buy = 0, why = '';
     if (s.code === 'missing' || s.code === 'partial'){ buy = n - h; why = s.code === 'missing' ? 'Mangler' : 'Suppler'; }
-    else if (s.code === 'expired'){ buy = n; why = 'Udløbet: kassér/forbrug og køb nyt'; }
-    else if (s.code === 'soon'){ buy = n; why = 'Udløber snart: flyt til køkkenet og køb nyt'; }
+    else if (s.code === 'expired'){ buy = n; why = i.refill ? 'Skift vandet nu' : 'Udløbet: kassér/forbrug og køb nyt'; }
+    else if (s.code === 'soon'){ buy = n; why = i.refill ? 'Skift vandet snart' : 'Udløber snart: flyt til køkkenet og køb nyt'; }
     return buy > 0 ? {i, buy, why, code:s.code} : null;
   }).filter(Boolean);
 }
@@ -2002,7 +2013,7 @@ const TESTS = [
   'Tænd alle pandelamper og lanternen',
   'Test PrimeTech: tjek O-ring og tænder, og kog 1 L vand',
   'Tæl gasdåserne, og tjek at de har skruegevind (EN 417)',
-  'Tøm vanddunkene (til blomster), vask dem, og fyld frisk hanevand',
+  'Tøm vanddunken på 25 L (til blomster), skyl den, fyld frisk postevand, og sæt dagens dato i appen',
   'Tæl kontanterne, og tjek at alle kan PIN-koderne',
   'Gennemgå medicinlisten og jodtabletternes udløbsdato',
   'Tjek førstehjælpskassen, og genopfyld det brugte',
@@ -2332,9 +2343,9 @@ function delById(L, id, nameOf){
 const ACT = {
   inc: d => { const st = istW(d.id), it = ITEM[d.id] || state.custom.find(c => c.id === d.id); st.have = (+st.have||0) + (it.mode==='cash'?50:1); },
   dec: d => { const st = istW(d.id), it = ITEM[d.id] || state.custom.find(c => c.id === d.id); st.have = Math.max(0, (+st.have||0) - (it.mode==='cash'?50:1)); },
-  quick: (d, el) => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); const old = status(it).code; if (!el.checked && (+st.have||0) > 0){ ACT._undo = {id:d.id, prev:Object.assign({}, st)}; setTimeout(() => toast(`${it.name}: antal sat til 0.`, true), 50); } st.have = el.checked ? need(it) : 0; if (el.checked && it.exp && ['expired','soon'].includes(old)){ st.exp = ''; toast('Skriv den nye udløbsdato.'); } },
+  quick: (d, el) => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); const old = status(it).code; if (!el.checked && (+st.have||0) > 0){ ACT._undo = {id:d.id, prev:Object.assign({}, st)}; setTimeout(() => toast(`${it.name}: antal sat til 0.`, true), 50); } st.have = el.checked ? need(it) : 0; if (el.checked && it.refill){ st.exp = iso(today()); } else if (el.checked && it.exp && ['expired','soon'].includes(old)){ st.exp = ''; toast('Skriv den nye udløbsdato.'); } },
   toggleBool: (d, el) => { istW(d.id).have = el.checked ? 1 : 0; },
-  bought: d => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); (ACT._bought = ACT._bought || {})[d.id] = Object.assign({}, st); ACT._undo = {id:d.id, prev:Object.assign({}, st)}; const wasExp = ['expired','soon'].includes(status(it).code); st.have = need(it); if (it.exp && wasExp) st.exp = ''; toast((it.exp ? 'Købt. Skriv udløbsdatoen øverst på listen.' : 'Købt og sat på lager.'), true); },
+  bought: d => { const it = ITEM[d.id] || state.custom.find(c => c.id === d.id), st = istW(d.id); (ACT._bought = ACT._bought || {})[d.id] = Object.assign({}, st); ACT._undo = {id:d.id, prev:Object.assign({}, st)}; const wasExp = ['expired','soon'].includes(status(it).code); st.have = need(it); if (it.refill) st.exp = iso(today()); else if (it.exp && wasExp) st.exp = ''; toast((it.refill ? 'Fyldt. Dagens dato er sat som sidste udskiftning.' : it.exp ? 'Købt. Skriv udløbsdatoen øverst på listen.' : 'Købt og sat på lager.'), true); },
   unbuy: d => { const prev = (ACT._bought || {})[d.id]; if (prev && typeof prev === 'object') state.items[d.id] = Object.assign({}, prev); else { const st = istW(d.id); st.have = 0; } delete ACT._bought[d.id]; toast('Fortrudt. Varen står på indkøbslisten igen.'); },
   remOpen: () => { remOpen(); return 'norender'; },
   remSend: () => { remSend(false); return 'norender'; },
@@ -2453,7 +2464,8 @@ function dpSet(kind, id, v){
 function dpOpen(kind, id){
   const cur = dpGet(kind, id), d = cur ? pd(cur) : today();
   const name = kind === 'med' ? ((state.meds.find(x => x.id === id) || {}).name || 'Medicin') : ((ITEM[id] || state.custom.find(c => c.id === id) || {}).name || '');
-  _dp = {kind, id, cur, name, y: d.getFullYear(), m: d.getMonth()};
+  const it = kind === 'item' ? (ITEM[id] || state.custom.find(c => c.id === id) || {}) : {};
+  _dp = {kind, id, cur, name, title: it.refill ? 'Sidst skiftet' : 'Udløbsdato', y: d.getFullYear(), m: d.getMonth()};
   dpRender();
   $('#modal').classList.add('show');
 }
@@ -2469,8 +2481,8 @@ function dpRender(){
     const isT = t.getFullYear() === p.y && t.getMonth() === p.m && t.getDate() === d;
     cells += `<button type="button" class="dpd${on ? ' on' : ''}${isT ? ' today' : ''}" data-act="dpPick" data-v="${iso}">${d}</button>`;
   }
-  $('#modal').innerHTML = `<div class="mbox dp" role="dialog" aria-label="Vælg udløbsdato">
-    <h2>Udløbsdato</h2><p class="small muted">${esc(p.name)}${p.cur ? ` · nu: ${fmtShort(p.cur)}` : ''}</p>
+  $('#modal').innerHTML = `<div class="mbox dp" role="dialog" aria-label="Vælg dato">
+    <h2>${p.title}</h2><p class="small muted">${esc(p.name)}${p.cur ? ` · nu: ${fmtShort(p.cur)}` : ''}</p>
     <div class="dp-y"><button type="button" class="btn small" data-act="dpYear" data-k="-1" aria-label="Forrige år">${ic('arrow-left')}</button><b>${p.y}</b><button type="button" class="btn small" data-act="dpYear" data-k="1" aria-label="Næste år">${ic('arrow-right')}</button></div>
     <div class="dp-m">${MON3.map((n, i) => `<button type="button" class="${i === p.m ? 'on' : ''}" data-act="dpMonth" data-k="${i}">${n}</button>`).join('')}</div>
     <div class="dp-w">${['ma','ti','on','to','fr','lø','sø'].map(x => `<span>${x}</span>`).join('')}</div>
